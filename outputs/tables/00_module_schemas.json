@@ -1,0 +1,992 @@
+[
+  {
+    "year_month": "2024-01",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2024-01\\Ene_2024\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 67,
+      "missing_requested_cols": [],
+      "rows": 70648
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2024-01\\Ene_2024\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 200,
+      "missing_requested_cols": [],
+      "rows": 28815
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2024-01\\Ene_2024\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 26923
+    }
+  },
+  {
+    "year_month": "2024-02",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2024-02\\Febrero_2024\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 67,
+      "missing_requested_cols": [],
+      "rows": 72148
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2024-02\\Febrero_2024\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 200,
+      "missing_requested_cols": [],
+      "rows": 29943
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2024-02\\Febrero_2024\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 26913
+    }
+  },
+  {
+    "year_month": "2024-03",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2024-03\\CSV\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 67,
+      "missing_requested_cols": [],
+      "rows": 70719
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2024-03\\CSV\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 200,
+      "missing_requested_cols": [],
+      "rows": 29638
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2024-03\\CSV\\CSV\\No ocupado.CSV",
+      "filename": "No ocupado.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 26425
+    }
+  },
+  {
+    "year_month": "2024-04",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2024-04\\CSV\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 67,
+      "missing_requested_cols": [],
+      "rows": 70457
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2024-04\\CSV\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 200,
+      "missing_requested_cols": [],
+      "rows": 29741
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2024-04\\CSV\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 25955
+    }
+  },
+  {
+    "year_month": "2024-05",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2024-05\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 67,
+      "missing_requested_cols": [],
+      "rows": 70188
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2024-05\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 200,
+      "missing_requested_cols": [],
+      "rows": 30142
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2024-05\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 25631
+    }
+  },
+  {
+    "year_month": "2024-06",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2024-06\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 67,
+      "missing_requested_cols": [],
+      "rows": 70020
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2024-06\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 200,
+      "missing_requested_cols": [],
+      "rows": 29925
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2024-06\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 25605
+    }
+  },
+  {
+    "year_month": "2024-07",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2024-07\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 67,
+      "missing_requested_cols": [],
+      "rows": 69694
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2024-07\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 200,
+      "missing_requested_cols": [],
+      "rows": 29929
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2024-07\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 25109
+    }
+  },
+  {
+    "year_month": "2024-08",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2024-08\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 67,
+      "missing_requested_cols": [],
+      "rows": 69390
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2024-08\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 200,
+      "missing_requested_cols": [],
+      "rows": 29951
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2024-08\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 24893
+    }
+  },
+  {
+    "year_month": "2024-09",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2024-09\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 67,
+      "missing_requested_cols": [],
+      "rows": 68341
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2024-09\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 200,
+      "missing_requested_cols": [],
+      "rows": 29383
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2024-09\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 24845
+    }
+  },
+  {
+    "year_month": "2024-10",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2024-10\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 67,
+      "missing_requested_cols": [],
+      "rows": 67216
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2024-10\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 200,
+      "missing_requested_cols": [],
+      "rows": 29127
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2024-10\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 24504
+    }
+  },
+  {
+    "year_month": "2024-11",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2024-11\\Nov 2024\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 67,
+      "missing_requested_cols": [],
+      "rows": 66235
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2024-11\\Nov 2024\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 200,
+      "missing_requested_cols": [],
+      "rows": 28924
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2024-11\\Nov 2024\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 23755
+    }
+  },
+  {
+    "year_month": "2024-12",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2024-12\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 67,
+      "missing_requested_cols": [],
+      "rows": 64627
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2024-12\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 200,
+      "missing_requested_cols": [],
+      "rows": 28154
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2024-12\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 23573
+    }
+  },
+  {
+    "year_month": "2025-01",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2025-01\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 67857
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2025-01\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 202,
+      "missing_requested_cols": [],
+      "rows": 28317
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2025-01\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 25753
+    }
+  },
+  {
+    "year_month": "2025-02",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2025-02\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 67953
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2025-02\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 202,
+      "missing_requested_cols": [],
+      "rows": 29211
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2025-02\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 25225
+    }
+  },
+  {
+    "year_month": "2025-03",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2025-03\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 68083
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2025-03\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 202,
+      "missing_requested_cols": [],
+      "rows": 29471
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2025-03\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 24901
+    }
+  },
+  {
+    "year_month": "2025-04",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2025-04\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 68253
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2025-04\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 202,
+      "missing_requested_cols": [],
+      "rows": 29514
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2025-04\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 24817
+    }
+  },
+  {
+    "year_month": "2025-05",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2025-05\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 68421
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2025-05\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 202,
+      "missing_requested_cols": [],
+      "rows": 29957
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2025-05\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 24705
+    }
+  },
+  {
+    "year_month": "2025-06",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2025-06\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 67856
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2025-06\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 202,
+      "missing_requested_cols": [],
+      "rows": 29706
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2025-06\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 24744
+    }
+  },
+  {
+    "year_month": "2025-07",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2025-07\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 68436
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2025-07\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 202,
+      "missing_requested_cols": [],
+      "rows": 30153
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2025-07\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 24477
+    }
+  },
+  {
+    "year_month": "2025-08",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2025-08\\CSV\\Características generales, seguridad social en salud y  educación.CSV",
+      "filename": "Características generales, seguridad social en salud y  educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 68577
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2025-08\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 202,
+      "missing_requested_cols": [],
+      "rows": 30155
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2025-08\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 24636
+    }
+  },
+  {
+    "year_month": "2025-09",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2025-09\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 68263
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2025-09\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 202,
+      "missing_requested_cols": [],
+      "rows": 30188
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2025-09\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 24355
+    }
+  },
+  {
+    "year_month": "2025-10",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2025-10\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 68710
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2025-10\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 202,
+      "missing_requested_cols": [],
+      "rows": 30807
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2025-10\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 24278
+    }
+  },
+  {
+    "year_month": "2025-11",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2025-11\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 68582
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2025-11\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 202,
+      "missing_requested_cols": [],
+      "rows": 30939
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2025-11\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 24069
+    }
+  },
+  {
+    "year_month": "2025-12",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2025-12\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 66559
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2025-12\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 202,
+      "missing_requested_cols": [],
+      "rows": 29611
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2025-12\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 37,
+      "missing_requested_cols": [],
+      "rows": 23850
+    }
+  },
+  {
+    "year_month": "2026-01",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2026-01\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 66606
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2026-01\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 208,
+      "missing_requested_cols": [],
+      "rows": 28359
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2026-01\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 36,
+      "missing_requested_cols": [],
+      "rows": 25025
+    }
+  },
+  {
+    "year_month": "2026-02",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2026-02\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 67736
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2026-02\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 208,
+      "missing_requested_cols": [],
+      "rows": 29892
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2026-02\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 36,
+      "missing_requested_cols": [],
+      "rows": 24342
+    }
+  },
+  {
+    "year_month": "2026-03",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2026-03\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 66909
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2026-03\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 208,
+      "missing_requested_cols": [],
+      "rows": 29691
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2026-03\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 36,
+      "missing_requested_cols": [],
+      "rows": 24114
+    }
+  },
+  {
+    "year_month": "2026-04",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2026-04\\CSV\\Capítulos de características generales, seguridad social en salud y educación.CSV",
+      "filename": "Capítulos de características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 67349
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2026-04\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 208,
+      "missing_requested_cols": [],
+      "rows": 29874
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2026-04\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 36,
+      "missing_requested_cols": [],
+      "rows": 24091
+    }
+  },
+  {
+    "year_month": "2026-05",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2026-05\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 67065
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2026-05\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 208,
+      "missing_requested_cols": [],
+      "rows": 29920
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2026-05\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 36,
+      "missing_requested_cols": [],
+      "rows": 23832
+    }
+  },
+  {
+    "year_month": "2026-06",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2026-06\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 66285
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2026-06\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 208,
+      "missing_requested_cols": [],
+      "rows": 29459
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2026-06\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 36,
+      "missing_requested_cols": [],
+      "rows": 23672
+    }
+  },
+  {
+    "year_month": "2026-07",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2026-07\\CSV\\Características generales, seguridad social en salud y educación.CSV",
+      "filename": "Características generales, seguridad social en salud y educación.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 66484
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2026-07\\CSV\\Ocupados.CSV",
+      "filename": "Ocupados.CSV",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 208,
+      "missing_requested_cols": [],
+      "rows": 29517
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2026-07\\CSV\\No ocupados.CSV",
+      "filename": "No ocupados.CSV",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 36,
+      "missing_requested_cols": [],
+      "rows": 23777
+    }
+  },
+  {
+    "year_month": "2026-08",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2026-08\\CSV\\Características generales, seguridad social en salud y educación.csv",
+      "filename": "Características generales, seguridad social en salud y educación.csv",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 65417
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2026-08\\CSV\\Ocupados.csv",
+      "filename": "Ocupados.csv",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 208,
+      "missing_requested_cols": [],
+      "rows": 28347
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2026-08\\CSV\\No ocupados.csv",
+      "filename": "No ocupados.csv",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 36,
+      "missing_requested_cols": [],
+      "rows": 24241
+    }
+  },
+  {
+    "year_month": "2026-09",
+    "caracter": {
+      "file": "data\\interim\\GEIH\\2026-09\\CSV\\Características generales, seguridad social en salud y educación.csv",
+      "filename": "Características generales, seguridad social en salud y educación.csv",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 55,
+      "missing_requested_cols": [],
+      "rows": 66424
+    },
+    "ocupados": {
+      "file": "data\\interim\\GEIH\\2026-09\\CSV\\Ocupados.csv",
+      "filename": "Ocupados.csv",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "total_cols": 208,
+      "missing_requested_cols": [],
+      "rows": 29018
+    },
+    "no_ocupados": {
+      "file": "data\\interim\\GEIH\\2026-09\\CSV\\No ocupados.csv",
+      "filename": "No ocupados.csv",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "total_cols": 36,
+      "missing_requested_cols": [],
+      "rows": 24138
+    }
+  }
+]

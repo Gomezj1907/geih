@@ -1,0 +1,177 @@
+treatment,outcome,outcome_label,QTR,coef,se,p_val,ci_lo,ci_hi
+bite_2025,log_formal_sal_emp,Log Formal Salaried Emp,2024Q1,-0.231,0.2411,0.3381,-0.7036,0.2416
+bite_2025,log_formal_sal_emp,Log Formal Salaried Emp,2024Q2,-0.2704,0.3151,0.3908,-0.8879,0.3472
+bite_2025,log_formal_sal_emp,Log Formal Salaried Emp,2024Q3,-0.4572,0.338,0.1762,-1.1197,0.2054
+bite_2025,log_formal_sal_emp,Log Formal Salaried Emp,2024Q4,-0.0565,0.2362,0.8108,-0.5196,0.4065
+bite_2025,log_formal_sal_emp,Log Formal Salaried Emp,2025Q1,0.3434,0.1689,0.042,0.0123,0.6745
+bite_2025,log_formal_sal_emp,Log Formal Salaried Emp,2025Q2,-0.1993,0.1814,0.2721,-0.5549,0.1564
+bite_2025,log_formal_sal_emp,Log Formal Salaried Emp,2025Q3,-0.0104,0.1979,0.9581,-0.3983,0.3775
+bite_2025,log_formal_sal_emp,Log Formal Salaried Emp,2025Q4,0.0,0.0,,0.0,0.0
+bite_2025,log_formal_sal_emp,Log Formal Salaried Emp,2026Q1,-0.205,0.2089,0.3266,-0.6145,0.2046
+bite_2025,log_formal_sal_emp,Log Formal Salaried Emp,2026Q2,-0.1836,0.2197,0.4034,-0.6142,0.247
+bite_2025,log_formal_sal_emp,Log Formal Salaried Emp,2026Q3,-0.188,0.2353,0.4244,-0.6492,0.2733
+bite_2025,informality_pension_pct,Pension Informality Rate (pp),2024Q1,1.6741,8.3888,0.8418,-14.768,18.1163
+bite_2025,informality_pension_pct,Pension Informality Rate (pp),2024Q2,8.258,10.2911,0.4223,-11.9126,28.4287
+bite_2025,informality_pension_pct,Pension Informality Rate (pp),2024Q3,12.9421,9.9557,0.1936,-6.5712,32.4553
+bite_2025,informality_pension_pct,Pension Informality Rate (pp),2024Q4,-3.2777,7.3945,0.6576,-17.771,11.2155
+bite_2025,informality_pension_pct,Pension Informality Rate (pp),2025Q1,-4.7997,5.9997,0.4237,-16.5591,6.9597
+bite_2025,informality_pension_pct,Pension Informality Rate (pp),2025Q2,8.9081,5.9655,0.1354,-2.7844,20.6006
+bite_2025,informality_pension_pct,Pension Informality Rate (pp),2025Q3,1.1857,6.7826,0.8612,-12.1082,14.4795
+bite_2025,informality_pension_pct,Pension Informality Rate (pp),2025Q4,0.0,0.0,,0.0,0.0
+bite_2025,informality_pension_pct,Pension Informality Rate (pp),2026Q1,-2.5,7.6928,0.7452,-17.5779,12.578
+bite_2025,informality_pension_pct,Pension Informality Rate (pp),2026Q2,-1.3744,8.5718,0.8726,-18.1752,15.4264
+bite_2025,informality_pension_pct,Pension Informality Rate (pp),2026Q3,-5.0737,9.2597,0.5837,-23.2226,13.0753
+bite_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2024Q1,1.8946,3.0556,0.5352,-4.0943,7.8835
+bite_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2024Q2,2.5823,2.4903,0.2998,-2.2988,7.4633
+bite_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2024Q3,3.3668,1.6875,0.046,0.0592,6.6744
+bite_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2024Q4,0.5146,2.0714,0.8038,-3.5453,4.5745
+bite_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2025Q1,1.8847,2.2953,0.4116,-2.6141,6.3836
+bite_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2025Q2,3.9356,2.1843,0.0716,-0.3455,8.2167
+bite_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2025Q3,0.7,1.3857,0.6134,-2.0159,3.4159
+bite_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2025Q4,0.0,0.0,,0.0,0.0
+bite_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2026Q1,-0.1664,2.0089,0.934,-4.1039,3.7711
+bite_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2026Q2,0.0062,2.3355,0.9979,-4.5713,4.5837
+bite_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2026Q3,-3.6185,2.6401,0.1705,-8.7932,1.5561
+bite_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2024Q1,0.8566,3.1711,0.787,-5.3587,7.072
+bite_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2024Q2,1.5443,2.8641,0.5897,-4.0692,7.1579
+bite_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2024Q3,1.8225,1.7586,0.3001,-1.6244,5.2694
+bite_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2024Q4,-1.1194,2.2214,0.6143,-5.4734,3.2345
+bite_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2025Q1,0.2507,2.3617,0.9155,-4.3783,4.8797
+bite_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2025Q2,2.3015,2.2735,0.3114,-2.1545,6.7575
+bite_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2025Q3,0.454,1.3796,0.7421,-2.2501,3.1581
+bite_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2025Q4,0.0,0.0,,0.0,0.0
+bite_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2026Q1,-0.1664,2.0089,0.934,-4.1039,3.7711
+bite_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2026Q2,0.0062,2.3355,0.9979,-4.5713,4.5837
+bite_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2026Q3,-2.2561,2.426,0.3524,-7.0111,2.4989
+bite_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2024Q1,2.1409,3.2142,0.5053,-4.1588,8.4407
+bite_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2024Q2,2.8286,2.9283,0.3341,-2.9109,8.5681
+bite_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2024Q3,3.0478,1.8441,0.0984,-0.5667,6.6623
+bite_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2024Q4,0.0954,2.2358,0.966,-4.2867,4.4775
+bite_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2025Q1,1.4656,2.5189,0.5607,-3.4716,6.4027
+bite_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2025Q2,3.5164,2.4478,0.1509,-1.2814,8.3142
+bite_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2025Q3,0.6369,1.3894,0.6467,-2.0863,3.3601
+bite_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2025Q4,0.0,0.0,,0.0,0.0
+bite_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2026Q1,-0.1664,2.0089,0.934,-4.1039,3.7711
+bite_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2026Q2,0.0062,2.3355,0.9979,-4.5713,4.5837
+bite_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2026Q3,-2.2735,2.4246,0.3484,-7.0259,2.4788
+bite_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2024Q1,-0.7205,5.2601,0.891,-11.0304,9.5893
+bite_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2024Q2,0.8578,4.2666,0.8407,-7.5047,9.2203
+bite_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2024Q3,0.4562,3.9654,0.9084,-7.3161,8.2284
+bite_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2024Q4,-0.8259,3.7545,0.8259,-8.1847,6.5329
+bite_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2025Q1,2.3385,2.9708,0.4312,-3.4843,8.1612
+bite_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2025Q2,2.7935,3.0164,0.3544,-3.1186,8.7057
+bite_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2025Q3,-2.1316,2.9087,0.4637,-7.8328,3.5695
+bite_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2025Q4,0.0,0.0,,0.0,0.0
+bite_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2026Q1,-3.8794,3.0365,0.2014,-9.831,2.0721
+bite_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2026Q2,2.2983,4.14,0.5788,-5.8162,10.4128
+bite_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2026Q3,1.3641,4.4625,0.7598,-7.3825,10.1107
+bite_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2024Q1,4.8829,6.5988,0.4593,-8.0507,17.8165
+bite_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2024Q2,6.5596,6.4476,0.309,-6.0777,19.1969
+bite_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2024Q3,-1.4757,4.8219,0.7596,-10.9267,7.9752
+bite_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2024Q4,0.253,4.0028,0.9496,-7.5924,8.0984
+bite_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2025Q1,8.5088,3.8553,0.0273,0.9525,16.0652
+bite_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2025Q2,6.6321,3.6545,0.0696,-0.5307,13.795
+bite_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2025Q3,1.9553,3.8817,0.6145,-5.6528,9.5635
+bite_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2025Q4,0.0,0.0,,0.0,0.0
+bite_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2026Q1,-7.9917,4.548,0.0789,-16.9059,0.9224
+bite_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2026Q2,2.6853,5.1545,0.6024,-7.4175,12.7881
+bite_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2026Q3,-4.0487,7.6815,0.5981,-19.1044,11.007
+bite_2025,log_real_med_wage,Log Real Median Wage,2024Q1,0.0278,0.1501,0.8533,-0.2664,0.3219
+bite_2025,log_real_med_wage,Log Real Median Wage,2024Q2,0.045,0.1566,0.7741,-0.262,0.3519
+bite_2025,log_real_med_wage,Log Real Median Wage,2024Q3,0.2302,0.193,0.2331,-0.1482,0.6085
+bite_2025,log_real_med_wage,Log Real Median Wage,2024Q4,0.0719,0.1642,0.6616,-0.2499,0.3936
+bite_2025,log_real_med_wage,Log Real Median Wage,2025Q1,0.5814,0.2146,0.0067,0.1609,1.002
+bite_2025,log_real_med_wage,Log Real Median Wage,2025Q2,0.1815,0.1636,0.2671,-0.1391,0.5021
+bite_2025,log_real_med_wage,Log Real Median Wage,2025Q3,0.0887,0.161,0.5819,-0.227,0.4043
+bite_2025,log_real_med_wage,Log Real Median Wage,2025Q4,0.0,0.0,,0.0,0.0
+bite_2025,log_real_med_wage,Log Real Median Wage,2026Q1,0.3696,0.189,0.0506,-0.0009,0.7401
+bite_2025,log_real_med_wage,Log Real Median Wage,2026Q2,0.1578,0.1862,0.3968,-0.2072,0.5228
+bite_2025,log_real_med_wage,Log Real Median Wage,2026Q3,0.2393,0.172,0.1642,-0.0978,0.5764
+kaitz_2025,log_formal_sal_emp,Log Formal Salaried Emp,2024Q1,0.0984,0.104,0.344,-0.1054,0.3021
+kaitz_2025,log_formal_sal_emp,Log Formal Salaried Emp,2024Q2,0.119,0.1379,0.3881,-0.1513,0.3894
+kaitz_2025,log_formal_sal_emp,Log Formal Salaried Emp,2024Q3,0.2174,0.1217,0.0739,-0.021,0.4559
+kaitz_2025,log_formal_sal_emp,Log Formal Salaried Emp,2024Q4,0.1164,0.1038,0.2618,-0.0869,0.3198
+kaitz_2025,log_formal_sal_emp,Log Formal Salaried Emp,2025Q1,-0.0528,0.1055,0.6168,-0.2596,0.154
+kaitz_2025,log_formal_sal_emp,Log Formal Salaried Emp,2025Q2,0.0181,0.112,0.8714,-0.2014,0.2377
+kaitz_2025,log_formal_sal_emp,Log Formal Salaried Emp,2025Q3,-0.077,0.0594,0.1951,-0.1934,0.0395
+kaitz_2025,log_formal_sal_emp,Log Formal Salaried Emp,2025Q4,0.0,0.0,,0.0,0.0
+kaitz_2025,log_formal_sal_emp,Log Formal Salaried Emp,2026Q1,0.1425,0.1034,0.1683,-0.0602,0.3452
+kaitz_2025,log_formal_sal_emp,Log Formal Salaried Emp,2026Q2,0.2383,0.077,0.002,0.0875,0.3892
+kaitz_2025,log_formal_sal_emp,Log Formal Salaried Emp,2026Q3,0.1137,0.0849,0.1802,-0.0526,0.2801
+kaitz_2025,informality_pension_pct,Pension Informality Rate (pp),2024Q1,-0.4392,2.1587,0.8388,-4.6704,3.7919
+kaitz_2025,informality_pension_pct,Pension Informality Rate (pp),2024Q2,-6.6667,4.6822,0.1545,-15.8439,2.5105
+kaitz_2025,informality_pension_pct,Pension Informality Rate (pp),2024Q3,-5.185,3.2598,0.1117,-11.5743,1.2043
+kaitz_2025,informality_pension_pct,Pension Informality Rate (pp),2024Q4,-3.5932,3.4567,0.2986,-10.3684,3.182
+kaitz_2025,informality_pension_pct,Pension Informality Rate (pp),2025Q1,-0.0561,3.021,0.9852,-5.9772,5.8651
+kaitz_2025,informality_pension_pct,Pension Informality Rate (pp),2025Q2,-2.0785,2.8587,0.4672,-7.6815,3.5245
+kaitz_2025,informality_pension_pct,Pension Informality Rate (pp),2025Q3,2.0279,2.7983,0.4686,-3.4567,7.5125
+kaitz_2025,informality_pension_pct,Pension Informality Rate (pp),2025Q4,0.0,0.0,,0.0,0.0
+kaitz_2025,informality_pension_pct,Pension Informality Rate (pp),2026Q1,0.1313,3.3001,0.9683,-6.3369,6.5996
+kaitz_2025,informality_pension_pct,Pension Informality Rate (pp),2026Q2,-4.6074,3.3807,0.1729,-11.2335,2.0188
+kaitz_2025,informality_pension_pct,Pension Informality Rate (pp),2026Q3,-2.5084,3.1617,0.4276,-8.7055,3.6886
+kaitz_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2024Q1,-2.4948,2.2567,0.2689,-6.9179,1.9284
+kaitz_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2024Q2,-2.2083,1.7137,0.1975,-5.5673,1.1506
+kaitz_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2024Q3,-2.5096,1.1545,0.0297,-4.7724,-0.2467
+kaitz_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2024Q4,-1.2661,1.008,0.2091,-3.2418,0.7097
+kaitz_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2025Q1,-3.0466,0.7287,0.0,-4.4748,-1.6184
+kaitz_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2025Q2,-3.3595,0.8849,0.0001,-5.0939,-1.625
+kaitz_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2025Q3,-0.8873,0.7809,0.2558,-2.4178,0.6432
+kaitz_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2025Q4,0.0,0.0,,0.0,0.0
+kaitz_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2026Q1,-0.515,1.7749,0.7717,-3.9938,2.9638
+kaitz_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2026Q2,-1.41,2.0421,0.4899,-5.4125,2.5925
+kaitz_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",2026Q3,-0.7161,1.9798,0.7176,-4.5965,3.1644
+kaitz_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2024Q1,-2.2436,2.3519,0.3401,-6.8534,2.3662
+kaitz_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2024Q2,-1.9572,1.7848,0.2728,-5.4553,1.5409
+kaitz_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2024Q3,-1.9839,1.233,0.1076,-4.4005,0.4327
+kaitz_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2024Q4,-0.6917,1.1293,0.5402,-2.9051,1.5216
+kaitz_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2025Q1,-2.4723,0.8513,0.0037,-4.1408,-0.8038
+kaitz_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2025Q2,-2.7852,1.0218,0.0064,-4.7879,-0.7824
+kaitz_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2025Q3,-0.8009,0.7866,0.3086,-2.3426,0.7408
+kaitz_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2025Q4,0.0,0.0,,0.0,0.0
+kaitz_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2026Q1,-0.515,1.7749,0.7717,-3.9938,2.9638
+kaitz_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2026Q2,-1.41,2.0421,0.4899,-5.4125,2.5925
+kaitz_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",2026Q3,-1.1703,1.8704,0.5315,-4.8363,2.4956
+kaitz_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2024Q1,-2.8437,2.2203,0.2003,-7.1954,1.508
+kaitz_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2024Q2,-2.5572,1.6439,0.1198,-5.7793,0.6649
+kaitz_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2024Q3,-2.531,1.1193,0.0237,-4.7249,-0.3372
+kaitz_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2024Q4,-1.2295,1.0502,0.2417,-3.2879,0.8289
+kaitz_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2025Q1,-3.0101,0.7037,0.0,-4.3893,-1.6309
+kaitz_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2025Q2,-3.3229,0.9156,0.0003,-5.1175,-1.5283
+kaitz_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2025Q3,-0.8818,0.7716,0.2531,-2.3942,0.6306
+kaitz_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2025Q4,0.0,0.0,,0.0,0.0
+kaitz_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2026Q1,-0.515,1.7749,0.7717,-3.9938,2.9638
+kaitz_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2026Q2,-1.41,2.0421,0.4899,-5.4125,2.5925
+kaitz_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",2026Q3,-1.1661,1.8634,0.5315,-4.8184,2.4862
+kaitz_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2024Q1,1.7843,1.325,0.1781,-0.8127,4.3813
+kaitz_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2024Q2,0.5318,1.204,0.6587,-1.8279,2.8916
+kaitz_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2024Q3,1.3154,1.5845,0.4065,-1.7903,4.4211
+kaitz_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2024Q4,2.5442,1.0326,0.0137,0.5203,4.5681
+kaitz_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2025Q1,1.5382,1.2674,0.2249,-0.9459,4.0223
+kaitz_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2025Q2,2.6303,1.7252,0.1273,-0.7511,6.0118
+kaitz_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2025Q3,3.1027,1.2182,0.0109,0.7151,5.4903
+kaitz_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2025Q4,0.0,0.0,,0.0,0.0
+kaitz_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2026Q1,4.2438,1.4065,0.0025,1.4872,7.0005
+kaitz_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2026Q2,2.6598,1.0395,0.0105,0.6224,4.6973
+kaitz_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",2026Q3,3.2262,1.5903,0.0425,0.1092,6.3432
+kaitz_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2024Q1,-3.1616,1.4831,0.033,-6.0685,-0.2547
+kaitz_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2024Q2,-3.1841,2.7361,0.2445,-8.5467,2.1786
+kaitz_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2024Q3,-1.1131,1.3887,0.4228,-3.8348,1.6087
+kaitz_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2024Q4,2.1853,1.2004,0.0687,-0.1674,4.538
+kaitz_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2025Q1,-4.2129,1.3885,0.0024,-6.9343,-1.4915
+kaitz_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2025Q2,-3.2119,2.6661,0.2283,-8.4375,2.0137
+kaitz_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2025Q3,0.6448,1.6711,0.6996,-2.6306,3.9202
+kaitz_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2025Q4,0.0,0.0,,0.0,0.0
+kaitz_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2026Q1,4.6578,2.2776,0.0409,0.1937,9.122
+kaitz_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2026Q2,3.0321,1.2336,0.014,0.6143,5.4499
+kaitz_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",2026Q3,8.263,2.4812,0.0009,3.3999,13.126
+kaitz_2025,log_real_med_wage,Log Real Median Wage,2024Q1,-0.0122,0.07,0.8618,-0.1494,0.125
+kaitz_2025,log_real_med_wage,Log Real Median Wage,2024Q2,-0.099,0.0844,0.2412,-0.2644,0.0665
+kaitz_2025,log_real_med_wage,Log Real Median Wage,2024Q3,-0.0785,0.1517,0.6051,-0.3759,0.219
+kaitz_2025,log_real_med_wage,Log Real Median Wage,2024Q4,-0.0469,0.0717,0.5132,-0.1873,0.0936
+kaitz_2025,log_real_med_wage,Log Real Median Wage,2025Q1,-0.3091,0.1099,0.0049,-0.5245,-0.0938
+kaitz_2025,log_real_med_wage,Log Real Median Wage,2025Q2,-0.1447,0.095,0.1279,-0.3309,0.0416
+kaitz_2025,log_real_med_wage,Log Real Median Wage,2025Q3,-0.2368,0.0433,0.0,-0.3216,-0.1519
+kaitz_2025,log_real_med_wage,Log Real Median Wage,2025Q4,0.0,0.0,,0.0,0.0
+kaitz_2025,log_real_med_wage,Log Real Median Wage,2026Q1,-0.2312,0.0892,0.0096,-0.4061,-0.0563
+kaitz_2025,log_real_med_wage,Log Real Median Wage,2026Q2,-0.0219,0.1089,0.841,-0.2354,0.1917
+kaitz_2025,log_real_med_wage,Log Real Median Wage,2026Q3,-0.0476,0.0854,0.5776,-0.215,0.1199

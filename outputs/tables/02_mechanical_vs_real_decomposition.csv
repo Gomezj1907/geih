@@ -1,0 +1,11 @@
+metric,value
+Mean Real SMMLV Jan-Sep 2025 (Dec 2025 COP),1449169.0
+Mean Real SMMLV Jan-Sep 2026 (Dec 2025 COP),1684446.0
+Real SMMLV increase (%),16.24
+F_2025(< T_2025) [% below 2025 SMMLV in 2025],54.05
+F_2025(< T_2026) [2025 workers below 2026 real SMMLV],67.47
+F_2026(< T_2025) [2026 workers below 2025 real SMMLV],40.58
+F_2026(< T_2026) [% below 2026 SMMLV in 2026],51.84
+Observed shift in <1 SMMLV (pp),-2.2
+Mechanical threshold shift component (pp),12.34
+Real wage distribution shift component (pp),-14.55

@@ -1,0 +1,147 @@
+dimension,category_code,category_label,n_ind_25_26,ind_cotiz_2025_k,ind_cotiz_2026_k,ind_diff_k,ind_se_diff_k,ind_p_diff,ind_yoy_pct,share_of_total_ind_growth_pct,n_priv_sal_25_26,priv_sal_formal_2025_k,priv_sal_formal_2026_k,priv_sal_diff_k,priv_sal_se_diff_k,priv_sal_p_diff,priv_sal_yoy_pct,ops_substitution_flag
+total,TOTAL_INDEP_4_5,"Total independientes cotizantes (P6430 en {4,5})",40625,1592.62,1764.35,171.73,33.16,0.0,10.78,100.0,156118,7513.06,7752.3,239.24,79.94,0.0028,3.18,Referencia agregada
+total,TOTAL_CUENTA_PROPIA_4,Total cuenta propia cotizantes (P6430 == 4),36337,1405.62,1554.39,148.77,30.91,0.0,10.58,86.63,156118,7513.06,7752.3,239.24,79.94,0.0028,3.18,Referencia agregada
+education_broad,Educación <= Bachillerato,Educación <= Bachillerato,9581,463.58,441.99,-21.59,16.44,0.1891,-4.66,-12.57,70994,3528.49,3515.36,-13.13,52.34,0.802,-0.37,Contracción indep.
+education_broad,Educación Superior (Téc./Univ./Posg.),Educación Superior (Téc./Univ./Posg.),31044,1129.03,1322.35,193.32,28.44,0.0,17.12,112.57,85124,3984.58,4236.94,252.37,57.06,0.0,6.33,Co-expansión
+education_detail,1. Ninguno / Básica primaria,1. Ninguno / Básica primaria,1568,78.35,69.18,-9.17,6.31,0.1462,-11.7,-5.34,7849,423.4,390.59,-32.81,15.95,0.0396,-7.75,Contracción indep.
+education_detail,2. Básica secundaria,2. Básica secundaria,1093,52.0,47.42,-4.58,5.19,0.3775,-8.81,-2.67,6893,345.72,350.08,4.36,14.85,0.7693,1.26,Contracción indep.
+education_detail,3. Educación media (Bachillerato),3. Educación media (Bachillerato),6971,334.69,327.47,-7.22,14.15,0.6099,-2.16,-4.2,56424,2765.29,2779.48,14.19,45.61,0.7557,0.51,Contracción indep.
+education_detail,4. Técnica / Tecnológica,4. Técnica / Tecnológica,6493,256.02,279.23,23.21,12.36,0.0603,9.07,13.52,34757,1539.92,1584.56,44.65,31.25,0.1531,2.9,Co-expansión
+education_detail,5. Universitaria,5. Universitaria,16240,566.83,650.5,83.67,19.08,0.0,14.76,48.72,38838,1839.82,1914.89,75.07,37.46,0.045,4.08,Co-expansión
+education_detail,6. Posgrado,6. Posgrado,8260,304.73,390.54,85.81,15.89,0.0,28.16,49.97,11357,598.92,732.7,133.78,24.26,0.0,22.34,Co-expansión
+age_group,18-28 (Jóvenes),18-28 (Jóvenes),5644,220.28,229.53,9.25,11.65,0.4273,4.2,5.38,36964,1860.41,1867.28,6.87,37.31,0.8539,0.37,Co-expansión
+age_group,29-44 (Adultos jóvenes),29-44 (Adultos jóvenes),19261,736.89,855.19,118.3,22.85,0.0,16.05,68.89,75642,3702.31,3850.93,148.62,53.69,0.0056,4.01,Co-expansión
+age_group,45-59 (Adultos maduros),45-59 (Adultos maduros),13029,541.1,577.34,36.23,18.39,0.0488,6.7,21.1,38096,1745.95,1831.84,85.89,34.51,0.0128,4.92,Co-expansión
+age_group,60+ (Mayores),60+ (Mayores),2691,94.34,102.29,7.95,6.94,0.2517,8.43,4.63,5405,204.27,201.68,-2.59,9.73,0.7903,-1.27,"Posible sustitución OPS (indep sube, asal. cae/estanca)"
+modality_p6765,P6765=1: Trabaja solo / prestación servicios sin negocio,P6765=1: Trabaja solo / prestación servicios sin negocio,25374,896.45,1038.41,141.96,24.9,0.0,15.84,82.66,0,0.0,0.0,0.0,0.0,1.0,,"Posible sustitución OPS (indep sube, asal. cae/estanca)"
+modality_p6765,P6765=2: Socio / familiar sin negocio establecido,P6765=2: Socio / familiar sin negocio establecido,216,11.04,10.48,-0.56,2.55,0.8262,-5.07,-0.33,0,0.0,0.0,0.0,0.0,1.0,,Estable / menor
+modality_p6765,P6765=3: Contratista subcontratado / destajo,P6765=3: Contratista subcontratado / destajo,81,5.03,5.08,0.05,1.5,0.9726,1.02,0.03,0,0.0,0.0,0.0,0.0,1.0,,Estable / menor
+modality_p6765,P6765=4: Otra modalidad independiente sin local,P6765=4: Otra modalidad independiente sin local,756,38.39,46.65,8.26,5.3,0.1193,21.52,4.81,0,0.0,0.0,0.0,0.0,1.0,,"Posible sustitución OPS (indep sube, asal. cae/estanca)"
+modality_p6765,P6765=5: Agropecuario cuenta propia,P6765=5: Agropecuario cuenta propia,118,5.06,4.09,-0.97,1.52,0.5223,-19.24,-0.57,0,0.0,0.0,0.0,0.0,1.0,,Estable / menor
+modality_p6765,P6765=6: Oficio ambulante / domicilio,P6765=6: Oficio ambulante / domicilio,7763,335.39,336.04,0.65,14.17,0.9635,0.19,0.38,0,0.0,0.0,0.0,0.0,1.0,,Estable / menor
+modality_p6765,P6765=7: Con negocio / empresa establecida,P6765=7: Con negocio / empresa establecida,6313,301.2,323.58,22.37,14.39,0.1201,7.43,13.03,0,0.0,0.0,0.0,0.0,1.0,,"Posible sustitución OPS (indep sube, asal. cae/estanca)"
+ciiu14,Actividades artísticas y otros serv.,Actividades artísticas y otros serv.,2544,112.31,116.63,4.32,8.77,0.6223,3.85,2.51,5313,219.89,239.33,19.44,11.63,0.0945,8.84,Co-expansión
+ciiu14,Actividades financieras y de seguros,Actividades financieras y de seguros,497,20.59,23.31,2.73,3.77,0.4693,13.25,1.59,6613,357.93,386.16,28.23,16.77,0.0923,7.89,Co-expansión
+ciiu14,Actividades inmobiliarias,Actividades inmobiliarias,453,24.36,20.7,-3.66,3.72,0.3251,-15.04,-2.13,4508,243.98,247.15,3.17,12.8,0.8044,1.3,Contracción indep.
+ciiu14,Actividades profesionales y admin.,Actividades profesionales y admin.,5323,218.36,260.21,41.85,12.53,0.0008,19.17,24.37,14044,770.67,800.99,30.32,23.76,0.202,3.93,Co-expansión
+ciiu14,"Admin. pública, educación y salud","Admin. pública, educación y salud",18461,597.44,718.86,121.41,19.82,0.0,20.32,70.7,27673,1120.49,1140.56,20.07,25.82,0.437,1.79,Co-expansión
+ciiu14,"Agricultura, ganadería y pesca","Agricultura, ganadería y pesca",650,32.08,34.25,2.17,4.24,0.6086,6.76,1.26,3699,305.21,284.49,-20.72,17.81,0.2447,-6.79,"Posible sustitución OPS (indep sube, asal. cae/estanca)"
+ciiu14,Alojamiento y servicios de comida,Alojamiento y servicios de comida,927,31.27,39.06,7.79,4.21,0.0645,24.9,4.54,9129,339.89,356.09,16.19,14.49,0.2639,4.76,Co-expansión
+ciiu14,Comercio y reparación de vehículos,Comercio y reparación de vehículos,4577,206.73,201.57,-5.16,11.24,0.6461,-2.5,-3.01,31722,1283.31,1374.45,91.14,29.06,0.0017,7.1,Contracción indep.
+ciiu14,Construcción,Construcción,1570,66.85,69.96,3.11,6.47,0.6304,4.66,1.81,9448,463.28,471.63,8.35,17.92,0.6413,1.8,Co-expansión
+ciiu14,"Electricidad, gas, agua y desechos","Electricidad, gas, agua y desechos",462,16.32,17.65,1.32,3.28,0.6864,8.1,0.77,4738,185.21,189.27,4.06,10.56,0.7003,2.19,Co-expansión
+ciiu14,Explotación de minas y canteras,Explotación de minas y canteras,58,2.62,2.54,-0.08,1.03,0.939,-3.01,-0.05,2134,119.46,116.78,-2.68,8.46,0.7509,-2.25,Estable / menor
+ciiu14,Industrias manufactureras,Industrias manufactureras,1472,86.49,78.42,-8.07,7.39,0.2747,-9.33,-4.7,21674,1293.4,1305.93,12.54,31.88,0.6941,0.97,Contracción indep.
+ciiu14,Información y comunicaciones,Información y comunicaciones,812,41.0,47.81,6.82,5.68,0.2301,16.62,3.97,5344,307.28,318.49,11.21,15.18,0.4601,3.65,Co-expansión
+ciiu14,Transporte y almacenamiento,Transporte y almacenamiento,2816,136.05,133.25,-2.8,9.12,0.7588,-2.06,-1.63,10075,502.37,520.93,18.56,18.79,0.3235,3.69,Contracción indep.
+edu_x_ciiu14,Educación <= Bachillerato | Actividades artísticas y otros serv.,Educación <= Bachillerato | Actividades artísticas y otros serv.,611,32.0,35.05,3.05,4.84,0.5284,9.53,1.78,2146,89.71,96.66,6.95,7.15,0.3313,7.74,Co-expansión
+edu_x_ciiu14,Educación <= Bachillerato | Actividades financieras y de seguros,Educación <= Bachillerato | Actividades financieras y de seguros,54,1.71,1.48,-0.24,0.65,0.7181,-13.78,-0.14,943,48.15,47.54,-0.61,5.58,0.9133,-1.26,Estable / menor
+edu_x_ciiu14,Educación <= Bachillerato | Actividades inmobiliarias,Educación <= Bachillerato | Actividades inmobiliarias,70,4.83,2.1,-2.73,1.44,0.0588,-56.55,-1.59,3351,182.6,183.9,1.29,11.13,0.9074,0.71,Contracción indep.
+edu_x_ciiu14,Educación <= Bachillerato | Actividades profesionales y admin.,Educación <= Bachillerato | Actividades profesionales y admin.,498,22.73,25.08,2.35,3.65,0.5202,10.33,1.37,4911,243.35,260.32,16.98,12.74,0.1827,6.98,Co-expansión
+edu_x_ciiu14,"Educación <= Bachillerato | Admin. pública, educación y salud","Educación <= Bachillerato | Admin. pública, educación y salud",1768,77.66,74.81,-2.85,6.39,0.6555,-3.67,-1.66,6939,311.92,289.2,-22.72,13.47,0.0916,-7.28,Contracción indep.
+edu_x_ciiu14,"Educación <= Bachillerato | Agricultura, ganadería y pesca","Educación <= Bachillerato | Agricultura, ganadería y pesca",340,17.71,18.53,0.82,3.1,0.7911,4.63,0.48,2609,245.32,209.65,-35.67,15.78,0.0238,-14.54,Estable / menor
+edu_x_ciiu14,Educación <= Bachillerato | Alojamiento y servicios de comida,Educación <= Bachillerato | Alojamiento y servicios de comida,410,15.92,17.36,1.45,2.89,0.6157,9.1,0.84,5734,206.64,223.95,17.31,11.06,0.1177,8.38,Co-expansión
+edu_x_ciiu14,Educación <= Bachillerato | Comercio y reparación de vehículos,Educación <= Bachillerato | Comercio y reparación de vehículos,2223,105.05,95.23,-9.82,7.75,0.2054,-9.35,-5.72,16248,650.53,698.2,47.67,20.15,0.018,7.33,Contracción indep.
+edu_x_ciiu14,Educación <= Bachillerato | Construcción,Educación <= Bachillerato | Construcción,622,31.83,31.71,-0.11,4.52,0.98,-0.36,-0.07,5246,269.32,274.21,4.89,13.61,0.7193,1.82,Estable / menor
+edu_x_ciiu14,"Educación <= Bachillerato | Electricidad, gas, agua y desechos","Educación <= Bachillerato | Electricidad, gas, agua y desechos",122,7.09,4.65,-2.44,1.81,0.1774,-34.44,-1.42,2287,97.69,94.71,-2.98,7.36,0.6854,-3.05,Contracción indep.
+edu_x_ciiu14,Educación <= Bachillerato | Explotación de minas y canteras,Educación <= Bachillerato | Explotación de minas y canteras,27,1.27,1.18,-0.09,0.62,0.8862,-6.99,-0.05,923,64.24,58.48,-5.76,5.96,0.3338,-8.97,Estable / menor
+edu_x_ciiu14,Educación <= Bachillerato | Industrias manufactureras,Educación <= Bachillerato | Industrias manufactureras,656,41.17,35.08,-6.09,4.96,0.2202,-14.79,-3.54,12297,742.0,723.72,-18.29,23.15,0.4296,-2.46,Contracción indep.
+edu_x_ciiu14,Educación <= Bachillerato | Información y comunicaciones,Educación <= Bachillerato | Información y comunicaciones,66,2.26,2.34,0.08,0.91,0.9297,3.57,0.05,1168,66.65,56.72,-9.93,6.35,0.1181,-14.9,Estable / menor
+edu_x_ciiu14,Educación <= Bachillerato | Transporte y almacenamiento,Educación <= Bachillerato | Transporte y almacenamiento,2113,102.37,97.28,-5.09,7.8,0.5143,-4.97,-2.96,6189,310.22,298.05,-12.17,14.01,0.385,-3.92,Contracción indep.
+edu_x_ciiu14,Educación Superior (Téc./Univ./Posg.) | Actividades artísticas y otros serv.,Educación Superior (Téc./Univ./Posg.) | Actividades artísticas y otros serv.,1933,80.31,81.58,1.27,7.24,0.8609,1.58,0.74,3167,130.18,142.68,12.5,9.14,0.1716,9.6,Co-expansión
+edu_x_ciiu14,Educación Superior (Téc./Univ./Posg.) | Actividades financieras y de seguros,Educación Superior (Téc./Univ./Posg.) | Actividades financieras y de seguros,443,18.87,21.84,2.96,3.71,0.4245,15.7,1.73,5670,309.77,338.61,28.84,15.78,0.0676,9.31,Co-expansión
+edu_x_ciiu14,Educación Superior (Téc./Univ./Posg.) | Actividades inmobiliarias,Educación Superior (Téc./Univ./Posg.) | Actividades inmobiliarias,383,19.54,18.6,-0.93,3.43,0.7851,-4.78,-0.54,1157,61.38,63.26,1.87,6.09,0.7582,3.05,Estable / menor
+edu_x_ciiu14,Educación Superior (Téc./Univ./Posg.) | Actividades profesionales y admin.,Educación Superior (Téc./Univ./Posg.) | Actividades profesionales y admin.,4825,195.63,235.13,39.51,11.97,0.001,20.19,23.01,9133,527.32,540.66,13.34,19.72,0.4987,2.53,Co-expansión
+edu_x_ciiu14,"Educación Superior (Téc./Univ./Posg.) | Admin. pública, educación y salud","Educación Superior (Téc./Univ./Posg.) | Admin. pública, educación y salud",16693,519.78,644.04,124.26,18.74,0.0,23.91,72.36,20734,808.58,851.36,42.79,21.84,0.0501,5.29,Co-expansión
+edu_x_ciiu14,"Educación Superior (Téc./Univ./Posg.) | Agricultura, ganadería y pesca","Educación Superior (Téc./Univ./Posg.) | Agricultura, ganadería y pesca",310,14.38,15.73,1.35,2.89,0.6408,9.38,0.79,1090,59.89,74.84,14.95,7.0,0.0326,24.97,Co-expansión
+edu_x_ciiu14,Educación Superior (Téc./Univ./Posg.) | Alojamiento y servicios de comida,Educación Superior (Téc./Univ./Posg.) | Alojamiento y servicios de comida,517,15.36,21.7,6.34,3.06,0.0383,41.28,3.69,3395,133.25,132.13,-1.12,8.93,0.9006,-0.84,"Posible sustitución OPS (indep sube, asal. cae/estanca)"
+edu_x_ciiu14,Educación Superior (Téc./Univ./Posg.) | Comercio y reparación de vehículos,Educación Superior (Téc./Univ./Posg.) | Comercio y reparación de vehículos,2354,101.68,106.33,4.66,8.04,0.5624,4.58,2.71,15474,632.78,676.24,43.46,20.28,0.0321,6.87,Co-expansión
+edu_x_ciiu14,Educación Superior (Téc./Univ./Posg.) | Construcción,Educación Superior (Téc./Univ./Posg.) | Construcción,948,35.02,38.25,3.23,4.62,0.4854,9.21,1.88,4202,193.96,197.41,3.46,11.35,0.7606,1.78,Co-expansión
+edu_x_ciiu14,"Educación Superior (Téc./Univ./Posg.) | Electricidad, gas, agua y desechos","Educación Superior (Téc./Univ./Posg.) | Electricidad, gas, agua y desechos",340,9.24,13.0,3.76,2.73,0.1681,40.75,2.19,2451,87.52,94.57,7.05,7.22,0.329,8.05,Co-expansión
+edu_x_ciiu14,Educación Superior (Téc./Univ./Posg.) | Explotación de minas y canteras,Educación Superior (Téc./Univ./Posg.) | Explotación de minas y canteras,31,1.35,1.36,0.01,0.82,0.9902,0.75,0.01,1211,55.22,58.29,3.08,5.94,0.6047,5.57,Estable / menor
+edu_x_ciiu14,Educación Superior (Téc./Univ./Posg.) | Industrias manufactureras,Educación Superior (Téc./Univ./Posg.) | Industrias manufactureras,816,45.32,43.34,-1.98,5.45,0.7161,-4.37,-1.15,9377,551.39,582.22,30.83,20.7,0.1364,5.59,Contracción indep.
+edu_x_ciiu14,Educación Superior (Téc./Univ./Posg.) | Información y comunicaciones,Educación Superior (Téc./Univ./Posg.) | Información y comunicaciones,746,38.74,45.48,6.74,5.58,0.2275,17.38,3.92,4176,240.64,261.78,21.14,13.73,0.1236,8.79,Co-expansión
+edu_x_ciiu14,Educación Superior (Téc./Univ./Posg.) | Transporte y almacenamiento,Educación Superior (Téc./Univ./Posg.) | Transporte y almacenamiento,703,33.68,35.97,2.29,4.62,0.6204,6.8,1.33,3886,192.16,222.88,30.72,11.94,0.0101,15.99,Co-expansión
+rama2d_r4,84,CIIU 84: Administración pública y defensa,9093,276.05,346.2,70.15,13.75,0.0,25.41,40.85,2270,101.69,101.1,-0.6,7.99,0.9403,-0.59,OPS sector público (Rama 84 Admin. Pública)
+rama2d_r4,86,CIIU 86: Atención de la salud humana,5361,188.98,223.43,34.44,11.17,0.002,18.22,20.06,15487,550.7,597.52,46.82,17.41,0.0072,8.5,Co-expansión sectorial
+rama2d_r4,69,CIIU 69: Actividades jurídicas y contables,2154,77.83,94.06,16.23,7.45,0.0294,20.86,9.45,1425,87.69,83.49,-4.2,7.82,0.5912,-4.79,"Bolsón sustitución (indep sube, asal. priv. cae/estanca)"
+rama2d_r4,71,CIIU 71: Arquitectura e ingeniería,736,20.79,36.82,16.03,4.14,0.0001,77.11,9.34,1858,92.34,106.08,13.74,7.98,0.085,14.88,Co-expansión sectorial
+rama2d_r4,85,CIIU 85: Educación,3277,110.46,121.95,11.49,7.9,0.1461,10.4,6.69,8132,388.66,362.47,-26.19,15.62,0.0936,-6.74,"Bolsón sustitución (indep sube, asal. priv. cae/estanca)"
+rama2d_r4,96,CIIU 96: Otras actividades servicios personales,645,31.71,41.22,9.51,4.92,0.0531,29.99,5.54,916,31.9,41.5,9.6,4.41,0.0293,30.09,Co-expansión sectorial
+rama2d_r4,73,CIIU 73: Publicidad y estudios de mercado,450,22.53,29.08,6.55,4.24,0.1224,29.06,3.81,667,46.49,50.67,4.18,6.21,0.5008,8.99,Co-expansión sectorial
+rama2d_r4,56,CIIU 56: Servicios de comida y bebida,817,29.22,35.57,6.35,4.1,0.1216,21.72,3.7,5841,255.78,266.45,10.67,12.97,0.4109,4.17,Co-expansión sectorial
+rama2d_r4,90,CIIU 90: Actividades creativas y artísticas,210,10.68,16.4,5.72,3.45,0.0974,53.49,3.33,65,5.68,4.22,-1.46,2.36,0.5368,-25.67,"Bolsón sustitución (indep sube, asal. priv. cae/estanca)"
+rama2d_r4,43,CIIU 43: Actividades especializadas constr.,508,23.23,26.8,3.57,3.81,0.3487,15.38,2.08,1950,104.82,104.37,-0.45,8.32,0.9572,-0.43,"Bolsón sustitución (indep sube, asal. priv. cae/estanca)"
+rama2d_r4,88,CIIU 88: Asistencia social sin alojamiento,598,16.48,19.84,3.36,2.67,0.2078,20.4,1.96,1423,61.17,57.03,-4.13,5.27,0.4323,-6.76,"Bolsón sustitución (indep sube, asal. priv. cae/estanca)"
+rama2d_r4,36,CIIU 36: Captación y dist. agua,209,5.72,8.41,2.69,1.98,0.1733,47.04,1.57,1240,54.55,52.0,-2.55,5.56,0.6472,-4.67,"Bolsón sustitución (indep sube, asal. priv. cae/estanca)"
+rama2d_r4,80,CIIU 80: Vigilancia y seguridad privada,78,1.74,4.24,2.5,1.26,0.0485,143.48,1.45,2075,96.45,96.71,0.25,7.9,0.9743,0.26,"Bolsón sustitución (indep sube, asal. priv. cae/estanca)"
+rama2d_r4,81,CIIU 81: Servicios a edificios y paisajismo,243,13.26,15.49,2.23,2.95,0.4506,16.81,1.3,1050,48.07,62.55,14.48,5.94,0.0148,30.13,Co-expansión sectorial
+rama2d_r4,87,CIIU 87: Atención residencial medicalizada,132,5.47,7.44,1.97,1.87,0.2924,36.02,1.15,361,18.28,22.45,4.17,3.58,0.2436,22.83,Variación menor / mixta
+rama2d_r4,15,CIIU 15: Cuero y calzado,52,2.64,4.34,1.7,1.58,0.281,64.41,0.99,632,34.9,41.13,6.23,5.02,0.2141,17.86,Variación menor / mixta
+rama2d_r4,45,CIIU 45: Comercio/mant. vehículos,747,32.61,34.3,1.69,4.55,0.7109,5.17,0.98,3492,154.08,156.96,2.88,9.8,0.7693,1.87,Variación menor / mixta
+rama2d_r4,62,CIIU 62: Desarrollo sistemas informáticos,445,23.21,24.81,1.6,4.13,0.6975,6.91,0.93,2111,145.4,150.97,5.57,10.75,0.604,3.83,Variación menor / mixta
+rama2d_r4,60,CIIU 60: Radio y programación,63,1.95,3.51,1.57,1.51,0.3005,80.45,0.91,327,19.84,16.61,-3.23,3.6,0.3701,-16.28,Variación menor / mixta
+rama2d_r4,20,CIIU 20: Químicos,36,1.28,2.83,1.55,1.09,0.1529,121.46,0.9,1298,89.22,93.24,4.02,8.05,0.6179,4.5,Variación menor / mixta
+rama2d_r4,58,CIIU 58: Edición,75,2.84,4.39,1.55,1.36,0.2547,54.52,0.9,338,17.63,24.19,6.56,3.96,0.0974,37.21,Variación menor / mixta
+rama2d_r4,55,CIIU 55: Alojamiento,110,2.05,3.49,1.44,0.97,0.1367,70.27,0.84,3288,84.11,89.64,5.52,6.39,0.3873,6.57,Variación menor / mixta
+rama2d_r4,65,CIIU 65: Seguros y fondos pensiones,219,8.02,9.27,1.25,2.25,0.5781,15.62,0.73,1922,106.87,93.79,-13.08,8.48,0.1229,-12.24,Variación menor / mixta
+rama2d_r4,72,CIIU 72: Investigación y desarrollo,57,1.39,2.61,1.22,1.1,0.2678,88.25,0.71,161,8.4,7.79,-0.61,2.55,0.8113,-7.25,Variación menor / mixta
+rama2d_r4,01,CIIU 01: Agropecuaria y caza,628,31.56,32.62,1.06,4.11,0.7973,3.34,0.61,3554,298.94,277.96,-20.99,17.74,0.2369,-7.02,Variación menor / mixta
+rama2d_r4,66,CIIU 66: Auxiliares financieros,77,3.81,4.81,0.99,1.8,0.5808,25.99,0.58,361,22.42,33.33,10.91,4.74,0.0215,48.65,Variación menor / mixta
+rama2d_r4,23,CIIU 23: Minerales no metálicos,28,1.18,2.16,0.98,1.03,0.338,83.53,0.57,1066,68.02,60.48,-7.54,6.47,0.2435,-11.09,Variación menor / mixta
+rama2d_r4,74,CIIU 74: Otras profesionales y científicas,518,27.22,28.19,0.96,4.36,0.8249,3.54,0.56,357,19.78,23.13,3.35,4.06,0.4088,16.95,Variación menor / mixta
+rama2d_r4,22,CIIU 22: Caucho y plástico,19,0.77,1.73,0.95,0.82,0.246,122.84,0.55,1308,96.92,94.55,-2.37,8.73,0.786,-2.45,Variación menor / mixta
+rama2d_r4,59,"CIIU 59: Cine, video y TV",81,6.58,7.53,0.95,2.58,0.7132,14.43,0.55,184,10.25,8.5,-1.75,2.36,0.4578,-17.1,Variación menor / mixta
+rama2d_r4,79,CIIU 79: Agencias de viaje y turismo,154,4.22,5.09,0.88,1.31,0.5025,20.77,0.51,474,19.54,20.24,0.7,3.59,0.846,3.57,Variación menor / mixta
+rama2d_r4,13,CIIU 13: Textiles,31,1.63,2.39,0.75,1.17,0.5186,46.07,0.44,400,37.25,37.69,0.44,6.76,0.9476,1.19,Variación menor / mixta
+rama2d_r4,32,CIIU 32: Otras manufacturas,110,6.97,7.71,0.74,2.35,0.7533,10.61,0.43,389,24.26,27.93,3.67,4.89,0.4527,15.14,Variación menor / mixta
+rama2d_r4,39,CIIU 39: Rama 39,18,1.46,2.14,0.68,1.61,0.6721,46.86,0.4,32,3.49,1.49,-2.0,1.46,0.1709,-57.39,Variación menor / mixta
+rama2d_r4,63,CIIU 63: Servicios de información,56,2.92,3.54,0.62,1.35,0.6438,21.34,0.36,122,9.51,10.29,0.78,3.08,0.8006,8.18,Variación menor / mixta
+rama2d_r4,50,CIIU 50: Rama 50,21,0.07,0.68,0.61,0.33,0.0614,878.41,0.36,146,7.62,3.77,-3.84,1.67,0.0213,-50.45,Variación menor / mixta
+rama2d_r4,08,CIIU 08: Otras minas,12,0.37,0.91,0.54,0.54,0.3173,144.95,0.31,195,14.66,9.84,-4.82,2.92,0.0994,-32.87,Variación menor / mixta
+rama2d_r4,30,CIIU 30: Rama 30,5,0.06,0.58,0.52,0.42,0.208,895.31,0.31,319,10.48,17.3,6.82,2.55,0.0075,65.03,Variación menor / mixta
+rama2d_r4,61,CIIU 61: Telecomunicaciones,92,3.5,4.03,0.52,1.58,0.7392,14.98,0.31,2262,104.65,107.93,3.28,8.24,0.6906,3.13,Variación menor / mixta
+rama2d_r4,64,CIIU 64: Servicios financieros,201,8.75,9.24,0.48,2.41,0.8413,5.52,0.28,4330,228.63,259.03,30.4,13.39,0.0232,13.3,Variación menor / mixta
+rama2d_r4,24,CIIU 24: Metalurgia,3,0.07,0.48,0.41,0.41,0.3211,549.9,0.24,230,9.92,16.15,6.23,3.21,0.0525,62.8,Variación menor / mixta
+rama2d_r4,14,CIIU 14: Confecciones,237,14.18,14.56,0.38,3.11,0.9017,2.71,0.22,2261,152.41,140.59,-11.82,10.66,0.2674,-7.76,Variación menor / mixta
+rama2d_r4,05,CIIU 05: Carbón,12,0.37,0.72,0.35,0.46,0.4511,92.84,0.2,706,41.95,40.67,-1.29,4.8,0.7884,-3.07,Variación menor / mixta
+rama2d_r4,42,CIIU 42: Obras ingeniería civil,450,16.15,16.41,0.26,3.11,0.9334,1.61,0.15,3419,158.6,178.68,20.08,10.94,0.0664,12.66,Variación menor / mixta
+rama2d_r4,93,CIIU 93: Deportivas y recreativas,249,12.45,12.72,0.26,3.19,0.9344,2.11,0.15,937,40.27,52.0,11.72,5.21,0.0244,29.11,Variación menor / mixta
+rama2d_r4,46,CIIU 46: Comercio al por mayor,603,24.48,24.71,0.23,3.74,0.951,0.94,0.13,7073,311.43,364.87,53.44,14.95,0.0003,17.16,Variación menor / mixta
+rama2d_r4,49,CIIU 49: Transporte terrestre,2427,117.82,118.02,0.2,8.58,0.9812,0.17,0.12,6008,311.99,301.87,-10.11,14.3,0.4793,-3.24,Variación menor / mixta
+rama2d_r4,77,CIIU 77: Alquiler y arrendamiento,87,3.12,3.32,0.2,1.2,0.8665,6.48,0.12,500,28.51,28.69,0.18,4.37,0.9672,0.63,Variación menor / mixta
+rama2d_r4,28,CIIU 28: Maquinaria y equipo,16,0.71,0.81,0.1,0.51,0.8373,14.64,0.06,317,20.89,24.47,3.58,4.01,0.3726,17.12,Variación menor / mixta
+rama2d_r4,09,CIIU 09: Serv. apoyo minería,7,0.13,0.16,0.03,0.14,0.8519,20.44,0.02,322,12.97,12.27,-0.7,2.73,0.7971,-5.4,Variación menor / mixta
+rama2d_r4,17,CIIU 17: Rama 17,9,0.7,0.61,-0.08,0.56,0.881,-12.12,-0.05,529,37.18,29.0,-8.19,4.33,0.0586,-22.02,Variación menor / mixta
+rama2d_r4,07,CIIU 07: Minerales metálicos,14,0.75,0.65,-0.1,0.48,0.8302,-13.65,-0.06,271,20.55,22.91,2.36,3.73,0.5275,11.48,Variación menor / mixta
+rama2d_r4,27,CIIU 27: Equipo eléctrico,13,0.54,0.42,-0.12,0.32,0.7156,-21.75,-0.07,531,30.64,28.53,-2.11,4.63,0.6483,-6.89,Variación menor / mixta
+rama2d_r4,52,CIIU 52: Almacenamiento y apoyo transp.,161,6.69,6.53,-0.16,1.87,0.9328,-2.35,-0.09,2339,105.01,123.55,18.54,8.78,0.0346,17.66,Variación menor / mixta
+rama2d_r4,78,CIIU 78: Actividades de empleo (temporales),61,2.47,2.32,-0.16,1.13,0.8901,-6.32,-0.09,577,32.15,40.46,8.31,5.1,0.1033,25.85,Variación menor / mixta
+rama2d_r4,29,CIIU 29: Vehículos automotores,12,0.91,0.71,-0.2,0.75,0.792,-21.57,-0.11,359,17.24,23.68,6.44,3.91,0.0998,37.36,Variación menor / mixta
+rama2d_r4,26,CIIU 26: Rama 26,7,0.48,0.18,-0.3,0.38,0.4239,-63.38,-0.18,134,12.93,8.02,-4.91,2.88,0.0886,-37.95,Variación menor / mixta
+rama2d_r4,95,CIIU 95: Mantenimiento computadores/enseres,285,14.01,13.66,-0.35,2.98,0.9064,-2.5,-0.2,258,13.91,11.29,-2.63,2.64,0.3192,-18.87,Variación menor / mixta
+rama2d_r4,38,CIIU 38: Recolección/reciclaje desechos,57,3.65,3.28,-0.37,1.46,0.7987,-10.2,-0.22,1283,52.53,55.54,3.02,5.98,0.6142,5.74,Variación menor / mixta
+rama2d_r4,92,CIIU 92: Juegos de azar,39,2.46,2.06,-0.4,1.16,0.732,-16.19,-0.23,973,30.17,36.98,6.81,4.0,0.0881,22.59,Variación menor / mixta
+rama2d_r4,91,CIIU 91: Bibliotecas y museos,60,4.24,3.74,-0.5,1.64,0.758,-11.89,-0.29,140,10.78,10.03,-0.75,2.76,0.7856,-6.96,Variación menor / mixta
+rama2d_r4,41,CIIU 41: Construcción edificaciones,612,27.47,26.75,-0.72,4.14,0.8618,-2.62,-0.42,4079,199.86,188.58,-11.28,11.33,0.3193,-5.65,Variación menor / mixta
+rama2d_r4,21,CIIU 21: Farmacéuticos,12,1.08,0.31,-0.77,0.74,0.2968,-71.05,-0.45,715,58.33,63.98,5.65,6.83,0.4084,9.68,Variación menor / mixta
+rama2d_r4,06,CIIU 06: Petróleo y gas,13,1.0,0.11,-0.89,0.56,0.1125,-88.97,-0.52,640,29.33,31.09,1.76,4.27,0.6799,6.01,Variación menor / mixta
+rama2d_r4,51,CIIU 51: Transporte aéreo,27,1.11,0.22,-0.89,0.55,0.105,-79.91,-0.52,474,24.62,32.97,8.35,4.92,0.0898,33.91,Variación menor / mixta
+rama2d_r4,11,CIIU 11: Bebidas,43,2.38,1.27,-1.11,1.06,0.2968,-46.6,-0.65,1190,54.95,59.0,4.05,6.16,0.5104,7.38,"Formalización asalariada (indep cae, asal. sube)"
+rama2d_r4,70,CIIU 70: Consultoría de gestión empresarial,362,20.77,19.58,-1.2,3.72,0.748,-5.76,-0.7,722,46.91,51.01,4.09,5.93,0.4901,8.73,"Formalización asalariada (indep cae, asal. sube)"
+rama2d_r4,16,CIIU 16: Madera,21,2.36,1.07,-1.29,1.04,0.2132,-54.8,-0.75,138,6.93,6.57,-0.35,1.98,0.8588,-5.09,Variación menor / mixta
+rama2d_r4,75,CIIU 75: Veterinaria,182,7.95,6.62,-1.33,1.89,0.4799,-16.76,-0.78,290,11.44,11.87,0.43,2.42,0.8602,3.73,Variación menor / mixta
+rama2d_r4,35,CIIU 35: Suministro electricidad/gas,173,5.29,3.68,-1.61,1.44,0.2625,-30.41,-0.94,2155,72.91,78.81,5.9,6.24,0.3443,8.09,"Formalización asalariada (indep cae, asal. sube)"
+rama2d_r4,33,CIIU 33: Instalación/mantenimiento maq.,170,10.69,8.82,-1.87,2.67,0.484,-17.45,-1.09,726,41.57,40.34,-1.23,5.24,0.8141,-2.96,Variación menor / mixta
+rama2d_r4,82,CIIU 82: Apoyo a oficinas / BPO / call centers,241,15.06,12.8,-2.26,3.12,0.4692,-15.02,-1.32,3888,232.89,218.29,-14.59,12.56,0.2453,-6.27,Variación menor / mixta
+rama2d_r4,18,CIIU 18: Impresión,50,4.29,2.02,-2.28,1.52,0.1351,-52.99,-1.32,289,22.31,18.96,-3.35,3.7,0.3647,-15.02,Variación menor / mixta
+rama2d_r4,99,CIIU 99: Organizaciones extraterritoriales,38,3.94,1.66,-2.28,1.86,0.2202,-57.84,-1.33,68,5.15,4.13,-1.03,1.84,0.5768,-19.91,Variación menor / mixta
+rama2d_r4,25,CIIU 25: Productos metálicos,177,10.07,7.55,-2.52,2.32,0.2788,-24.98,-1.46,1758,86.46,100.98,14.52,7.7,0.0592,16.8,"Formalización asalariada (indep cae, asal. sube)"
+rama2d_r4,53,CIIU 53: Correo y mensajería,180,10.35,7.78,-2.57,2.31,0.2665,-24.84,-1.5,1108,53.14,58.76,5.62,6.16,0.3612,10.58,"Formalización asalariada (indep cae, asal. sube)"
+rama2d_r4,10,CIIU 10: Alimentos,279,15.24,12.63,-2.61,3.06,0.3937,-17.12,-1.52,6065,328.69,321.72,-6.97,14.8,0.6375,-2.12,Variación menor / mixta
+rama2d_r4,31,CIIU 31: Muebles,139,8.11,5.2,-2.91,1.93,0.1308,-35.86,-1.69,905,47.4,48.24,0.84,5.51,0.8788,1.77,Variación menor / mixta
+rama2d_r4,68,CIIU 68: Actividades inmobiliarias,453,24.36,20.7,-3.66,3.72,0.3251,-15.04,-2.13,4508,243.98,247.15,3.17,12.8,0.8044,1.3,"Formalización asalariada (indep cae, asal. sube)"
+rama2d_r4,47,CIIU 47: Comercio al por menor,3227,149.63,142.55,-7.08,9.56,0.4593,-4.73,-4.12,21157,817.8,852.62,34.82,22.45,0.1209,4.26,"Formalización asalariada (indep cae, asal. sube)"
+rama2d_r4,94,CIIU 94: Asociaciones y sindicatos,1018,32.8,25.17,-7.64,3.73,0.0406,-23.28,-4.45,1952,81.98,79.16,-2.82,7.03,0.6881,-3.44,Variación menor / mixta
+cross_sector_correlation,Corr_RAMA2D_All,"Correlación entre ΔIndep y ΔAsalPrivFormal (Corr_RAMA2D_All, N=67 ramas 2D)",67,,,0.0924,,0.457,-0.0362,,67,,,,,0.7712,,r_niveles=+0.092 (p=0.457); r_tasas=-0.036 (p=0.771)
+cross_sector_correlation,Corr_RAMA2D_Excl84,"Correlación entre ΔIndep y ΔAsalPrivFormal (Corr_RAMA2D_Excl84, N=66 ramas 2D)",66,,,0.2251,,0.0691,-0.034,,66,,,,,0.7862,,r_niveles=+0.225 (p=0.069); r_tasas=-0.034 (p=0.786)

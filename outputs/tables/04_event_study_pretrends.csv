@@ -1,0 +1,17 @@
+treatment,outcome,outcome_label,n_obs,n_clusters,pretrend_F,pretrend_p
+bite_2025,log_formal_sal_emp,Log Formal Salaried Emp,759,23,2.966,0.0239
+bite_2025,informality_pension_pct,Pension Informality Rate (pp),759,23,2.278,0.0662
+bite_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",759,23,1.793,0.1394
+bite_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",759,23,0.779,0.6115
+bite_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",759,23,1.181,0.3531
+bite_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",759,23,1.255,0.317
+bite_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",759,23,2.364,0.0581
+bite_2025,log_real_med_wage,Log Real Median Wage,759,23,4.538,0.0029
+kaitz_2025,log_formal_sal_emp,Log Formal Salaried Emp,759,23,2.369,0.0577
+kaitz_2025,informality_pension_pct,Pension Informality Rate (pp),759,23,0.986,0.4664
+kaitz_2025,mean_usual_hours_priv,"Usual Hours (Priv Sal, Observed)",759,23,15.239,0.0
+kaitz_2025,resid_hours_priv_s1base,"Residual Hours (Priv Sal, S1-2025 Base)",759,23,5.752,0.0007
+kaitz_2025,resid_hours_priv_2025base,"Residual Hours (Priv Sal, Full-2025 Base)",759,23,9.249,0.0
+kaitz_2025,lt30_priv_pct,"Share <30h (Priv Sal, pp)",759,23,7.319,0.0001
+kaitz_2025,lt40_priv_pct,"Share <40h (Priv Sal, pp)",759,23,47.266,0.0
+kaitz_2025,log_real_med_wage,Log Real Median Wage,759,23,27.063,0.0

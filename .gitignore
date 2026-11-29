@@ -1,0 +1,6 @@
+data/
+_vendor/
+__pycache__/
+*.part
+.venv/
+outputs/processed/
