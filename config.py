@@ -2,7 +2,7 @@
 
 Los datos (8,7 GB, fuera de git) se ubican con la variable de entorno GEIH_DATA; por defecto,
 <repo>/data. La caché de microdatos en parquet, con GEIH_CACHE; por defecto, <datos>/cache.
-En un worktree o un clon nuevo:  $env:GEIH_DATA = "C:\\dev\\geih\\data"
+En un worktree o un clon nuevo:  $env:GEIH_DATA = "<ruta-a-datos>"
 """
 from __future__ import annotations
 

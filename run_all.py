@@ -55,7 +55,7 @@ DANE = [  # pruebas T1–T16 sobre el cambio de muestra de 2026-01 (paquete DANE
     "src/discontinuidad_2026/t16_matriz_veredicto.py",
     "src/discontinuidad_2026/cifras_dane.py",              # fragmento resultados/discontinuidad_2026/cifras_dane.csv
 ]
-FINAL = ["src/brief/cifras.py"]
+FINAL = ["src/brief/cifras.py", "scripts/verificar_docs.py"]
 
 
 def correr(script: str, args: list[str] | None = None) -> None:

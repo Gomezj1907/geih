@@ -11,7 +11,7 @@ La única lectura que el código vigente hace de esta carpeta es `config.TABLAS_
 | [`src_v0/`](src_v0/) | Pipeline previo: `01_build_panel.py` … `09_sample_vs_recording.py` y `make_editorial_charts.py`. Lo escribió un agente anterior (commits `cfab8ff` y `1c6aab6`; la etiqueta `v0-previo` marca ese estado). | Superado. Tiene los errores E1–E13 descritos abajo. |
 | [`outputs_v0/`](outputs_v0/) | Salidas de `src_v0`: 74 tablas (`tables/`), 31 gráficos técnicos y 5 editoriales (`charts/`) y 7 informes narrativos `.md` escritos a mano. | Histórico. Contiene cifras descartadas; ver "Descartes". |
 | [`auditoria_sesion1/`](auditoria_sesion1/) | Los cuatro documentos de la auditoría clean room (sesión 1): `INFORME_AUDITORIA.md`, `VERIFICACION_INDEPENDIENTE.md`, `ROBUSTEZ_5_3.md`, `MAPA_REPO.md`. | Vigentes en su contenido, condensados en [`docs/AUDITORIA_INTERNA.md`](../docs/AUDITORIA_INTERNA.md). Las rutas que citan (`audit/aNN_*.py`, `audit/resultados/`, `audit/cifras_verificadas.csv`) son las de antes de la reorganización. |
-| [`handoffs/`](handoffs/) | Instrucciones entre sesiones de trabajo (`HANDOFF_1_auditoria.md`; `HANDOFF_2_brief.md` se archivará al cierre de la reorganización). | Contexto de gestión, no metodología. |
+| [`handoffs/`](handoffs/) | Instrucciones entre sesiones de trabajo ([`HANDOFF_1_auditoria.md`](handoffs/HANDOFF_1_auditoria.md) y [`HANDOFF_2_brief.md`](handoffs/HANDOFF_2_brief.md)). | Contexto de gestión, no metodología. |
 | [`brief_v1/`](brief_v1/) | Primer borrador del policy brief (PDF y HTML). | **Superado**: incluye hallazgos descartados. Ver [`brief_v1/README.md`](brief_v1/README.md). |
 
 ## Equivalencias: de la ruta anterior a la actual

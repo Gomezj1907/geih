@@ -32,18 +32,18 @@ Por eso todo el trabajo previo se trató como hipótesis y se replicó desde cer
 - La identidad OCI + DSI + FFT = 1 se cumple en el 100 % de la PET.
 - El cargador acepta las irregularidades de los ZIP del DANE: ZIP anidados, nombres de módulo variables y separadores `;` y `,`.
 
-**Reproducir:** `python run_all.py` (ver el [README](../README.md)). Regenera las 80 filas de `cifras.csv`.
+**Reproducir:** `python run_all.py` (ver el [README](../README.md)). Regenera las 154 filas de `cifras.csv` (71 del brief y 83 del paquete DANE).
 
-### Resultado global (80 filas de `cifras.csv`)
+### Resultado global (154 filas de `cifras.csv`: 71 del brief y 83 del paquete DANE)
 
 | Columna `coincide` | Filas | Lectura |
 |---|---:|---|
-| `si` | 46 | Replica dentro de la tolerancia. |
-| `misma_conclusion` | 12 | Mismo signo y misma conclusión; p-valor distinto (otro método de EE). |
+| `si` | 94 | Replica dentro de la tolerancia (38 del brief y 56 del paquete DANE). |
+| `misma_conclusion` | 14 | Mismo signo y misma conclusión; p-valor distinto (12 del brief y 2 del paquete DANE). |
 | `no` | 6 | I11 y BR2.80M (convención o bandas de edad, inmateriales); C_occ_pet (no explicada, n.s. en ambas versiones); S01–S03 (Shapley, corregido: error E1). |
-| `sin_previo` | 16 | Cifras nuevas de la auditoría (robustez, repesado ampliado, magnitudes) y la cita externa. |
+| `sin_previo` | 40 | Cifras nuevas de la auditoría (15 del brief y 25 del paquete DANE). |
 
-Por veredicto: 55 confirmadas, 2 confirmadas con p distinto, 3 corregidas, 12 nuevas, 2 nuevas de sensibilidad, 4 eliminadas, 1 no replicada exacta (inmaterial) y 1 fuente externa. En la columna `aprobada_brief` hay 58 `si`, 7 `condicional` (solo con la redacción de la columna `nota`) y 15 `no`.
+Por veredicto: 105 confirmadas, 2 confirmadas con p distinto, 3 corregidas, 36 nuevas, 2 nuevas de sensibilidad, 4 eliminadas, 1 no replicada exacta (inmaterial) y 1 fuente externa. En la columna `aprobada_brief` hay 127 `si`, 8 `condicional` (solo con la redacción de la columna `nota`) y 19 `no`. (Antes de unir el fragmento DANE —y retirar los 9 ids duplicados E01–E09— la tabla del brief tenía 80 filas.)
 
 ## 3. Veredicto por cifra
 
@@ -57,7 +57,7 @@ Estados: **confirmada** (replica), **corregida** (valor nuevo), **condicional** 
 | V02 | TD promedio jul.–sep. 2026 (%) | 8,493 | 8,495 | confirmada |
 | V03 | Informalidad DANE jul.–sep. 2026 (%) | 54,51 | 54,5129 (DANE: 54,5129) | confirmada |
 
-CINE 11 de los ocupados 2024–2025 contra el anexo del DANE: máx. \|dif\| < 0,001 mil (doc.).
+CINE 11 de los ocupados 2024–2025 contra el anexo del DANE: máx. \|dif\| = 0,0004 miles (D02).
 
 ### 3.2 Salario mínimo, vara fija e ingresos (ocupados con INGLABO > 0, ene.–sep. 2026 vs. 2025)
 
@@ -174,7 +174,7 @@ Estas cifras están en el fragmento del paquete DANE (`resultados/discontinuidad
 | D46 (antes E08) | Apartamento, 23 ciudades, escalón | +2,53 pp | +2,53 pp | confirmada |
 | D65 (antes E09) | CINE 8 (posgrado), 35–60, cambio ene.–sep. | +1,01 pp | +1,01 pp | confirmada |
 
-Con la ventana 2022–26, el escalón rural es −1,28 pp (p = 0,001), no el −1,13 (p = 0,052) de la ventana corta (doc.).
+Con la ventana 2022–26, el escalón rural es −1,28 pp (D19; p = 0,001, D20), no el −1,13 pp (D17; p = 0,052, D18) de la ventana corta.
 
 ### 3.8 Eliminadas y fuente externa
 
@@ -229,10 +229,10 @@ Afirmaciones del trabajo previo que **no** se usan.
 La ficha previa (§9 de `archive/outputs_v0/09_muestra_vs_registro.md`) se replicó desde los ZIP crudos. Ninguna cifra cambia de signo ni de orden de magnitud, pero hacían falta cuatro correcciones de redacción:
 1. El rótulo "23 Ciudades (`CLASE == 1`)" debe decir `CLASE == 1` y `AREA ∈ 23 ciudades`.
 2. Hay que declarar la ventana del escalón y reportar también la serie larga, en la que el rural es significativo (D13, D14).
-3. La estacionalidad "positiva o ≈ 0" de los saltos dic. → ene. previos solo vale para la serie ponderada. Sin ponderar, dic. 2023 → ene. 2024 fue −1,57 pp (doc.).
+3. La estacionalidad "positiva o ≈ 0" de los saltos dic. → ene. previos solo vale para la serie ponderada. Sin ponderar, dic. 2023 → ene. 2024 fue −1,57 pp (D33).
 4. La descomposición de Kitagawa del informante se replicó en el paquete DANE (T13; D72–D74: +0,028 pp, −1,17 % del cambio nacional), así que se mantiene.
 
-El paquete corregido (nota, anexo técnico por prueba T1–T16 y tablas) lo prepara otro frente de la reorganización en [`docs/dane_2026/`](dane_2026/), con el código en [`src/discontinuidad_2026/`](../src/discontinuidad_2026/). **Ese es el documento vigente sobre la discontinuidad de 2026.** Esta sección solo resume lo que la auditoría encontró.
+El paquete corregido (nota, anexo técnico por prueba T1–T16 y tablas) está en [`docs/dane_2026/`](dane_2026/), con el código en [`src/discontinuidad_2026/`](../src/discontinuidad_2026/). **Ese es el documento vigente sobre la discontinuidad de 2026.** Esta sección solo resume lo que la auditoría encontró.
 
 ## 7. Pendientes
 

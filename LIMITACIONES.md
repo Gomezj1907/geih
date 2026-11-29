@@ -7,7 +7,7 @@ Lo que las cifras de [`resultados/cifras.csv`](resultados/cifras.csv) **no** per
 La GEIH pública no trae las unidades primarias de muestreo (UPM, el segmento) ni los estratos de diseño. Los EE a nivel persona agrupan por vivienda (`DIRECTORIO`), así que omiten el efecto de diseño de la muestra por conglomerados.
 
 - **Todos los p-valores a nivel persona son aproximados y probablemente optimistas.** Esto vale para la réplica vigente y valía para el pipeline previo (error E10).
-- El método de EE importa en los casos de frontera. El bunching en pp de la PET a $2,50 M da p = 0,016 con una regresión sobre la PET y p = 0,037 con totales y la PET fija (BP2.50M, BPp2.50M).
+- El método de EE importa en los casos de frontera. El bunching en pp de la PET a $2,50 M (−0,544 pp, BP2.50M) da p = 0,016 con una regresión sobre la PET y p = 0,037 con totales y la PET fija (BPp2.50M).
 - Agrupar por dominio con 3 a 5 conglomerados no es confiable. La brecha de RELAB se prueba con N = 14 ramas.
 - Las celdas usan 200 o 93 conglomerados, que es un número adecuado. Aun así, cada celda es un agregado de una encuesta con el mismo problema de diseño.
 
@@ -62,9 +62,9 @@ Por eso es **condicional**: no se llama "significativa" sin matiz y se puede omi
 
 ## 7. Kitagawa
 
-La ficha previa para el DANE incluía una descomposición de Kitagawa del cambio en el informante (−1,17 %). La auditoría inicial no la replicó; el paquete DANE sí, con código reproducible (`src/discontinuidad_2026/t13_informante_kitagawa.py`; ids D72–D74 en `resultados/cifras.csv`), y da el mismo valor.
+La ficha previa para el DANE incluía una descomposición de Kitagawa del cambio en el informante (−1,17 %, D73). La auditoría inicial no la replicó; el paquete DANE sí, con código reproducible (`src/discontinuidad_2026/t13_informante_kitagawa.py`; ids D72–D74 en `resultados/cifras.csv`), y da el mismo valor.
 - Su alcance es limitado: solo separa dos grupos (autorreporte y proxy), así que no descarta otros cambios en la forma de responder.
-- El argumento no depende de ella: el autorreporte (`P6016`) es estable (nacional 97,70 → 97,52 %; 23 ciudades 98,32 → 98,36 %).
+- El argumento no depende de ella: el autorreporte (`P6016`) es estable (nacional 97,76 → 97,52 %; 23 ciudades 98,33 %, D70, → 98,36 %, D71).
 
 ## Otras cautelas
 

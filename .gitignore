@@ -4,3 +4,4 @@ __pycache__/
 *.part
 .venv/
 archive/outputs_v0/processed/
+resultados/discontinuidad_2026/paquete/

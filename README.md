@@ -4,10 +4,10 @@ Este repo audita con los microdatos de la Gran Encuesta Integrada de Hogares (GE
 
 ## Hallazgos (ene.–sep. 2026 frente a 2025)
 
-1. **Ingresos.** Con una vara fija ajustada por inflación, los ocupados que ganan menos que el mínimo de 2025 pasaron de 44,9 % a 38,7 % (−6,2 pp; −5,4 pp corrigiendo el cambio de muestra de 2026). La mediana del ingreso laboral real subió unos $220k.
-2. **La "cifra escandalosa"** (+3,7 pp bajo el mínimo vigente) es sobre todo la línea moviéndose: subirla sumó unos 15 pp y el alza del ingreso real restó unos 11 pp.
-3. **Salarios.** Donde el mínimo muerde más, el salario real por hora subió entre 5 y 8 % más que donde muerde menos (de p25 a p75 de exposición).
-4. **Empleo.** No detectamos destrucción de empleo en nueve meses. En el empleo formal cerca del mínimo, el balance neto está entre −725k y −137k personas según la ventana y el repesado, y en las ventanas anchas es pequeño.
+1. **Ingresos.** Con una vara fija ajustada por inflación, los ocupados que ganan menos que el mínimo de 2025 pasaron de 44,9 % <!-- I01 --> a 38,7 % <!-- I02 --> (−6,2 pp <!-- I03 -->; −5,4 pp <!-- I06 --> corrigiendo el cambio de muestra de 2026). La mediana del ingreso laboral real subió unos $220k <!-- I07 -->.
+2. **La "cifra escandalosa"** (+3,7 pp <!-- I09 --> bajo el mínimo vigente) es sobre todo la línea moviéndose: subirla sumó unos 15 pp <!-- S01 --> y el alza del ingreso real restó unos 11 pp <!-- S02 -->.
+3. **Salarios.** Donde el mínimo muerde más, el salario real por hora subió entre 5 <!-- P01 --> y 8 % <!-- P02 --> más que donde muerde menos (de p25 a p75 de exposición).
+4. **Empleo.** No detectamos destrucción de empleo en nueve meses. En el empleo formal cerca del mínimo, el balance neto está entre −725k <!-- BA2.15M --> y −137k <!-- B2.50M --> personas según la ventana y el repesado, y en las ventanas anchas es pequeño.
 5. **Datos.** La muestra urbana de la GEIH cambió en enero de 2026 (hogares de mayor nivel socioeconómico). Lo corregimos repesando 2026 a la estructura de 2025 y consultamos al DANE.
 
 Cada número tiene su fila, su script y su veredicto en [`resultados/cifras.csv`](resultados/cifras.csv) (ids I01–I03, I06, I07, I09, S01–S03, P01–P02, BA2.15M, B2.50M, F05, C_occ_pet). Lo que estas cifras **no** permiten afirmar está en [`LIMITACIONES.md`](LIMITACIONES.md).
@@ -20,14 +20,14 @@ Cada número tiene su fila, su script y su veredicto en [`resultados/cifras.csv`
    ```
 2. **Ubicación de los datos**, solo si no están en `<repo>/data`, por ejemplo en un worktree o en un clon nuevo:
    ```powershell
-   $env:GEIH_DATA = "C:\dev\geih\data"
+   $env:GEIH_DATA = "<ruta-a-datos>"
    ```
 3. **Entorno:** Python 3.12 con pandas, numpy, scipy, statsmodels, pyarrow, openpyxl y matplotlib (`uv sync` si el repo trae `pyproject.toml`).
 4. **Correr todo:**
    ```powershell
    python run_all.py
    ```
-   - Va de los ZIP crudos a `resultados/cifras.csv`.
+   - Va de los ZIP crudos a `resultados/cifras.csv` y verifica la coherencia de los documentos.
    - La primera vez construye la caché en `data/cache/` (unos 5 min); después tarda unos 3,5 min.
    - `--forzar` vuelve a leer los ZIP. `--solo brief` o `--solo dane` corren un solo bloque.
 
@@ -42,7 +42,9 @@ geih/
 ├── config.py               ← parámetros y rutas (única fuente)
 ├── run_all.py              ← punto de entrada: crudos → cifras
 ├── scripts/
-│   └── descargar_geih.py   ← descarga y verifica los microdatos del DANE
+│   ├── descargar_geih.py   ← descarga y verifica los microdatos del DANE
+│   ├── empaquetar_dane.py  ← arma el ZIP del paquete técnico para el DANE
+│   └── verificar_docs.py   ← verifica cifras, enlaces y prohibiciones en los docs
 ├── src/
 │   ├── comun/              ← cargador desde los ZIP, deflactor, estadística, definiciones
 │   ├── brief/              ← un script por cifra del brief y el script que escribe cifras.csv

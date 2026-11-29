@@ -2,7 +2,7 @@
 
 > Definiciones con las que se calculan las cifras de [`resultados/cifras.csv`](../resultados/cifras.csv).
 > Los parámetros (SMMLV, vara, ventanas, topes, bandas de edad, lista de ciudades) están en [`config.py`](../config.py): ningún script los escribe por su cuenta.
-> El código vive en [`src/comun/`](../src/comun/) (carga, deflactor, estadística, definiciones) y [`src/brief/`](../src/brief/) (un script por cifra). Los nombres de los scripts se están ordenando; por eso aquí se enlazan las carpetas.
+> El código vive en [`src/comun/`](../src/comun/) (carga, deflactor, estadística, definiciones), [`src/brief/`](../src/brief/) (un script por cifra del brief) y [`src/discontinuidad_2026/`](../src/discontinuidad_2026/) (pruebas T1–T16 del paquete DANE).
 
 ## 1. Datos
 
@@ -13,7 +13,7 @@
   - verifica que no haya duplicados ni registros sin pareja;
   - guarda un parquet por mes en `data/cache/`.
 - **Factor de expansión:** `FEX_C18` en todas las cifras, salvo las repesadas (§5).
-- **Validación:** la carga cuadra con el DANE publicado en ocupados, PET, desocupados y TD de los 57 meses (V01, V02), en la informalidad (V03) y en CINE 11 2024–2025.
+- **Validación:** la carga cuadra con el DANE publicado en ocupados, PET, desocupados y TD de los 57 meses (V01, V02), en la informalidad (V03) y en CINE 11 2024–2025 (D02).
 
 ## 2. Definiciones básicas
 
