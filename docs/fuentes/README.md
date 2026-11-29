@@ -1,6 +1,6 @@
 # Fuentes documentales
 
-Son copias locales de documentos públicos que el proyecto cita o usa para definir variables. Se copiaron el 29-nov-2026 desde la carpeta de descargas de Jorge (no se volvieron a descargar), para que el repo sea autocontenido. **Ningún script los lee**: son documentación. Los anexos estadísticos que sí lee el código están en `data/external/` (ver [`data/README.md`](../../data/README.md)).
+Son copias locales de documentos públicos que el proyecto cita o usa para definir variables. Se copiaron el 29-nov-2026 desde la carpeta de descargas de Jorge (no se volvieron a descargar), para que el repo sea autocontenido. Para la prueba documental T15, `src/discontinuidad_2026/t15_documental.py` lee los tres archivos Excel de esta carpeta (control de cambios y diccionarios 2025/2026) y verifica la presencia de los PDF citados. Los anexos estadísticos que lee el resto del código están en `data/external/` (ver [`data/README.md`](../../data/README.md)).
 
 | Archivo | Emisor | Qué es | Para qué se usa |
 |---|---|---|---|

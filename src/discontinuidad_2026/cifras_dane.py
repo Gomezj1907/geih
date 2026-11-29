@@ -229,7 +229,9 @@ def main() -> None:
     e26 = t15.loc["2026-01"]
     filas.append(("D78", "Variables nuevas en los CSV de 2026-01 frente a 2025-12 (todas fuera de educación y vivienda)", "conteo", np.nan, "—",
                   float(e26.variables_nuevas.count(";") + 1), "t15_documental.py", "t15_encabezados.csv", False, "si",
-                  "Nuevas: " + e26.variables_nuevas + ". Quitada: " + str(e26.variables_quitadas)))
+                  "Nuevas: " + e26.variables_nuevas + " (campos ya existentes en formulario 2023–2024: texto '¿Cuál?' en P1879/P3363, "
+                  "RUT/Personería Jurídica en 46B/47E y NS/NI en 4c1). Quitada: " + str(e26.variables_quitadas)
+                  + " (columna vacía en 2025-12; P7440S1/S2 siguen). Ver t15_fuentes_documentales.csv."))
 
     filas.sort(key=lambda f: int(f[0][1:]))
     df = pd.DataFrame(filas, columns=["id", "cifra", "unidad", "valor_previo", "fuente_previa", "valor_replicado", "script_replica",

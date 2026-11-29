@@ -214,13 +214,20 @@ def main() -> None:
     t15h = r("t15_encabezados.csv")
     e26 = t15h[t15h.ym == "2026-01"].iloc[0]
     t15c = r("t15_codigos_observados.csv")
-    fila("T15", "Documental (archivos públicos)", "H2",
-         ("—", "—", "cambian variables o códigos de educación", "instrumento de educación sin cambios"),
-         "P3042, P3042S1, P3043, P6016, P6100 y las de vivienda siguen en los mismos módulos; códigos de P3042/P3043 idénticos "
-         f"2022–2026 ({'sí' if t15c.igual_a_2025.all() else 'no'}). En 2026-01 sí cambian otros módulos: "
-         f"+{e26.variables_nuevas.count(';') + 1} variables ({e26.variables_nuevas}); −{e26.variables_quitadas}. "
-         "Los .DTA no traen diccionario. Pendiente: formulario y manual 2025 vs. 2026 con páginas",
-         (NA, NA, PARCIAL if t15c.igual_a_2025.all() else SI, SI), "t15_encabezados.csv · t15_codigos_observados.csv", "t15_documental.py")
+    t15f = r("t15_fuentes_documentales.csv")
+    claves_ok = bool(t15f[t15f.bloque == "variables_clave"].sin_cambio_sustantivo_25_26.all())
+    v26_ok = bool((t15f[t15f.bloque == "variables_2026_01"].afecta_edu_viv_ocup == "no").all())
+    h2_desc = bool(t15c.igual_a_2025.all() and claves_ok and v26_ok)
+    fila("T15", "Documental (microdatos y fuentes DANE)", "H2",
+         ("—", "—", "cambian preguntas, instrucciones o códigos de educación/vivienda/ocupación", "instrumento de educación/vivienda sin cambios"),
+         "P3042, P3042S1, P3043, P6016, P6100 y vivienda (P4030S1A1, P4005, P5090, P5222S*) sin cambios sustantivos 2025→2026 "
+         "en control de cambios, diccionarios, formularios (2024/2026) y manuales (v55/v56); códigos de P3042/P3043 idénticos "
+         f"2022–2026 ({'sí' if t15c.igual_a_2025.all() else 'no'}). En 2026-01 entran +{e26.variables_nuevas.count(';') + 1} columnas "
+         "(P1879S1, P3363S1, P3560–P3563 en ocupados; P750S4 en otros ingresos) de campos ya presentes en el formulario (2023–2024) "
+         f"y sale {e26.variables_quitadas} (columna vacía en 2025-12; P7440S1/S2 siguen), sin afectación documentada sobre educación, "
+         "vivienda u ocupación. No verificables en docs/fuentes/: codificación CIUO en oficina y rotación/muestra maestra 2026",
+         (NA, NA, NO if h2_desc else SI, SI),
+         "t15_encabezados.csv · t15_codigos_observados.csv · t15_fuentes_documentales.csv", "t15_documental.py")
 
     M = pd.DataFrame(filas)
     guardar(M, "t16_matriz_veredicto.csv")
@@ -228,8 +235,11 @@ def main() -> None:
     md = ["| Prueba | Descarta | Resultado | H0 | H1 | H2 | H3 |",
           "|" + "-" * 14 + "|" + "-" * 8 + "|" + "-" * 62 + "|:--:|:--:|:--:|:--:|"]
     md += [f"| **{x.prueba}** {x.nombre} | {x.descarta} | {x.resultado.replace('|', '/')} | {x.H0} | {x.H1} | {x.H2} | {x.H3} |" for x in M.itertuples()]
-    md += ["", "✗ = el resultado contradice la predicción de la hipótesis; (✗) = la contradice con la evidencia disponible, pero falta "
-           "una parte de la prueba; ✓ = consistente; — = la prueba no la discrimina."]
+    hay_parcial = any((M[h] == PARCIAL).any() for h in ("H0", "H1", "H2", "H3"))
+    leyenda = ("✗ = el resultado contradice la predicción de la hipótesis; "
+               + ("(✗) = la contradice con la evidencia disponible, pero falta una parte de la prueba; " if hay_parcial else "")
+               + "✓ = consistente; — = la prueba no la discrimina.")
+    md += ["", leyenda]
     (RES / "t16_matriz_veredicto.md").write_text("\n".join(md), encoding="utf-8")
     # Mantiene al día la matriz dentro del anexo técnico (bloque entre los marcadores MATRIZ)
     anexo = config.ROOT / "docs" / "dane_2026" / "ANEXO_TECNICO.md"

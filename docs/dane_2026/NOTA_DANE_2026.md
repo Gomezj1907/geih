@@ -73,11 +73,10 @@ El cambio se concentra en las 23 ciudades. El rural también muestra un escalón
 3. **No cambió quién responde.** El autorreporte (`P6016 = ORDEN`) en las 23 ciudades fue de 98,33 % en 2025 <!-- D70 --> y de 98,36 % en 2026 <!-- D71 -->. Una descomposición de Kitagawa atribuye a la mezcla de informantes:
    - +0,028 pp del cambio nacional <!-- D72 -->, es decir, −1,17 % del cambio y con el signo contrario <!-- D73 -->;
    - −0,004 pp en las 23 ciudades <!-- D74 -->.
-4. **Los códigos de las variables no cambiaron.** En los archivos publicados de 2026-01:
-   - `P3042`, `P3042S1`, `P3043`, `P6016`, `P6100` y las variables de vivienda siguen en los mismos módulos;
-   - los códigos observados de `P3042` y `P3043` son los mismos de 2022–2025.
-
-   Sí hay cambios en otros módulos ese mes: 7 variables nuevas en Ocupados y en Otros ingresos e impuestos, y una que desaparece en No ocupados <!-- D78 -->. No hemos podido cotejar el formulario ni el manual de recolección de 2026.
+4. **El instrumento y las definiciones no cambiaron en 2026.** En los microdatos de 2026-01 y en la documentación oficial del DANE (control de cambios del formulario 2022–2026, diccionarios de datos 2025 y 2026, formularios 2024 y 2026 y manuales de recolección v55 de 2025 y v56 de 2026):
+   - `P3042`, `P3042S1`, `P3043`, `P6016`, `P6100` y las variables de vivienda y hogar (`P4030S1A1`, `P4005`, `P5090`, `P5222S*`) siguen en los mismos módulos, sin cambios sustantivos de enunciado, códigos ni instrucciones entre 2025 y 2026;
+   - los códigos observados de `P3042` y `P3043` son los mismos de 2022–2025;
+   - las 7 variables que aparecen en 2026-01 en Ocupados y en Otros ingresos e impuestos <!-- D78 --> corresponden a campos que ya estaban en el formulario desde 2023–2024 (respuestas abiertas de `P1879` y `P3363`, tenencia de RUT y personería jurídica en preguntas 46B y 47E, y la opción "No sabe, no informa" en ayudas en dinero), y la columna que desaparece en No ocupados (`P7440`) no tenía registros en diciembre de 2025 mientras `P7440S1` y `P7440S2` continúan publicándose. En la documentación disponible no figura información sobre la codificación en oficina a CIUO-08 ni sobre eventuales rotaciones de segmentos o actualizaciones de la muestra maestra en 2026.
 
 ## 4. Lo que descartamos de nuestro lado
 
