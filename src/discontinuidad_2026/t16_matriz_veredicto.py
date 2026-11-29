@@ -9,16 +9,19 @@ resultado observado (con sus cifras) y si el resultado CONTRADICE (✗) o es CON
   H2  cambio de registro (formulario, recolección, codificación, informante)
   H3  cambio de muestra (otros hogares en la muestra de las 23 ciudades)
 
-Salidas: t16_matriz_veredicto.csv y t16_matriz_veredicto.md (la tabla que va al anexo técnico).
+Salidas: t16_matriz_veredicto.csv, t16_matriz_veredicto.md y el bloque de la matriz dentro de
+docs/dane_2026/ANEXO_TECNICO.md (entre los marcadores MATRIZ:INICIO y MATRIZ:FIN).
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import config  # noqa: E402
 from src.discontinuidad_2026.base import RES, guardar  # noqa: E402
 
 SI, NO, NA, PARCIAL = "✓", "✗", "—", "(✗)"
@@ -35,6 +38,15 @@ def fmt(x: float, d: int = 2, signo: bool = True) -> str:
 
 def fp(p: float) -> str:
     return "p < 0,001" if p < 0.001 else f"p = {p:.3f}".replace(".", ",")
+
+
+def mes_txt(t: pd.DataFrame, col: str) -> str:
+    """Resume el mes elegido por la sup-Wald: '2026-01/02 en todos salvo X (mes)'."""
+    t = t.assign(corto=t.indicador.str.split(" (", regex=False).str[0])
+    otros = t[~t[col].isin(["2026-01", "2026-02"])]
+    if otros.empty:
+        return "2026-01/02 en todos"
+    return "2026-01/02 en todos salvo " + ", ".join(f"{a} ({b})" for a, b in zip(otros.corto, otros[col]))
 
 
 def main() -> None:
@@ -58,7 +70,7 @@ def main() -> None:
     mx = float(t2[["dif_2024", "dif_2025"]].abs().max().max())
     fila("T2", "Cuadre con el DANE (CINE 11, ocupados 2024–2025)", "H0",
          ("no reproduce lo publicado", "reproduce", "reproduce", "reproduce"),
-         f"8 niveles × 2 años: máx. |dif| = {fmt(mx, 4, False)} miles de personas",
+         f"8 niveles × 2 años: diferencia absoluta máxima = {fmt(mx, 4, False)} miles de personas",
          (NO if mx < 0.01 else SI, NA, NA, NA), "t02_cine_validacion.csv", "t02_cuadre_dane.py")
     # T3
     t3 = r("t03_resumen_series.csv").set_index("serie")
@@ -135,8 +147,8 @@ def main() -> None:
          ("—", "sin salto conjunto en un mes", "solo se mueve la educación", "todos saltan hacia mayor nivel socioeconómico"),
          f"23 ciudades pond., escalón 2024–26: {nsig} de {len(t9c)} indicadores suben con p < 0,05 (" +
          "; ".join(f"{a.split(' (')[0]} {fmt(b)}" for a, b in zip(t9c.indicador, t9c.escalon24_d)) +
-         " pp). El mes con mayor F es 2026-01/02 en estrato, vivienda propia y salud; en tarjeta, crédito y apartamento "
-         "(pond.) cae antes (2022–2024), señal de tendencias previas",
+         " pp). Mes con mayor F (sup-Wald), ventana 2024–26: " + mes_txt(t9c, "mes_supwald24") +
+         "; ventana 2022–26: " + mes_txt(t9c, "mes_supwald") + ". Donde el máximo cae antes de 2026 hay tendencias o cambios previos",
          (NA, NO, NO if nsig >= 5 else SI, SI if nsig >= 5 else NO), "t09_indicadores_otros_modulos.csv", "t09_otros_modulos.py")
     # T10
     t10 = r("t10_ocupacion_ciuo.csv").set_index(["indicador", "ambito", "ponderado"])
@@ -212,11 +224,22 @@ def main() -> None:
 
     M = pd.DataFrame(filas)
     guardar(M, "t16_matriz_veredicto.csv")
-    md = ["| Prueba | Descarta | Resultado | H0 | H1 | H2 | H3 |", "|---|---|---|:-:|:-:|:-:|:-:|"]
-    md += [f"| **{x.prueba}** {x.nombre} | {x.descarta} | {x.resultado} | {x.H0} | {x.H1} | {x.H2} | {x.H3} |" for x in M.itertuples()]
+    # guiones proporcionales al ancho deseado de cada columna (pandoc los usa en celdas largas)
+    md = ["| Prueba | Descarta | Resultado | H0 | H1 | H2 | H3 |",
+          "|" + "-" * 14 + "|" + "-" * 8 + "|" + "-" * 62 + "|:--:|:--:|:--:|:--:|"]
+    md += [f"| **{x.prueba}** {x.nombre} | {x.descarta} | {x.resultado.replace('|', '/')} | {x.H0} | {x.H1} | {x.H2} | {x.H3} |" for x in M.itertuples()]
     md += ["", "✗ = el resultado contradice la predicción de la hipótesis; (✗) = la contradice con la evidencia disponible, pero falta "
            "una parte de la prueba; ✓ = consistente; — = la prueba no la discrimina."]
     (RES / "t16_matriz_veredicto.md").write_text("\n".join(md), encoding="utf-8")
+    # Mantiene al día la matriz dentro del anexo técnico (bloque entre los marcadores MATRIZ)
+    anexo = config.ROOT / "docs" / "dane_2026" / "ANEXO_TECNICO.md"
+    if anexo.exists():
+        txt = anexo.read_text(encoding="utf-8")
+        nuevo = re.sub(r"(<!-- MATRIZ:INICIO[^>]*-->\n).*?(\n<!-- MATRIZ:FIN -->)",
+                       lambda m: m.group(1) + "\n".join(md) + m.group(2), txt, flags=re.S)
+        if nuevo != txt:
+            anexo.write_text(nuevo, encoding="utf-8")
+            print(f"  → {anexo.relative_to(config.ROOT)} (matriz actualizada)")
     resumen = {h: f"{(M[h] == NO).sum()} ✗ + {(M[h] == PARCIAL).sum()} (✗) / {(M[h] == SI).sum()} ✓" for h in ("H0", "H1", "H2", "H3")}
     print(M[["prueba", "H0", "H1", "H2", "H3"]].to_string(index=False))
     print(resumen)

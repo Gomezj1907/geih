@@ -6,7 +6,7 @@ personas sin registro de hogar/vivienda,0,0,True
 identidad OCI + DSI + FFT = 1 en la PET (mínimo mensual),1.0,"1,0",True
 FEX_C18 faltante (personas),0,0,True
 meses con ZIP anidado (CSV.zip),11,informativo,True
-"meses sin P4005 (se usa P4000, mismo contenido)",36,informativo,True
+meses sin P4005 (el cargador renombra P4000 → P4005),36,informativo,True
 "personas por mes, prom. 2025",68129.16666666667,informativo,True
 "personas por mes, prom. 2026",66697.22222222222,informativo,True
 llave persona duplicada en la caché,0,0,True

@@ -98,6 +98,10 @@ def main() -> None:
         ("D10", "Δ dic. 2025 → ene. 2026, 23 ciudades sin pond. (pp)", "pp", -4.92, F9 + " §9", t03.loc["23 ciudades sin pond.", "delta_dic_ene"], S, "t03_resumen_series.csv", True, "si", ""),
         ("D11", "Meses de 2026 dentro del rango 2022–2025, nacional pond.", "conteo", 0, F9 + " §9", t03.loc["Nacional pond.", "meses2026_dentro_rango"], S, "t03_resumen_series.csv", True, "si", ""),
         ("D12", "Meses de 2026 bajo el mínimo 2022–2025, 23 ciudades pond.", "conteo", 8, F9 + " §1", t03.loc["23 ciudades pond.", "meses2026_bajo_minimo"], S, "t03_resumen_series.csv", True, "si", ""),
+        ("D79", "% ≤ bachillerato 35–60, nacional pond.: mínimo mensual 2022–2025", "%", 69.29, F9 + " §9", t03.loc["Nacional pond.", "rango_min_22_25"], S, "t03_resumen_series.csv", True, "si", ""),
+        ("D80", "% ≤ bachillerato 35–60, nacional pond.: máximo mensual 2022–2025", "%", 73.56, F9 + " §9", t03.loc["Nacional pond.", "rango_max_22_25"], S, "t03_resumen_series.csv", True, "si", ""),
+        ("D81", "% ≤ bachillerato 35–60, nacional pond.: mínimo mensual 2026 (ene.–sep.)", "%", 66.93, F9 + " §9", t03.loc["Nacional pond.", "min_2026"], S, "t03_resumen_series.csv", True, "si", ""),
+        ("D82", "% ≤ bachillerato 35–60, nacional pond.: máximo mensual 2026 (ene.–sep.)", "%", 68.93, F9 + " §9", t03.loc["Nacional pond.", "max_2026"], S, "t03_resumen_series.csv", True, "si", ""),
     ]
     S = "t04_escalon_dos_ventanas.py"
     T = "t04_escalon_ventanas.csv"
@@ -153,6 +157,8 @@ def main() -> None:
     ]
     filas.append(("D42", "Ciudades (de 23) con descenso del % ≤ bachillerato, ene.–sep. 2026 vs. 2025, pond.", "conteo", 19, F9 + " §9",
                   float((t08.dif_26_25 < 0).sum()), "t08_geografia.py", "t08_ciudades.csv", True, "si", ""))
+    filas.append(("D83", "Ciudades (de 23) con escalón negativo significativo al 5 % (ventana 2022–26, pond.)", "conteo", np.nan, "—",
+                  float(((t08.escalon_d < 0) & (t08.escalon_p < 0.05)).sum()), "t08_geografia.py", "t08_ciudades.csv", False, "si", ""))
     S, T = "t09_otros_modulos.py", "t09_indicadores_otros_modulos.csv"
     filas += [
         ("D43", "Estrato 4–6, 23 ciudades pond., escalón 2024–26 (pp)", "pp", 3.28, F9 + " §9", I9(E, "escalon24_d"), S, T, True, "si",
@@ -225,6 +231,7 @@ def main() -> None:
                   float(e26.variables_nuevas.count(";") + 1), "t15_documental.py", "t15_encabezados.csv", False, "si",
                   "Nuevas: " + e26.variables_nuevas + ". Quitada: " + str(e26.variables_quitadas)))
 
+    filas.sort(key=lambda f: int(f[0][1:]))
     df = pd.DataFrame(filas, columns=["id", "cifra", "unidad", "valor_previo", "fuente_previa", "valor_replicado", "script_replica",
                                       "tabla_replica", "en_brief_o_ficha", "aprobada_brief", "nota"])
     df["valor_previo"] = df.valor_previo.astype(float)
