@@ -1,6 +1,10 @@
-"""Tarea 5.3 — Distribución de la exposición (Bite_2025) y magnitudes p75 vs. p25.
+"""Distribución de la exposición (Bite_2025) y magnitudes p75 vs. p25.
 
-Lee las exposiciones de a07 (200 celdas sin educación) y a10 (93 celdas con educación) y las
+Cifras: P01 (p75 vs. p25 de Bite, salario/hora ocupados), P02 (asalariados), ambas en celdas con educación.
+Tablas: resultados/brief/tablas/magnitudes_p75_p25.csv, bite_resumen.csv;
+figura: resultados/brief/figuras/bite_distribucion.png.
+
+Lee las exposiciones de celdas_sin_educacion (200 celdas) y celdas_con_educacion (93 celdas) y las
 estimaciones TWFE; produce un histograma ponderado por la PET 2025 y una tabla de efectos
 interpretables: cambio esperado al pasar de una celda en p25 a una en p75 de Bite.
 """
@@ -16,10 +20,10 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
-from config import RES_BRIEF as RES  # noqa: E402
+from config import FIGURAS_BRIEF, PALETA_BRIEF, TABLAS_BRIEF as RES  # noqa: E402
 from src.brief.celdas_sin_educacion import panel_celdas  # noqa: E402
 
-CREAM, NAVY, TEXT, SUB, GRID = "#F4F1EA", "#1E5A96", "#1B2733", "#55606B", "#E0DACE"
+CREAM, NAVY, TEXT, SUB, GRID = (PALETA_BRIEF[k] for k in ("crema", "azul", "texto", "sub", "rejilla"))
 
 
 def wq(v, w, q):
@@ -29,7 +33,7 @@ def wq(v, w, q):
 
 def main() -> None:
     _, e200 = panel_celdas("FEX_C18")
-    e93 = pd.read_csv(RES / "a10_celdas_edu_exposicion.csv", index_col=0)
+    e93 = pd.read_csv(RES / "celdas_con_edu_exposicion.csv", index_col=0)
     grids = [("200 celdas sin educación\n(edad × sexo × 25 dominios)", e200), ("93 celdas con educación\n(educación × edad × sexo × 3 dominios)", e93)]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=False, facecolor=CREAM)
     resumen = []
@@ -58,15 +62,15 @@ def main() -> None:
     fig.suptitle("Distribución de la exposición al mínimo entre celdas (ponderada por población)", fontsize=12,
                  color=TEXT, x=0.01, ha="left")
     fig.tight_layout()
-    fig.savefig(RES / "a11_bite_distribucion.png", dpi=180, facecolor=CREAM)
+    fig.savefig(FIGURAS_BRIEF / "bite_distribucion.png", dpi=180, facecolor=CREAM)
     r = pd.DataFrame(resumen)
-    r.to_csv(RES / "a11_bite_resumen.csv", index=False)
+    r.to_csv(RES / "bite_resumen.csv", index=False)
     print(r.round(4).to_string(index=False))
 
     # Magnitudes p75 vs. p25
-    t7 = pd.read_csv(RES / "a07_celdas_twfe.csv")
+    t7 = pd.read_csv(RES / "celdas_sin_edu_twfe.csv")
     t7 = t7[(t7.peso == "FEX_C18") & (t7.bite_denominador == "ocupados")]
-    t10 = pd.read_csv(RES / "a10_celdas_edu_twfe.csv")
+    t10 = pd.read_csv(RES / "celdas_con_edu_twfe.csv")
     t10 = t10[t10.peso == "FEX_C18"]
     iqr200 = resumen[0]["p75"] - resumen[0]["p25"]
     iqr93 = resumen[1]["p75"] - resumen[1]["p25"]
@@ -80,7 +84,7 @@ def main() -> None:
     m = pd.DataFrame(filas)
     m["lectura"] = np.where(m.resultado.str.contains("hw"), (100 * (np.exp(m.efecto_p75_vs_p25) - 1)).round(1).astype(str) + " % salario/hora",
                             np.where(m.resultado == "log_pet", "", m.efecto_p75_vs_p25.round(2).astype(str) + " pp"))
-    m.to_csv(RES / "a11_magnitudes_p75_p25.csv", index=False)
+    m.to_csv(RES / "magnitudes_p75_p25.csv", index=False)
     print(m.round(4).to_string(index=False))
 
 

@@ -1,11 +1,14 @@
-"""Bloque 4b — RELAB (PILA) jul.–ago. 2026 por exposición sectorial al SMMLV.
+"""RELAB (PILA) jul.–ago. 2026 por exposición sectorial al SMMLV.
+
+Cifras: R01 (variación anual, secciones de alta exposición), R02 (baja exposición).
+Tablas: resultados/brief/tablas/relab_grupos.csv, relab_secciones.csv.
 
 Especificación (descripción metodológica de outputs/revision_externa_resultados.md §3.2):
 - Exposición por sección CIIU (14 grupos de RELAB) = proporción, en 2025, de asalariados
   privados formales (P6430 = 1, P6920 = 1, INGLABO > 0) con INGLABO nominal en
-  [0,95; 1,05] × SMMLV 2025. Ponderado con FEX_C18, los 12 meses de 2025.
+  [0,95; 1,05] × SMMLV 2025 (config.RELAB_BANDA). Ponderado con FEX_C18, los 12 meses de 2025.
 - Alta exposición: por encima del promedio nacional de ese mismo indicador.
-- RELAB: hoja 'RL dep sector' (relaciones laborales dependientes). Variación anual
+- RELAB (config.ANEXO_RELAB): hoja 'RL dep sector' (relaciones laborales dependientes). Variación anual
   jul.+ago. 2026 vs. jul.+ago. 2025, por sección y agregada Alta vs. Baja.
 """
 from __future__ import annotations
@@ -17,7 +20,7 @@ import openpyxl
 import pandas as pd
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
-from config import EXT, RES_BRIEF as RES, SMMLV  # noqa: E402
+from config import ANEXO_RELAB, EXT, RELAB_BANDA, RELAB_MESES_POST, RELAB_MESES_S1, SMMLV, TABLAS_BRIEF as RES  # noqa: E402
 from src.comun.cargar_microdatos import cargar  # noqa: E402
 
 SECCIONES = [  # (nombre RELAB, rango de divisiones CIIU Rev. 4 A.C.)
@@ -47,7 +50,7 @@ def seccion(rama: pd.Series) -> pd.Series:
 
 
 def relab() -> pd.DataFrame:
-    ws = openpyxl.load_workbook(EXT / "anex-RELAB-empleo-ago2026.xlsx", read_only=True, data_only=True)["RL dep sector"]
+    ws = openpyxl.load_workbook(EXT / ANEXO_RELAB, read_only=True, data_only=True)["RL dep sector"]
     rows = [r for r in ws.iter_rows(values_only=True)]
     i0 = next(i for i, r in enumerate(rows) if r[1] == "Mes / Sector")
     cols = [c for c in rows[i0][2:] if c]
@@ -61,14 +64,14 @@ def main() -> None:
     d = cargar("2025-01", "2025-12", ["FEX_C18", "OCI", "P6430", "P6920", "INGLABO", "RAMA2D_R4"])
     a = d[(d.OCI == 1) & (d.P6430 == 1) & (d.P6920 == 1) & (d.INGLABO > 0)].copy()
     a["sec"] = seccion(a.RAMA2D_R4)
-    a["exp"] = a.INGLABO.between(0.95 * SMMLV[2025], 1.05 * SMMLV[2025]).astype(float)
+    a["exp"] = a.INGLABO.between(RELAB_BANDA[0] * SMMLV[2025], RELAB_BANDA[1] * SMMLV[2025]).astype(float)
     nac = np.average(a.exp, weights=a.FEX_C18)
     ex = a.dropna(subset=["sec"]).groupby("sec").apply(
         lambda g: pd.Series({"exposicion": np.average(g.exp, weights=g.FEX_C18), "n_2025": len(g)}), include_groups=False)
     ex["grupo"] = np.where(ex.exposicion > nac, "Alta", "Baja")
     r = relab()
-    jul_ago = lambda y: r.loc[[f"{y}-07", f"{y}-08"]].sum()  # noqa: E731
-    s1 = lambda y: r.loc[[f"{y}-{m:02d}" for m in range(1, 7)]].sum()  # noqa: E731
+    jul_ago = lambda y: r.loc[[f"{y}-{m:02d}" for m in RELAB_MESES_POST]].sum()  # noqa: E731
+    s1 = lambda y: r.loc[[f"{y}-{m:02d}" for m in RELAB_MESES_S1]].sum()  # noqa: E731
     ex["relab_julago_yoy_pct"] = 100 * (jul_ago(2026) / jul_ago(2025) - 1).reindex(ex.index)
     ex["relab_s1_yoy_pct"] = 100 * (s1(2026) / s1(2025) - 1).reindex(ex.index)
     ex = ex.sort_values("exposicion", ascending=False)
@@ -82,8 +85,8 @@ def main() -> None:
     g.loc[len(g)] = {"grupo": "Brecha Alta − Baja (pp)", "secciones": np.nan,
                      "relab_julago_yoy_pct": g.relab_julago_yoy_pct[0] - g.relab_julago_yoy_pct[1],
                      "relab_s1_yoy_pct": g.relab_s1_yoy_pct[0] - g.relab_s1_yoy_pct[1]}
-    ex.to_csv(RES / "a06_relab_secciones.csv")
-    g.to_csv(RES / "a06_relab_grupos.csv", index=False)
+    ex.to_csv(RES / "relab_secciones.csv")
+    g.to_csv(RES / "relab_grupos.csv", index=False)
     print(f"Exposición nacional (asal. priv. formales en [0,95;1,05]×SM25): {100*nac:.2f}%")
     with pd.option_context("display.width", 220, "display.max_colwidth", 45):
         print(ex.round(4).to_string())

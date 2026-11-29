@@ -1,6 +1,11 @@
-"""Bloque 2a — Deflactor (base dic. 2025) y aumento real del salario mínimo 2026.
+"""Deflactor (base dic. 2025) y aumento real del salario mínimo 2026.
 
-Fuente única: índice IPC total nacional del DANE (anex-IPC-Indices-oct2026.xlsx), leído por a00.
+Cifras: M01 (aumento real ex ante, con el IPC anual de dic. 2025), M02 (aumento real a oct. 2026).
+Tablas: resultados/brief/tablas/minimo_real.csv, deflactor_dic2025.csv.
+
+Fuente única: índice IPC total nacional del DANE (anex-IPC-Indices-oct2026.xlsx), leído por
+src/comun/deflactor.py. Los meses de referencia (dic. 2024/2025, oct. 2025/2026) son parte de la
+definición de cada cifra y van en sus rótulos, que src/brief/cifras.py usa para leerlas.
 """
 from __future__ import annotations
 
@@ -9,7 +14,7 @@ import sys
 import pandas as pd
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
-from config import RES_BRIEF as RES, SMMLV  # noqa: E402
+from config import MES_BASE_DEFLACTOR, SMMLV, TABLAS_BRIEF as RES  # noqa: E402
 from src.comun.deflactor import ipc_mensual  # noqa: E402
 
 
@@ -34,10 +39,10 @@ def main() -> None:
         ("Índice IPC dic. 2025", ipc["2025-12"]),
     ]
     out = pd.DataFrame(filas, columns=["cifra", "valor"])
-    out.to_csv(RES / "a02_minimo_real.csv", index=False)
+    out.to_csv(RES / "minimo_real.csv", index=False)
     print(out.to_string(index=False))
-    defl = (ipc.loc["2025-12"] / ipc).rename("factor_a_dic2025")
-    defl.loc["2021-12":].to_csv(RES / "a02_deflactor_dic2025.csv")
+    defl = (ipc.loc[MES_BASE_DEFLACTOR] / ipc).rename("factor_a_dic2025")
+    defl.loc["2021-12":].to_csv(RES / "deflactor_dic2025.csv")
 
 
 if __name__ == "__main__":

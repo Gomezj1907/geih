@@ -1,4 +1,9 @@
-"""Bloque 2b — Vara fija, mediana real y % bajo el SMMLV vigente (ene.–sep. 2025 vs. 2026).
+"""Vara fija, mediana real y % bajo el SMMLV vigente (ene.–sep. 2025 vs. 2026).
+
+Cifras: I01–I04 (vara fija 2025, 2026, cambio en pp y en personas), I07 (mediana real),
+I09 (% bajo el SMMLV vigente), I11 (% bajo el 95 % del SMMLV; no va al brief).
+Tablas: resultados/brief/tablas/vara_fija_mediana.csv, cobertura_inglabo.csv.
+Sus funciones base_ocupados() y metricas() las reutilizan repesado.py (I05, I06, I08, I10, I12) y shapley.py.
 
 Definiciones (escritas antes de comparar con src/):
 - Ingreso real = INGLABO × IPC(dic. 2025) / IPC(mes).
@@ -20,7 +25,7 @@ import pandas as pd
 from scipy import stats
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
-from config import RES_BRIEF as RES, SMMLV, VARA  # noqa: E402
+from config import MESES_COMPARABLES, SMMLV, TABLAS_BRIEF as RES, VARA, VENTANA_INGRESOS  # noqa: E402
 from src.comun.cargar_microdatos import cargar  # noqa: E402
 from src.comun.deflactor import deflactor_dic2025  # noqa: E402
 from src.comun.estadistica import se_ratio_cluster, wmean, wquantile  # noqa: E402
@@ -28,9 +33,9 @@ from src.comun.estadistica import se_ratio_cluster, wmean, wquantile  # noqa: E4
 COLS = ["YM", "ANIO", "MESN", "DIRECTORIO", "SECUENCIA_P", "ORDEN", "HOGAR", "FEX_C18", "OCI", "INGLABO"]
 
 
-def base_ocupados(desde="2025-01", hasta="2026-09") -> pd.DataFrame:
+def base_ocupados(desde=VENTANA_INGRESOS[0], hasta=VENTANA_INGRESOS[1]) -> pd.DataFrame:
     d = cargar(desde, hasta, COLS)
-    d = d[(d.OCI == 1) & (d.MESN <= 9)].copy()
+    d = d[(d.OCI == 1) & (d.MESN <= MESES_COMPARABLES)].copy()
     d["real"] = d.INGLABO * d.YM.map(deflactor_dic2025())
     d["smmlv"] = d.ANIO.map(SMMLV)
     return d
@@ -38,7 +43,7 @@ def base_ocupados(desde="2025-01", hasta="2026-09") -> pd.DataFrame:
 
 def prop(d, mask, w):
     y = mask.astype(float).to_numpy()
-    return wmean(y, d[w]), se_ratio_cluster(y, d[w], d.DIRECTORIO), d.loc[mask, w].sum() / 9 / 1e3
+    return wmean(y, d[w]), se_ratio_cluster(y, d[w], d.DIRECTORIO), d.loc[mask, w].sum() / MESES_COMPARABLES / 1e3
 
 
 def comparar(d: pd.DataFrame, w: str, nombre: str, fn) -> dict:
@@ -80,13 +85,13 @@ def main() -> None:
     cob = []
     for anio in (2025, 2026):
         s = d[d.ANIO == anio]
-        cob.append({"anio": anio, "ocupados_k": s.FEX_C18.sum() / 9 / 1e3,
+        cob.append({"anio": anio, "ocupados_k": s.FEX_C18.sum() / MESES_COMPARABLES / 1e3,
                     "pct_inglabo_faltante": 100 * s.loc[s.INGLABO.isna(), "FEX_C18"].sum() / s.FEX_C18.sum(),
                     "pct_inglabo_cero": 100 * s.loc[s.INGLABO == 0, "FEX_C18"].sum() / s.FEX_C18.sum()})
-    pd.DataFrame(cob).to_csv(RES / "a03_cobertura_inglabo.csv", index=False)
+    pd.DataFrame(cob).to_csv(RES / "cobertura_inglabo.csv", index=False)
     print(pd.DataFrame(cob).round(3).to_string(index=False))
     m = metricas(d)
-    m.to_csv(RES / "a03_vara_mediana.csv", index=False)
+    m.to_csv(RES / "vara_fija_mediana.csv", index=False)
     with pd.option_context("display.width", 250, "display.max_colwidth", 70):
         print(m.round(3).to_string(index=False))
 

@@ -1,4 +1,10 @@
-"""Bloque 3 — Repesado propio de 2026 a la estructura de 2025.
+"""Repesado propio de 2026 a la estructura de 2025.
+
+Cifras: I05 (vara fija, DFL educación), I06 (vara fija, raking edu + estrato), I08 (mediana real, raking),
+I10 (% bajo el SMMLV vigente, raking), I12 (vara fija, raking ampliado).
+Tablas: resultados/brief/tablas/vara_fija_mediana_repesado.csv, repesado_verificacion.csv,
+repesado_categorias_faltantes.csv, repesado_participaciones.csv.
+Escribe los pesos 2026 en <caché>/pesos_2026.parquet; los usan bunching, celdas, Shapley y la escalera.
 
 Para cada mes de 2026 (ene.–sep.) y dentro de cada celda edad(5) × sexo(2) × dominio(3)
 se conserva la PET 15+ de la celda (FEX_C18 original) y se redistribuye entre categorías:
@@ -9,7 +15,7 @@ se conserva la PET 15+ de la celda (FEX_C18 original) y se redistribuye entre ca
 Las metas son las participaciones agrupadas ene.–sep. 2025 de cada celda (FEX_C18).
 Los menores de 15 años y 2025 conservan su FEX_C18.
 
-Bandas de edad (elección propia, documentada): 15–24, 25–34, 35–44, 45–59, 60+.
+Bandas de edad (config.EDAD5_REPESADO, elección propia, documentada): 15–24, 25–34, 35–44, 45–59, 60+.
 Dominios: 23 ciudades (AREA ∈ lista DANE), resto urbano (CLASE = 1, fuera de las 23), rural (CLASE = 2).
 Educación: 1–3 y 99/faltante → primaria; 4–6 bachillerato; 7–9 técnica; 10–13 universitaria.
 Estrato (P4030S1A1): 1–2, 3, 4–6, otro (0, 9, faltante).
@@ -22,19 +28,11 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
-from config import CACHE, RES_BRIEF as RES  # noqa: E402
+from config import CACHE, RAKING_MAX_ITER, RAKING_TOL, TABLAS_BRIEF as RES, VENTANA_INGRESOS  # noqa: E402
 from src.comun.cargar_microdatos import cargar  # noqa: E402
-from src.comun.definiciones import CIUDADES23, KEY, dominio3, edad5, edu4, estrato4  # noqa: E402,F401
+from src.comun.definiciones import KEY, dominio3, edad5, edu4, estrato4  # noqa: E402
 
 FALTANTES: list[dict] = []
-
-
-
-
-
-
-
-
 
 
 def preparar(desde, hasta) -> pd.DataFrame:
@@ -56,7 +54,7 @@ def metas_2025(d25: pd.DataFrame, var: str) -> pd.DataFrame:
     return (t / t.groupby(level=0).transform("sum")).rename("meta").reset_index()
 
 
-def raking(g: pd.DataFrame, metas: dict[str, pd.DataFrame], it: int = 100, tol: float = 1e-10) -> np.ndarray:
+def raking(g: pd.DataFrame, metas: dict[str, pd.DataFrame], it: int = RAKING_MAX_ITER, tol: float = RAKING_TOL) -> np.ndarray:
     w = g.FEX_C18.to_numpy(float).copy()
     total = w.sum()
     celda = g.celda.iloc[0]
@@ -87,8 +85,9 @@ def raking(g: pd.DataFrame, metas: dict[str, pd.DataFrame], it: int = 100, tol: 
 
 
 def construir_pesos() -> pd.DataFrame:
-    d25 = preparar("2025-01", "2025-09")
-    d26 = preparar("2026-01", "2026-09")
+    desde, hasta = VENTANA_INGRESOS  # 2025-01 … 2026-09 → ene.–sep. de cada año
+    d25 = preparar(desde, f"{desde[:4]}-{hasta[5:]}")
+    d26 = preparar(f"{hasta[:4]}-{desde[5:]}", hasta)
     vars_ = {"FEX_DFL_EDU": ["edu"], "FEX_RAKE_EE": ["edu", "estr"],
              "FEX_RAKE_AMP": ["edu", "estr", "apto", "propia", "tarjeta"]}
     metas = {v: metas_2025(d25, v) for v in ["edu", "estr", "apto", "propia", "tarjeta"]}
@@ -109,9 +108,9 @@ def construir_pesos() -> pd.DataFrame:
             ver.append({"peso": nombre, "margen": v,
                         "err_max_participacion_vs_meta_2025": float((sh.logrado - sh.meta).abs().max()),
                         "err_max_PET_celda": float(pet_err)})
-    pd.DataFrame(ver).to_csv(RES / "a04_verificacion_pesos.csv", index=False)
+    pd.DataFrame(ver).to_csv(RES / "repesado_verificacion.csv", index=False)
     f = pd.DataFrame(FALTANTES).drop_duplicates()
-    f.to_csv(RES / "a04_categorias_faltantes.csv", index=False)
+    f.to_csv(RES / "repesado_categorias_faltantes.csv", index=False)
     print(f"Celdas-mes con categoría meta sin casos en 2026: {len(f)}; meta perdida máx {f.meta_perdida.max() if len(f) else 0:.4f}")
     print(pd.DataFrame(ver).to_string(index=False))
     # Participaciones nacionales PET 15+ antes/después
@@ -122,7 +121,7 @@ def construir_pesos() -> pd.DataFrame:
         for p in ["FEX_C18", *vars_]:
             fila[f"2026_{p}"] = 100 * out.loc[out[v] == cat, p].sum() / out[p].sum()
         res.append(fila)
-    pd.DataFrame(res).to_csv(RES / "a04_participaciones.csv", index=False)
+    pd.DataFrame(res).to_csv(RES / "repesado_participaciones.csv", index=False)
     print(pd.DataFrame(res).round(2).to_string(index=False))
     out[KEY + list(vars_)].to_parquet(CACHE / "pesos_2026.parquet", index=False)
     return out
@@ -141,7 +140,7 @@ def main() -> None:
         assert (d.loc[d.ANIO == 2025, w] == d.loc[d.ANIO == 2025, "FEX_C18"]).all()
         tabla.append(metricas(d, w))
     t = pd.concat(tabla)
-    t.to_csv(RES / "a04_vara_mediana_repesado.csv", index=False)
+    t.to_csv(RES / "vara_fija_mediana_repesado.csv", index=False)
     with pd.option_context("display.width", 250, "display.max_colwidth", 60):
         print(t[["cifra", "peso", "v2025", "v2026", "dif", "ee", "p", "dif_k"]].round(3).to_string(index=False))
 

@@ -1,0 +1,26 @@
+[project]
+name = "geih-salario-minimo-2026"
+version = "0.2.0"
+description = "Auditoría empírica del aumento del salario mínimo 2026 en Colombia con microdatos GEIH (DANE)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+# Pisos = versiones con las que se verificaron las 80 cifras de resultados/cifras.csv; uv.lock fija las exactas.
+dependencies = [
+    "pandas>=3.1",
+    "numpy>=2.5",
+    "scipy>=1.18",
+    "statsmodels>=0.15",
+    "openpyxl>=3.1",     # anexos del DANE (.xlsx)
+    "pyarrow>=26",       # caché de microdatos en parquet
+    "matplotlib>=3.11",  # figuras
+]
+
+[project.optional-dependencies]
+# Solo para scripts/descargar_geih.py (descarga de los ZIP desde el catálogo ANDA del DANE).
+descarga = [
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+]
+
+[tool.uv]
+package = false  # repositorio de análisis, no un paquete instalable: `uv sync` solo crea el entorno
