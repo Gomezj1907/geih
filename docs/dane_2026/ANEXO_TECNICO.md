@@ -167,7 +167,7 @@ Las marcas las asigna `t16_matriz_veredicto.py` con reglas explícitas, sobre la
 |---|---|
 | Descarta | H1 |
 | Script | `t04_escalon_dos_ventanas.py` |
-| Tablas | `t04_escalon_ventanas.csv`; `a07_resumen_series_educacion.csv` es una copia de compatibilidad para `src/brief/cifras.py` |
+| Tablas | `t04_escalon_ventanas.csv` |
 
 **Predicción.**
 - H1: `d ≈ 0` una vez que se controla la tendencia.

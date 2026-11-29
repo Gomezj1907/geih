@@ -7,7 +7,7 @@ mismas columnas que resultados/cifras.csv. src/brief/cifras.py (F5) une este fra
   outputs/tables/07_*, 08_*, 09_* (config.TABLAS_V0). Vacío si la cifra es nueva.
 - coincide: misma regla que src/brief/cifras.py (pp y %: |dif| < 0,05; p: misma conclusión al 5 %;
   coef, razón y pesos: |dif| relativa < 0,5 %; conteo: igualdad).
-- ids D01…; las filas que ya están en cifras.csv con otro id lo dicen en `nota` (E01–E09).
+- ids D01…; las que antes estaban duplicadas en el brief como E01–E09 lo dicen en `nota` ("antes E0x").
 """
 from __future__ import annotations
 
@@ -88,8 +88,8 @@ def main() -> None:
          float(t02[["dif_2024", "dif_2025"]].abs().max().max()), "t02_cuadre_dane.py", "t02_cine_validacion.csv", True, "si",
          "La ficha decía 0,0006; la réplica da 0,0004. Ambos < 0,001 miles."),
         ("D03", "% ≤ bachillerato 35–60, nacional pond., dic. 2025", "%", 70.69, F9 + " §9", t03.loc["Nacional pond.", "dic2025"], S, "t03_resumen_series.csv", True, "si", ""),
-        ("D04", "% ≤ bachillerato 35–60, nacional pond., ene. 2026", "%", 67.88, F9 + " §9", t03.loc["Nacional pond.", "ene2026"], S, "t03_resumen_series.csv", True, "si", "= E01"),
-        ("D05", "Δ dic. 2025 → ene. 2026, nacional pond. (pp)", "pp", -2.82, F9 + " §9", t03.loc["Nacional pond.", "delta_dic_ene"], S, "t03_resumen_series.csv", True, "si", "= E02"),
+        ("D04", "% ≤ bachillerato 35–60, nacional pond., ene. 2026", "%", 67.88, F9 + " §9", t03.loc["Nacional pond.", "ene2026"], S, "t03_resumen_series.csv", True, "si", "Antes E01."),
+        ("D05", "Δ dic. 2025 → ene. 2026, nacional pond. (pp)", "pp", -2.82, F9 + " §9", t03.loc["Nacional pond.", "delta_dic_ene"], S, "t03_resumen_series.csv", True, "si", "Antes E02."),
         ("D06", "Δ dic. 2025 → ene. 2026, nacional sin pond. (pp)", "pp", -3.67, F9 + " §9", t03.loc["Nacional sin pond.", "delta_dic_ene"], S, "t03_resumen_series.csv", True, "si", ""),
         ("D07", "% ≤ bachillerato 35–60, 23 ciudades pond., dic. 2025", "%", 60.57, F9 + " §9", t03.loc["23 ciudades pond.", "dic2025"], S, "t03_resumen_series.csv", True, "si",
          "23 ciudades = CLASE == 1 y AREA ∈ 23 ciudades (la ficha decía solo CLASE == 1)."),
@@ -107,8 +107,8 @@ def main() -> None:
     T = "t04_escalon_ventanas.csv"
     g4 = lambda s, v, c="d": float(t04.loc[(s, v), c])  # noqa: E731
     filas += [
-        ("D13", "Escalón 23 ciudades pond., ventana 2024–26 (pp)", "pp", -3.91, F9 + " §9", g4("23 ciudades pond.", "2024-26"), S, T, True, "si", "= E03. Declarar la ventana."),
-        ("D14", "Escalón 23 ciudades pond., ventana 2022–26 (pp)", "pp", np.nan, "—", g4("23 ciudades pond.", "2022-26"), S, T, False, "si", "= E04."),
+        ("D13", "Escalón 23 ciudades pond., ventana 2024–26 (pp)", "pp", -3.91, F9 + " §9", g4("23 ciudades pond.", "2024-26"), S, T, True, "si", "Antes E03. Declarar la ventana."),
+        ("D14", "Escalón 23 ciudades pond., ventana 2022–26 (pp)", "pp", np.nan, "—", g4("23 ciudades pond.", "2022-26"), S, T, False, "si", "Antes E04."),
         ("D15", "Escalón 23 ciudades sin pond., ventana 2024–26 (pp)", "pp", np.nan, "—", g4("23 ciudades sin pond.", "2024-26"), S, T, False, "si", ""),
         ("D16", "Escalón 23 ciudades sin pond., ventana 2022–26 (pp)", "pp", np.nan, "—", g4("23 ciudades sin pond.", "2022-26"), S, T, False, "si", ""),
         ("D17", "Escalón rural pond., ventana 2024–26 (pp)", "pp", -1.13, F9 + " §9", g4("Rural pond.", "2024-26"), S, T, True, "si", ""),
@@ -162,16 +162,16 @@ def main() -> None:
     S, T = "t09_otros_modulos.py", "t09_indicadores_otros_modulos.csv"
     filas += [
         ("D43", "Estrato 4–6, 23 ciudades pond., escalón 2024–26 (pp)", "pp", 3.28, F9 + " §9", I9(E, "escalon24_d"), S, T, True, "si",
-         "= E05. src/09 usaba como denominador los estratos válidos 1–6; aquí, todas las personas."),
+         "Antes E05. src/09 usaba como denominador los estratos válidos 1–6; aquí, todas las personas."),
         ("D44", "Estrato 4–6, 23 ciudades sin pond., escalón 2024–26 (pp)", "pp", 4.21, F9 + " §9", I9(E, "escalon24_d", False), S, T, True, "si", ""),
         ("D45", "Estrato 4–6, 23 ciudades pond., escalón 2022–26 (pp)", "pp", np.nan, "—", I9(E, "escalon_d"), S, T, False, "si", ""),
-        ("D46", "Apartamento, 23 ciudades pond., escalón 2024–26 (pp)", "pp", 2.53, F9 + " §9", I9(A, "escalon24_d"), S, T, True, "si", "= E08."),
+        ("D46", "Apartamento, 23 ciudades pond., escalón 2024–26 (pp)", "pp", 2.53, F9 + " §9", I9(A, "escalon24_d"), S, T, True, "si", "Antes E08."),
         ("D47", "Apartamento, 23 ciudades sin pond., escalón 2024–26 (pp)", "pp", 4.24, F9 + " §9", I9(A, "escalon24_d", False), S, T, True, "si", ""),
         ("D48", "Apartamento, 23 ciudades pond., escalón 2022–26, p", "p", np.nan, "—", I9(A, "escalon_p"), S, T, False, "condicional",
          "Con la ventana larga el escalón ponderado de apartamento no es significativo al 5 %."),
         ("D49", "Vivienda propia, 23 ciudades pond., escalón 2024–26 (pp)", "pp", 2.26, F9 + " §9", I9(V, "escalon24_d"), S, T, True, "si", ""),
         ("D50", "Crédito de vivienda, 23 ciudades pond., escalón 2024–26 (pp)", "pp", 2.20, F9 + " §9", I9(CV, "escalon24_d"), S, T, True, "si", ""),
-        ("D51", "Tarjeta de crédito, 23 ciudades pond., escalón 2024–26 (pp)", "pp", 2.07, F9 + " §9", I9(TC, "escalon24_d"), S, T, True, "si", "= E07."),
+        ("D51", "Tarjeta de crédito, 23 ciudades pond., escalón 2024–26 (pp)", "pp", 2.07, F9 + " §9", I9(TC, "escalon24_d"), S, T, True, "si", "Antes E07."),
         ("D52", "Régimen contributivo o especial (P6100∈{1,2}), 23 ciudades pond., escalón 2024–26 (pp)", "pp", np.nan,
          "09_p2a_socioecon_breaks.csv (contributivo +1,02, especial +0,35 por separado)", I9(SA, "escalon24_d"), S, T, False, "si",
          "Nueva definición (contributivo + especial entre quienes informan P6100)."),
@@ -179,7 +179,7 @@ def main() -> None:
     ]
     S, T = "t10_ocupacion_ciuo.py", "t10_ocupacion_ciuo.csv"
     filas += [
-        ("D54", "CIUO-08 1–3, 23 ciudades pond., escalón 2024–26 (pp)", "pp", 3.33, F9 + " §9", float(t10.loc[(*C13, True), "escalon24_d"]), S, T, True, "si", "= E06."),
+        ("D54", "CIUO-08 1–3, 23 ciudades pond., escalón 2024–26 (pp)", "pp", 3.33, F9 + " §9", float(t10.loc[(*C13, True), "escalon24_d"]), S, T, True, "si", "Antes E06."),
         ("D55", "CIUO-08 1–3, 23 ciudades sin pond., escalón 2024–26 (pp)", "pp", 4.22, F9 + " §9", float(t10.loc[(*C13, False), "escalon24_d"]), S, T, True, "si", ""),
         ("D56", "CIUO-08 1–3, 23 ciudades pond., escalón 2022–26 (pp)", "pp", np.nan, "—", float(t10.loc[(*C13, True), "escalon_d"]), S, T, False, "si", ""),
     ]
@@ -195,7 +195,7 @@ def main() -> None:
         ("D63", "Semestres P3042S1 (media) entre P3042 = 10, 23 ciudades pond., ene.–sep. 2025", "coef", 9.455, F9 + " §5", g11(SEM, "enesep_2025"), S, T, True, "si", ""),
         ("D64", "Semestres P3042S1 (media) entre P3042 = 10, 23 ciudades pond., ene.–sep. 2026", "coef", 9.460, F9 + " §5", g11(SEM, "enesep_2026"), S, T, True, "si", ""),
         ("D65", "CINE 8 posgrado, 35–60 nacional, cambio ene.–sep. 2026 vs. 2025 (pp)", "pp", 1.01, F9 + " §9", float(cine.loc["Postgrado", "dif"]),
-         "t02_cuadre_dane.py", "t02_cine_35_60.csv", True, "si", "= E09."),
+         "t02_cuadre_dane.py", "t02_cine_35_60.csv", True, "si", "Antes E09."),
         ("D66", "CINE 7 universitaria, 35–60 nacional, cambio ene.–sep. 2026 vs. 2025 (pp)", "pp", 0.74, F9 + " §9", float(cine.loc["Educación universitaria", "dif"]),
          "t02_cuadre_dane.py", "t02_cine_35_60.csv", True, "si", ""),
     ]

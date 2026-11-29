@@ -10,18 +10,16 @@ Predicciones:
   H3 (muestra de mayor nivel socioeconómico): CIUO 1–3 sube en 2026-01, más en 23 ciudades y sin ponderar.
   H1: la estructura ocupacional no salta en un mes.
 
-Salidas: t10_ocupacion_ciuo.csv, t10_series_mensuales.csv y a07_indicadores_discontinuidad.csv (copia de
-compatibilidad = T9 + T10, que lee src/brief/cifras.py para E05–E08).
+Salidas: t10_ocupacion_ciuo.csv, t10_series_mensuales.csv.
 """
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
-import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from src.discontinuidad_2026.base import RES, cargar_adultos, guardar, tabla_indicadores  # noqa: E402
+from src.discontinuidad_2026.base import cargar_adultos, guardar, tabla_indicadores  # noqa: E402
 
 
 def main() -> None:
@@ -37,8 +35,6 @@ def main() -> None:
     guardar(S, "t10_series_mensuales.csv", index=True)
     print(T[["indicador", "ambito", "ponderado", "enesep_2025", "enesep_2026", "escalon_d", "escalon_p", "escalon24_d",
              "escalon24_p", "mes_supwald"]].round(3).to_string(index=False))
-    compat = pd.concat([pd.read_csv(RES / "t09_indicadores_otros_modulos.csv"), T], ignore_index=True)
-    compat.to_csv(RES / "a07_indicadores_discontinuidad.csv", index=False)
 
 
 if __name__ == "__main__":

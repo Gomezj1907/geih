@@ -160,17 +160,19 @@ Lectura:
 
 ### 3.7 Discontinuidad de la muestra en 2026-01 (insumo de la nota al DANE)
 
+Estas cifras están en el fragmento del paquete DANE (`resultados/discontinuidad_2026/cifras_dane.csv`, ids D…). Hasta la reorganización aparecían duplicadas en el brief como E01–E09; esos ids se retiraron, y el chequeo de `src/brief/cifras.py` los compara con su id nuevo.
+
 | id | Cifra | Previo | Replicado | Veredicto |
 |---|---|---|---|---|
-| E01 | % con hasta bachillerato, 35–60, nacional ponderado, ene. 2026 | 67,88 | 67,88 | confirmada |
-| E02 | Salto dic. 2025 → ene. 2026, nacional ponderado | −2,82 pp | −2,82 pp | confirmada |
-| E03 | Escalón 23 ciudades, ventana 2024–26 | −3,91 pp | −3,91 pp | confirmada, **declarar la ventana** |
-| E04 | Escalón 23 ciudades, ventana 2022–26 | — | −2,85 pp | nueva |
-| E05 | Estrato 4–6, 23 ciudades, escalón | +3,28 pp | +3,30 pp | confirmada |
-| E06 | CIUO 1–3, 23 ciudades, escalón | +3,33 pp | +3,33 pp | confirmada |
-| E07 | Tarjeta de crédito, 23 ciudades, escalón | +2,07 pp | +2,07 pp | confirmada |
-| E08 | Apartamento, 23 ciudades, escalón | +2,53 pp | +2,53 pp | confirmada |
-| E09 | CINE 8 (posgrado), 35–60, cambio ene.–sep. | +1,01 pp | +1,01 pp | confirmada |
+| D04 (antes E01) | % con hasta bachillerato, 35–60, nacional ponderado, ene. 2026 | 67,88 | 67,88 | confirmada |
+| D05 (antes E02) | Salto dic. 2025 → ene. 2026, nacional ponderado | −2,82 pp | −2,82 pp | confirmada |
+| D13 (antes E03) | Escalón 23 ciudades, ventana 2024–26 | −3,91 pp | −3,91 pp | confirmada, **declarar la ventana** |
+| D14 (antes E04) | Escalón 23 ciudades, ventana 2022–26 | — | −2,85 pp | nueva |
+| D43 (antes E05) | Estrato 4–6, 23 ciudades, escalón | +3,28 pp | +3,30 pp | confirmada |
+| D54 (antes E06) | CIUO 1–3, 23 ciudades, escalón | +3,33 pp | +3,33 pp | confirmada |
+| D51 (antes E07) | Tarjeta de crédito, 23 ciudades, escalón | +2,07 pp | +2,07 pp | confirmada |
+| D46 (antes E08) | Apartamento, 23 ciudades, escalón | +2,53 pp | +2,53 pp | confirmada |
+| D65 (antes E09) | CINE 8 (posgrado), 35–60, cambio ene.–sep. | +1,01 pp | +1,01 pp | confirmada |
 
 Con la ventana 2022–26, el escalón rural es −1,28 pp (p = 0,001), no el −1,13 (p = 0,052) de la ventana corta (doc.).
 
@@ -226,15 +228,14 @@ Afirmaciones del trabajo previo que **no** se usan.
 
 La ficha previa (§9 de `archive/outputs_v0/09_muestra_vs_registro.md`) se replicó desde los ZIP crudos. Ninguna cifra cambia de signo ni de orden de magnitud, pero hacían falta cuatro correcciones de redacción:
 1. El rótulo "23 Ciudades (`CLASE == 1`)" debe decir `CLASE == 1` y `AREA ∈ 23 ciudades`.
-2. Hay que declarar la ventana del escalón y reportar también la serie larga, en la que el rural es significativo (E03, E04).
+2. Hay que declarar la ventana del escalón y reportar también la serie larga, en la que el rural es significativo (D13, D14).
 3. La estacionalidad "positiva o ≈ 0" de los saltos dic. → ene. previos solo vale para la serie ponderada. Sin ponderar, dic. 2023 → ene. 2024 fue −1,57 pp (doc.).
-4. La descomposición de Kitagawa del informante no se replicó. Se retira, salvo que se replique.
+4. La descomposición de Kitagawa del informante se replicó en el paquete DANE (T13; D72–D74: +0,028 pp, −1,17 % del cambio nacional), así que se mantiene.
 
 El paquete corregido (nota, anexo técnico por prueba T1–T16 y tablas) lo prepara otro frente de la reorganización en [`docs/dane_2026/`](dane_2026/), con el código en [`src/discontinuidad_2026/`](../src/discontinuidad_2026/). **Ese es el documento vigente sobre la discontinuidad de 2026.** Esta sección solo resume lo que la auditoría encontró.
 
 ## 7. Pendientes
 
 - **Diferencia no explicada** en ocupados/PET de las celdas sin educación: +4,57 (previo) vs. +4,25 (réplica). No es significativa en ninguna versión.
-- **Kitagawa** del informante: no replicada.
 - **Respuesta del DANE** sobre el cambio de muestra urbana de 2026-01: pendiente.
 - Limitaciones de inferencia (EE sin diseño muestral, pruebas múltiples, supuesto del repesado): ver [`LIMITACIONES.md`](../LIMITACIONES.md).

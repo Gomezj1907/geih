@@ -9,8 +9,7 @@ Qué hace: aplica la sintaxis oficial CINE 11 (Código SAS del anexo anex-GEIHFL
 2024 y 2025, en miles, con el anexo. También calcula la distribución CINE de los adultos de 35–60,
 ene.–sep. 2025 vs. 2026 (que usa T11).
 El cuadre de ocupados, TD e informalidad con los anexos GEIH y GEIHEISS está en src/brief/validacion_dane.py.
-Salidas: t02_cine_validacion.csv, t02_cine_35_60.csv (y a07_cine_35_60.csv, copia de compatibilidad
-que lee src/brief/cifras.py hasta que F5 la actualice).
+Salidas: t02_cine_validacion.csv, t02_cine_35_60.csv.
 """
 from __future__ import annotations
 
@@ -23,7 +22,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from config import EXT  # noqa: E402
-from src.discontinuidad_2026.base import ETIQ_CINE, RES, cargar_adultos, cine11, guardar  # noqa: E402
+from src.discontinuidad_2026.base import ETIQ_CINE, cargar_adultos, cine11, guardar  # noqa: E402
 
 
 def main() -> None:
@@ -51,7 +50,6 @@ def main() -> None:
     sh = (100 * sh / sh.groupby(level=0).transform("sum")).unstack(0)
     sh["dif"] = sh[2026] - sh[2025]
     guardar(sh, "t02_cine_35_60.csv", index=True)
-    sh.to_csv(RES / "a07_cine_35_60.csv")  # compatibilidad con src/brief/cifras.py (fila E09)
     print(sh.round(3).to_string())
 
 

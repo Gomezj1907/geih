@@ -62,9 +62,9 @@ Por eso es **condicional**: no se llama "significativa" sin matiz y se puede omi
 
 ## 7. Kitagawa
 
-La ficha previa para el DANE incluía una descomposición de Kitagawa del cambio en el informante (−1,17 %). La auditoría **no la replicó** desde los microdatos.
-- Se retira, salvo que el paquete DANE ([`docs/dane_2026/`](docs/dane_2026/)) la replique con código reproducible.
-- El argumento no la necesita: el autorreporte (`P6016`) es estable (nacional 97,70 → 97,52 %; 23 ciudades 98,32 → 98,36 %, doc.).
+La ficha previa para el DANE incluía una descomposición de Kitagawa del cambio en el informante (−1,17 %). La auditoría inicial no la replicó; el paquete DANE sí, con código reproducible (`src/discontinuidad_2026/t13_informante_kitagawa.py`; ids D72–D74 en `resultados/cifras.csv`), y da el mismo valor.
+- Su alcance es limitado: solo separa dos grupos (autorreporte y proxy), así que no descarta otros cambios en la forma de responder.
+- El argumento no depende de ella: el autorreporte (`P6016`) es estable (nacional 97,70 → 97,52 %; 23 ciudades 98,32 → 98,36 %).
 
 ## Otras cautelas
 

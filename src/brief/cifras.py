@@ -11,8 +11,8 @@ Tres pasos:
    resultados/cifras.csv, con las tolerancias de config.TOLERANCIA_CIFRAS. Si alguna se sale, o desaparece,
    o deja de estar aprobada, escribe igual cifras.csv (para ver el diff con git) y termina con código 1.
 
-Pendiente (cierre F5): las filas E01–E09 (discontinuidad 2026) se generan aquí leyendo las tablas a07_* de
-resultados/discontinuidad_2026/; deben pasar al fragmento del frente DANE (cifras_dane.csv).
+Las cifras de la discontinuidad de 2026 viven solo en el fragmento DANE (ids D…). Las antiguas E01–E09 se
+retiraron por duplicadas; RENOMBRADAS permite que el chequeo las compare con su id nuevo.
 """
 from __future__ import annotations
 
@@ -28,8 +28,11 @@ from config import (CIFRAS, FRAGMENTOS_CIFRAS, RES_BRIEF, RES_DANE, RESULTADOS, 
                     TABLAS_V0, TOLERANCIA_CIFRAS)
 
 T = TABLAS_V0
+
+# Ids retirados por duplicados → id vigente con el mismo valor (fragmento DANE).
+RENOMBRADAS = {"E01": "D04", "E02": "D05", "E03": "D13", "E04": "D14", "E05": "D43", "E06": "D54", "E07": "D51",
+               "E08": "D46", "E09": "D65"}
 FRAGMENTO = RES_BRIEF / "cifras_brief.csv"
-S_DANE = "src/discontinuidad_2026/heredado_series_indicadores_cine.py"
 COLS_MIN = {"id", "cifra", "unidad", "valor_replicado", "script_replica", "tabla_replica", "aprobada_brief"}
 
 
@@ -58,8 +61,6 @@ VEREDICTOS = {
     "Cp_indcot_pet": ("confirmada", "no", ""),
     "C_log_pet": ("confirmada", "no", "Diagnóstico (la PET de las celdas se mueve)."),
     "Cp_log_pet": ("confirmada", "no", ""),
-    "E03": ("confirmada", "si", "Solo con la ventana 2024-01..2026-09; declararla. Con 2022–26: −2,85 pp."),
-    "E04": ("nueva", "si", "Para la ficha DANE (ventana larga)."),
     "S01": ("corregida", "si", "Antes +12,34 con las líneas medias $1.449.169/$1.684.446. Valor nuevo: +15,1."),
     "S02": ("corregida", "si", "Antes −14,55. Valor nuevo: −11,4."),
     "S03": ("corregida", "si", "Antes −2,20 (contradecía el +3,7 del brief). Valor nuevo: +3,71."),
@@ -135,10 +136,11 @@ def chequear(nueva: pd.DataFrame, ref: pd.DataFrame) -> tuple[list[str], int, fl
     n = nueva.set_index("id")
     r = ref[ref.aprobada_brief == "si"].set_index("id")
     for i, x in r.iterrows():
-        if i not in n.index:
+        j = RENOMBRADAS.get(i, i) if i not in n.index else i
+        if j not in n.index:
             errores.append(f"{i}: ya no está en cifras.csv")
             continue
-        y = n.loc[i]
+        y = n.loc[j]
         if y.aprobada_brief != "si":
             errores.append(f"{i}: aprobada_brief pasó de 'si' a '{y.aprobada_brief}'")
         tipo, tol = TOLERANCIA_CIFRAS.get(x.unidad, ("rel", 0.005))
@@ -179,10 +181,6 @@ def main() -> None:
     cp = prev("09_p3_cells_no_edu_twfe.csv")
     c = lambda y, w="FEX_C18", col="beta_bite_post", den="ocupados": float(ce[(ce.resultado == y) & (ce.peso == w) & (ce.bite_denominador == den)][col].iloc[0])  # noqa: E731
     cpv = lambda y, col: float(cp[(cp.outcome == y) & (cp.weight == "FEX_C18")][col].iloc[0])  # noqa: E731
-    se = rep("a07_resumen_series_educacion.csv").set_index("serie")
-    ind = rep("a07_indicadores_discontinuidad.csv")
-    ii = lambda n, amb="23 ciudades", pond=True, col="escalon24_d": float(ind[(ind.indicador.str.startswith(n)) & (ind.ambito == amb) & (ind.ponderado == pond)][col].iloc[0])  # noqa: E731
-    cine = rep("a07_cine_35_60.csv").set_index("nivel")
 
     filas = [
         # id, cifra, unidad, previo, fuente previa, replicado, script, tabla réplica, en_brief
@@ -245,17 +243,6 @@ def main() -> None:
                   c("log_hw", den="ocupados"), "src/brief/celdas_sin_educacion.py", "celdas_sin_edu_twfe.csv", True))
     filas.append(("Cxp_log_hw", "Celdas sin educación, p pre-tendencias, media de logs (variante propia)", "p", np.nan, "—",
                   c("log_hw", den="ocupados", col="pretend_p"), "src/brief/celdas_sin_educacion.py", "celdas_sin_edu_twfe.csv", True))
-    filas += [
-        ("E01", "% ≤ bachillerato 35–60 nacional pond., ene. 2026", "pp", 67.88, "09_muestra_vs_registro.md §9", float(se.loc["Nacional pond.", "ene2026"]), S_DANE, "a07_resumen_series_educacion.csv", True),
-        ("E02", "Δ dic. 2025→ene. 2026 nacional pond. (pp)", "pp", -2.82, "09_muestra_vs_registro.md §9", float(se.loc["Nacional pond.", "delta_dic_ene"]), S_DANE, "a07_resumen_series_educacion.csv", True),
-        ("E03", "Escalón 23 ciudades d (pp), ventana 2024–26", "pp", -3.91, "09_muestra_vs_registro.md §9", float(se.loc["23 ciudades pond.", "escalon24_d"]), S_DANE, "a07_resumen_series_educacion.csv", True),
-        ("E04", "Escalón 23 ciudades d (pp), ventana 2022–26", "pp", np.nan, "—", float(se.loc["23 ciudades pond.", "escalon_d"]), S_DANE, "a07_resumen_series_educacion.csv", True),
-        ("E05", "Estrato 4–6, 23 ciudades pond., escalón (pp)", "pp", 3.28, "09_muestra_vs_registro.md §9", ii("Estrato"), S_DANE, "a07_indicadores_discontinuidad.csv", True),
-        ("E06", "CIUO 1–3, 23 ciudades pond., escalón (pp)", "pp", 3.33, "09_muestra_vs_registro.md §9", ii("CIUO"), S_DANE, "a07_indicadores_discontinuidad.csv", True),
-        ("E07", "Tarjeta de crédito, 23 ciudades pond., escalón (pp)", "pp", 2.07, "09_muestra_vs_registro.md §9", ii("Tarjeta"), S_DANE, "a07_indicadores_discontinuidad.csv", True),
-        ("E08", "Apartamento, 23 ciudades pond., escalón (pp)", "pp", 2.53, "09_muestra_vs_registro.md §9", ii("Apartamento"), S_DANE, "a07_indicadores_discontinuidad.csv", True),
-        ("E09", "CINE 8 posgrado 35–60, cambio ene.–sep. (pp)", "pp", 1.01, "09_muestra_vs_registro.md §9", float(cine.loc["Postgrado", "dif"]), S_DANE, "a07_cine_35_60.csv", True),
-    ]
     # ---- Tarea 5.3: cifras nuevas o corregidas
     sh = rep("shapley.csv")
     s = lambda conv, w, col: float(sh[(sh.convencion == conv) & (sh.peso == w)][col].iloc[0])  # noqa: E731
