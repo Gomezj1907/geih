@@ -52,3 +52,11 @@ BUNCHING_MESES = [3, 4, 5, 6]             # mar.–jun. 2026 vs. 2025
 BUNCHING_FALTANTE = (1_250_000, 1_650_000)
 BUNCHING_TOPES = [2_150_000, 2_300_000, 2_500_000, 2_800_000]
 BUNCHING_PLACEBO = (3_000_000, 4_500_000)
+
+# --- F2 (paquete DANE, src/discontinuidad_2026) ------------------------------------------------
+DANE_EDAD = (35, 60)                     # adultos que ya terminaron su formación
+DANE_QUIEBRE = "2026-01"                 # mes del escalón que se contrasta
+DANE_VENTANAS = {"2022-26": ("2022-01", "2026-09"), "2024-26": ("2024-01", "2026-09")}
+DANE_SUPWALD_MIN_TRAMO = 6               # sup-Wald: meses mínimos antes y después del quiebre candidato
+# (un recorte del 15 % dejaría 2026-01 como último candidato en la ventana 2022–26 y sesgaría la búsqueda)
+DANE_COHORTES = (1966, 1986, 3)          # nacidos (ANIO − P6040) con 35–60 en todo 2022–2026; 7 bandas de 3 años
