@@ -216,3 +216,47 @@ def cine11(d: pd.DataFrame) -> pd.Series:
         asignado |= m
     out[educ.isna()] = np.nan
     return out
+
+
+# --------------------------------------------------------------------------- tablas de indicadores (T9–T11, T13)
+AMBITOS = ("23 ciudades", "Nacional", "resto urbano", "rural")
+
+
+def _ambito(d: pd.DataFrame, a: str) -> pd.DataFrame:
+    return d if a == "Nacional" else d[d.dom == a]
+
+
+def prop_enesep(sub: pd.DataFrame, var: str, anio: int, pond: bool, media: bool = False) -> float:
+    """Proporción (o media) agrupando ene.–sep. de `anio` (no promedio de porcentajes mensuales)."""
+    x = sub[(sub.ANIO == anio) & (sub.MESN <= 9)].dropna(subset=[var])
+    w = x.FEX_C18 if pond else pd.Series(1.0, index=x.index)
+    return float((100 if not media else 1) * (w * x[var]).sum() / w.sum())
+
+
+def tabla_indicadores(defs: list[tuple[str, pd.DataFrame, str]], ambitos=AMBITOS, media: tuple[str, ...] = ()
+                      ) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Para cada (indicador, base, variable) × ámbito × ponderación: niveles ene.–sep. 2025/2026, escalón en
+    las dos ventanas y sup-Wald (mes_supwald: ventana 2022–26; mes_supwald24: ventana 2024–26). `media`: indicadores que son medias y no proporciones."""
+    filas, series = [], {}
+    for nombre, base, var in defs:
+        es_media = nombre in media
+        for a in ambitos:
+            sub = _ambito(base, a)
+            for pond in (True, False):
+                s = (serie_media if es_media else serie)(sub, var, pond)
+                series[(nombre, a, "pond." if pond else "sin pond.")] = s
+                e22, e24 = escalon(s, "2022-26"), escalon(s, "2024-26")
+                sw, _ = supwald(s, "2022-26")
+                sw24, _ = supwald(s, "2024-26")
+                v25, v26 = prop_enesep(sub, var, 2025, pond, es_media), prop_enesep(sub, var, 2026, pond, es_media)
+                filas.append({"indicador": nombre, "ambito": a, "ponderado": pond, "enesep_2025": v25, "enesep_2026": v26,
+                              "dif_enesep_26_25": v26 - v25, "dic2025": s.get("2025-12"), "ene2026": s.get("2026-01"),
+                              "escalon_d": e22["d"], "escalon_t": e22["t"], "escalon_p": e22["p"], "escalon_p_hac": e22["p_hac"],
+                              "escalon24_d": e24["d"], "escalon24_t": e24["t"], "escalon24_p": e24["p"],
+                              "escalon24_p_hac": e24["p_hac"], "mes_supwald": sw["mes_supwald"], "supF": sw["supF"],
+                              "F_2026_01": sw["F_2026_01"], "mes_supwald24": sw24["mes_supwald"], "supF24": sw24["supF"],
+                              "n_2026_enesep": int(((sub.ANIO == 2026) & (sub.MESN <= 9) & sub[var].notna()).sum())})
+    S = pd.DataFrame(series)
+    S.columns = [" | ".join(c) for c in S.columns]
+    S.index.name = "YM"
+    return pd.DataFrame(filas), S
