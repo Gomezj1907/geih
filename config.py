@@ -22,7 +22,7 @@ RES_BRIEF = RESULTADOS / "brief"
 RES_DANE = RESULTADOS / "discontinuidad_2026"
 CIFRAS = RESULTADOS / "cifras.csv"   # fuente única; la escribe src/brief/cifras.py
 # Tablas del pipeline previo (src v0), solo para la comparación de la auditoría.
-TABLAS_V0 = Path(os.environ.get("GEIH_TABLAS_V0", ROOT / "outputs" / "tables"))
+TABLAS_V0 = Path(os.environ.get("GEIH_TABLAS_V0", ROOT / "archive" / "outputs_v0" / "tables"))
 
 for _p in (RES_BRIEF, RES_DANE):
     _p.mkdir(parents=True, exist_ok=True)
