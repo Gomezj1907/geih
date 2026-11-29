@@ -36,8 +36,24 @@ BRIEF = [
     "src/brief/shapley.py",
     "src/brief/descarte_escalera_educativa.py",
 ]
-DANE = [
-    "src/discontinuidad_2026/heredado_series_indicadores_cine.py",  # el frente F2 lo reemplaza por t01…t16
+DANE = [  # pruebas T1–T16 sobre el cambio de muestra de 2026-01 (paquete DANE), en orden
+    "src/discontinuidad_2026/t01_integridad_carga.py",
+    "src/discontinuidad_2026/t02_cuadre_dane.py",
+    "src/discontinuidad_2026/t03_serie_hasta_bachillerato.py",
+    "src/discontinuidad_2026/t04_escalon_dos_ventanas.py",
+    "src/discontinuidad_2026/t05_supwald_fecha_quiebre.py",
+    "src/discontinuidad_2026/t06_estacionalidad_dic_ene.py",
+    "src/discontinuidad_2026/t07_pseudocohortes.py",
+    "src/discontinuidad_2026/t08_geografia.py",
+    "src/discontinuidad_2026/t09_otros_modulos.py",
+    "src/discontinuidad_2026/t10_ocupacion_ciuo.py",       # después de t09: une ambos en la tabla de compatibilidad
+    "src/discontinuidad_2026/t11_coherencia_educacion.py",
+    "src/discontinuidad_2026/t12_ingreso_por_educacion.py",
+    "src/discontinuidad_2026/t13_informante_kitagawa.py",
+    "src/discontinuidad_2026/t14_pesos_fex.py",
+    "src/discontinuidad_2026/t15_documental.py",
+    "src/discontinuidad_2026/t16_matriz_veredicto.py",
+    "src/discontinuidad_2026/cifras_dane.py",              # fragmento resultados/discontinuidad_2026/cifras_dane.csv
 ]
 FINAL = ["src/brief/cifras.py"]
 
