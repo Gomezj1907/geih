@@ -3,4 +3,4 @@ _vendor/
 __pycache__/
 *.part
 .venv/
-outputs/processed/
+archive/outputs_v0/processed/

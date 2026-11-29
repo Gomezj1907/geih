@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoría empírica del salario mínimo 2026 en Colombia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Policy Brief · answer-first compact hero · verdict -> audit -> polarization -> hours -> bunching -> PILA -> causal -> sources · IBM Plex Sans + IBM Plex Mono · crisp gallery white #FFFFFF + cobalt #1D4ED8 + terracotta #C2410C · 0px radius · 4-col open KPI strip · 1 full-bleed band · diverging bars + multi-line + grouped bars + dumbbell */
+:root {
+  --paper: #FFFFFF;
+  --band: #F4F6F8;
+  --ink: #111827;
+  --ink2: #374151;
+  --mute: #525E6E;
+  --hair: #D8DFE6;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #C2410C;
+  --accent-2-text: #9A3412;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); color: var(--ink); font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+body { padding: 64px clamp(24px, 9.5vw, 112px) 92px; max-width: 100%; overflow-x: hidden; }
+
+.wrap { max-width: 1120px; margin: 0 auto; }
+.measure { max-width: 68ch; }
+
+/* Header / Answer-first Hero */
+header { padding-bottom: 36px; border-bottom: 2px solid var(--ink); }
+h1 {
+  font-size: clamp(32px, 4.2vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance;
+  max-width: 26ch;
+  margin-bottom: 18px;
+}
+.deck {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 66ch;
+  margin-bottom: 28px;
+}
+.meta-line {
+  font-size: 14px;
+  color: var(--mute);
+  max-width: 72ch;
+}
+
+/* Open 4-column KPI strip (0 boxes) */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 28px 0 32px;
+  border-bottom: 1px solid var(--hair);
+}
+.kpi-item {
+  padding-top: 12px;
+  border-top: 2px solid var(--hair);
+}
+.kpi-item.pos { border-top-color: var(--accent); }
+.kpi-item.neg { border-top-color: var(--accent-2); }
+.kpi-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  margin-bottom: 6px;
+}
+.kpi-item.pos .kpi-num { color: var(--accent-text); }
+.kpi-item.neg .kpi-num { color: var(--accent-2-text); }
+.kpi-desc { font-size: 14px; line-height: 1.45; color: var(--ink2); }
+
+/* Sections */
+section { margin-top: 64px; }
+h2 {
+  font-size: clamp(24px, 2.5vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 18px;
+  max-width: 38ch;
+}
+h3 {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 24px 0 10px;
+}
+p { margin-bottom: 16px; color: var(--ink2); max-width: 68ch; }
+p strong { color: var(--ink); font-weight: 600; }
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Split layout (text left, text/summary right — never charts in side cols) */
+.split {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 36px;
+  align-items: start;
+}
+.split-even {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: start;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+
+/* Open lists */
+ul.clean-list { list-style: none; max-width: 68ch; margin: 12px 0 18px; }
+ul.clean-list li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 10px;
+  color: var(--ink2);
+}
+ul.clean-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+ul.clean-list.neg li::before { background: var(--accent-2); }
+
+/* Figures & Charts */
+figure {
+  margin: 28px 0 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+}
+.fig-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 14px;
+  max-width: 62ch;
+}
+figcaption {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mute);
+  margin-top: 10px;
+  max-width: 78ch;
+}
+
+/* Open Tables (max 3, no zebra stripes, no cards) */
+.table-wrap { overflow-x: auto; margin: 22px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+thead th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  padding: 10px 12px 10px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  vertical-align: bottom;
+}
+thead th.num, tbody td.num {
+  text-align: right;
+  font-family: 'IBM Plex Mono', monospace;
+  white-space: nowrap;
+  padding-right: 0;
+  padding-left: 14px;
+}
+tbody td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+tbody td:first-child { color: var(--ink); font-weight: 500; }
+.val-pos { color: var(--accent-text); font-weight: 600; }
+.val-neg { color: var(--accent-2-text); font-weight: 600; }
+
+/* Pull quote */
+blockquote.pull {
+  margin: 48px 0;
+  padding: 20px 0 20px 24px;
+  border-left: 3px solid var(--accent);
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.38;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 46ch;
+}
+
+/* Single full-bleed band for econometric caveats & methodology */
+.full-band {
+  margin: 64px calc(-1 * clamp(24px, 9.5vw, 112px)) 0;
+  padding: 52px clamp(24px, 9.5vw, 112px);
+  background: var(--band);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+/* Sources */
+ol.sources {
+  list-style: none;
+  counter-reset: src;
+  margin-top: 16px;
+  max-width: 78ch;
+}
+ol.sources li {
+  counter-increment: src;
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--ink2);
+}
+ol.sources li::before {
+  content: counter(src) ".";
+  position: absolute;
+  left: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+@media (max-width: 820px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .split, .split-even { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 520px) {
+  .kpi-strip { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>El salario mínimo de 2026 subió el ingreso real de quienes conservaron su puesto, pero ajustó por horas, baja escolaridad y nómina privada</h1>
+  <p class="deck">Auditoría empírica del aumento nominal de 23,0 % del SMMLV en Colombia ($1.423.500 a $1.750.905; +16,2 % real) combinando microdatos de la GEIH (2,25 millones de registros, ene. 2024 – sep. 2026), registros administrativos PILA/RELAB e IPC oficial del DANE.</p>
+  <p class="meta-line">Cifras verificadas contra boletines oficiales del DANE a septiembre de 2026 (ocupados: 24,25 millones; TD: 8,0 %) y RELAB a agosto de 2026. Fecha de corte: noviembre de 2026.</p>
+</header>
+
+<div class="kpi-strip" aria-label="Indicadores clave del balance 2026">
+  <div class="kpi-item pos">
+    <div class="kpi-num">+15,7 %</div>
+    <div class="kpi-desc">Ganancia de poder adquisitivo real de 1 SMMLV a oct. 2026 (IPC anual: 6,30 %)</div>
+  </div>
+  <div class="kpi-item neg">
+    <div class="kpi-num">-2,07 h</div>
+    <div class="kpi-desc">Caída semanal de horas en asalariados privados de bajos ingresos antes de la ley de 42 h</div>
+  </div>
+  <div class="kpi-item neg">
+    <div class="kpi-num">-700 mil</div>
+    <div class="kpi-desc">Caída neta de empleos formales en la franja del mínimo (mar.–jun. 2026 vs. 2025)</div>
+  </div>
+  <div class="kpi-item neg">
+    <div class="kpi-num">-1,2 % / -4,1 %</div>
+    <div class="kpi-desc">Variación anual de la nómina formal privada en RELAB/PILA en jul. y ago. 2026 (prelim.)</div>
+  </div>
+</div>
+
+<section>
+  <div class="split">
+    <div>
+      <h2>Ni colapso masivo ni almuerzo gratis: por qué fallan ambos extremos del debate</h2>
+    </div>
+    <div>
+      <p>La controversia pública en torno al salario mínimo de 2026 —fijado en $1.750.905 mediante el <a href="https://acmineria.com.co/wp-content/uploads/2025/12/DECRETO-1469-DEL-29-DE-DICIEMBRE-DE-2025.pdf" target="_blank" rel="noopener noreferrer">Decreto 1469 de 2025</a> y sostenido por el <a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=192181&dt=S" target="_blank" rel="noopener noreferrer">Decreto 159 de 2026</a>— se polarizó alrededor de dos lecturas incompletas de las mismas encuestas del DANE.</p>
+      <p>Por un lado, la tesis de una destrucción inmediata de 1,2 millones de puestos (difundida a partir de una lámina de Pradatos y de una tabla interna del DANE que corta al peso exacto en 1 SMMLV) confunde un <strong>espejismo de redondeo y cambio de umbral</strong> con pérdida de empleo. Al pasar el mínimo de $1.300.000 (redondo en 2024) a $1.423.500 (2025) y a $1.750.905 (terminado en $905 en 2026), cientos de miles de asalariados formales que reportan $1.750.000 o su ingreso neto tras descuentos de ley ($1.610.833) caen mecánicamente en la casilla de «menos de 1 SMMLV», mientras quienes reportan el salario con auxilio de transporte ($2.000.000 exactos, 114,2 % del SMMLV) saltan a «más de 1 a 2 SMMLV».</p>
+      <p>Por otro lado, la tesis contraria —que como el empleo total creció y la informalidad agregada bajó cerca de 1 punto porcentual no hubo efectos negativos— ignora que el promedio nacional suma dos mercados laborales moviéndose en direcciones opuestas y oculta los ajustes en <strong>horas trabajadas, composición educativa y nómina formal privada</strong>.</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador de ingresos (% de ocupados con INGLABO &gt; 0)</th>
+          <th class="num">Ene.–sep. 2025</th>
+          <th class="num">Ene.–sep. 2026</th>
+          <th class="num">Cambio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Banda estricta 98 %–102 % del SMMLV (corte cercano al peso)</td>
+          <td class="num">14,68 %</td>
+          <td class="num">10,99 %</td>
+          <td class="num val-neg">-3,70 pp</td>
+        </tr>
+        <tr>
+          <td>Banda de ±5 % alrededor del SMMLV (95 %–105 %)</td>
+          <td class="num">15,10 %</td>
+          <td class="num">14,57 %</td>
+          <td class="num">-0,52 pp</td>
+        </tr>
+        <tr>
+          <td>Banda 110 %–117 % (captura SMMLV + auxilio de transporte = $2,0M)</td>
+          <td class="num">4,81 %</td>
+          <td class="num">9,81 %</td>
+          <td class="num val-pos">+5,00 pp</td>
+        </tr>
+        <tr>
+          <td>Menos de $1,42 millones en pesos constantes de dic. 2025 (vara fija)</td>
+          <td class="num">44,96 %</td>
+          <td class="num">38,77 %</td>
+          <td class="num val-pos">-6,19 pp</td>
+        </tr>
+        <tr>
+          <td>Mediana del ingreso laboral real (pesos constantes dic. 2025)</td>
+          <td class="num">$1.435.105</td>
+          <td class="num">$1.654.941</td>
+          <td class="num val-pos">+$219.836</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="measure">La descomposición de Shapley confirma el efecto mecánico: subir el umbral real un 16,2 % empujó el porcentaje bajo 1 SMMLV en <strong>+12,34 pp</strong>, pero el alza real de ingresos lo compensó en <strong>-14,55 pp</strong>, dejando un balance neto de -2,20 pp. En pesos constantes de diciembre de 2025, la población por debajo del antiguo mínimo ($1,45M reales) se redujo en casi 3,0 millones entre marzo–junio de 2025 y 2026.</p>
+</section>
+
+<section>
+  <h2>El empleo nuevo fue para técnicos y universitarios; la baja escolaridad retrocedió</h2>
+  <p class="measure">Al abrir el crecimiento del empleo de enero–septiembre de 2026 por nivel educativo, edad, tamaño de empresa y rama de actividad, aparece una <strong>polarización marcada</strong>. Prácticamente toda la creación neta de puestos se concentró en personas con educación superior (+601,7 mil ocupados; +488,1 mil formales en pensión) y mayores de 29 años (+515,1 mil). En el extremo opuesto, quienes tienen bachillerato o menos perdieron 75,4 mil empleos (-38,4 mil formales) y el empleo juvenil (18–28 años) quedó estancado (+8,8 mil; +0,2 %).</p>
+
+  <figure>
+    <div class="fig-title">Casi todo el empleo nuevo de 2026 se concentró en educación superior y mayores de 29 años</div>
+    <svg viewBox="0 0 720 560" width="100%" role="img" aria-label="Variación anual de ocupados por grupo, enero-septiembre 2026 vs 2025">
+<line x1="261.3" y1="20" x2="261.3" y2="520" stroke="#D8DFE6" stroke-width="1"/>
+<text x="261.3" y="538" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">-150</text>
+<line x1="327.5" y1="20" x2="327.5" y2="520" stroke="#111827" stroke-width="1.5"/>
+<text x="327.5" y="538" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">0</text>
+<line x1="393.8" y1="20" x2="393.8" y2="520" stroke="#D8DFE6" stroke-width="1"/>
+<text x="393.8" y="538" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">+150</text>
+<line x1="460.1" y1="20" x2="460.1" y2="520" stroke="#D8DFE6" stroke-width="1"/>
+<text x="460.1" y="538" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">+300</text>
+<line x1="526.4" y1="20" x2="526.4" y2="520" stroke="#D8DFE6" stroke-width="1"/>
+<text x="526.4" y="538" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">+450</text>
+<line x1="592.7" y1="20" x2="592.7" y2="520" stroke="#D8DFE6" stroke-width="1"/>
+<text x="592.7" y="538" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">+600</text>
+<text x="438.0" y="556" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#525E6E">Variación anual de ocupados (miles de personas, ene.–sep. 2026 vs. 2025)</text>
+<text x="236" y="53.3" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827">Educación superior (técn./univ.)</text>
+<rect x="327.5" y="36.3" width="265.9" height="24" fill="#1D4ED8"/>
+<text x="601.4" y="53.3" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1E3A8A">+601.7k (+7,6 %)</text>
+<text x="236" y="97.8" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827">Adultos (29+ años)</text>
+<rect x="327.5" y="80.8" width="227.6" height="24" fill="#1D4ED8"/>
+<text x="563.1" y="97.8" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1E3A8A">+515.1k (+2,8 %)</text>
+<text x="236" y="142.4" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827">Sector servicios</text>
+<rect x="327.5" y="125.4" width="195.0" height="24" fill="#1D4ED8"/>
+<text x="530.6" y="142.4" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1E3A8A">+441.4k (+4,6 %)</text>
+<text x="236" y="186.9" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827">Asalariados privados</text>
+<rect x="327.5" y="169.9" width="115.1" height="24" fill="#1D4ED8"/>
+<text x="450.6" y="186.9" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1E3A8A">+260.4k (+2,5 %)</text>
+<text x="236" y="231.5" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827">Empresas grandes (201+)</text>
+<rect x="327.5" y="214.5" width="108.3" height="24" fill="#1D4ED8"/>
+<text x="443.9" y="231.5" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1E3A8A">+245.2k (+4,8 %)</text>
+<text x="236" y="276.0" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827">Cuenta propia</text>
+<rect x="327.5" y="259.0" width="91.0" height="24" fill="#1D4ED8"/>
+<text x="426.5" y="276.0" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1E3A8A">+205.9k (+2,1 %)</text>
+<text x="236" y="320.5" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827">Empresas pequeñas (11–50)</text>
+<rect x="327.5" y="303.5" width="67.6" height="24" fill="#60A5FA"/>
+<text x="403.1" y="320.5" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1E3A8A">+153.0k (+6,6 %)</text>
+<text x="236" y="365.1" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827">Microempresas (1–10)</text>
+<rect x="327.5" y="348.1" width="49.5" height="24" fill="#60A5FA"/>
+<text x="385.0" y="365.1" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1E3A8A">+112.0k (+0,8 %)</text>
+<text x="236" y="409.6" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827">Jóvenes (18–28 años)</text>
+<rect x="327.5" y="392.6" width="3.9" height="24" fill="#94A3B8"/>
+<text x="339.4" y="409.6" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1E3A8A">+8.8k (+0,2 %)</text>
+<text x="236" y="454.2" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827">Educación básica/media (≤bach.)</text>
+<rect x="294.2" y="437.2" width="33.3" height="24" fill="#C2410C"/>
+<text x="335.5" y="454.2" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" fill="#9A3412">-75.4k (-0,5 %)</text>
+<text x="236" y="498.7" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#111827">Agricultura</text>
+<rect x="271.8" y="481.7" width="55.7" height="24" fill="#C2410C"/>
+<text x="335.5" y="498.7" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" fill="#9A3412">-126.1k (-3,8 %)</text>
+</svg>
+    <figcaption>Fuente: cálculos propios sobre microdatos DANE GEIH (enero–septiembre 2025 vs. enero–septiembre 2026, ponderados con FEX_C18). Entre paréntesis, variación porcentual interanual de cada grupo.</figcaption>
+  </figure>
+
+  <p class="measure">Este resultado coincide con el diagnóstico temprano del <a href="https://www.banrep.gov.co/es/publicaciones-investigaciones/reporte-mercado-laboral/abril-2026" target="_blank" rel="noopener noreferrer">Reporte del Mercado Laboral n.º 38 del Banco de la República</a> (abril de 2026), que ya documentaba caídas trimestrales en jóvenes (-5,0 % en 23 ciudades) y en ramas de alta exposición al salario mínimo (-489 mil asalariados urbanos entre dic. 2025 y feb. 2026), compensadas por crecimiento en trabajadores con educación superior (+5,5 %) y sectores de baja exposición.</p>
+</section>
+
+<section>
+  <h2>El ajuste más limpio ocurrió en las horas trabajadas, incluso antes de la ley de 42 horas</h2>
+  <p class="measure">En lugar de despedir personal de manera masiva en enero, las empresas absorbieron buena parte del choque salarial reduciendo la jornada semanal y elevando la contratación a tiempo parcial. Este fenómeno es visible en el <strong>primer semestre de 2026 (enero–junio)</strong> —una ventana limpia previa a la entrada en vigencia de la jornada legal de 42 horas en julio—: entre los asalariados privados de bajos ingresos (≤$1,8M reales), la jornada media cayó <strong>-2,07 horas semanales</strong> (de 46,07 a 44,00 h), mientras la proporción que trabaja menos de 30 horas subió de 6,40 % a 8,55 % (+2,15 pp) y la de menos de 40 horas pasó de 10,29 % a 13,85 % (+3,56 pp). En el tercer trimestre, ya sumado el recorte legal, la caída llegó a <strong>-2,55 horas</strong>.</p>
+
+  <figure>
+    <div class="fig-title">Los asalariados privados de bajos ingresos perdieron más de dos horas semanales antes de la ley de 42 horas</div>
+    <svg viewBox="0 0 720 420" width="100%" role="img" aria-label="Reducción de horas semanales habituales trabajadas entre 2025 y 2026">
+<circle cx="328" cy="18" r="5.5" fill="#94A3B8"/>
+<text x="340" y="23" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">2025 (promedio semanal)</text>
+<circle cx="517" cy="18" r="5.5" fill="#C2410C"/>
+<text x="529" y="23" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">2026 (promedio semanal)</text>
+<line x1="342.8" y1="38" x2="342.8" y2="376" stroke="#D8DFE6" stroke-width="1"/>
+<text x="342.8" y="394" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">40h</text>
+<line x1="384.4" y1="38" x2="384.4" y2="376" stroke="#D8DFE6" stroke-width="1"/>
+<text x="384.4" y="394" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">41h</text>
+<line x1="426.0" y1="38" x2="426.0" y2="376" stroke="#D8DFE6" stroke-width="1"/>
+<text x="426.0" y="394" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">42h</text>
+<line x1="467.6" y1="38" x2="467.6" y2="376" stroke="#D8DFE6" stroke-width="1"/>
+<text x="467.6" y="394" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">43h</text>
+<line x1="509.2" y1="38" x2="509.2" y2="376" stroke="#D8DFE6" stroke-width="1"/>
+<text x="509.2" y="394" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">44h</text>
+<line x1="550.8" y1="38" x2="550.8" y2="376" stroke="#D8DFE6" stroke-width="1"/>
+<text x="550.8" y="394" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">45h</text>
+<line x1="592.4" y1="38" x2="592.4" y2="376" stroke="#D8DFE6" stroke-width="1"/>
+<text x="592.4" y="394" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">46h</text>
+<line x1="634.0" y1="38" x2="634.0" y2="376" stroke="#D8DFE6" stroke-width="1"/>
+<text x="634.0" y="394" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">47h</text>
+<text x="478.0" y="415" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#525E6E">Horas habituales trabajadas por semana (GEIH, P6800)</text>
+<text x="310" y="70.6" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#111827">Asal. priv. bajos ingresos — 1.er sem. (antes 42h)</text>
+<line x1="509.2" y1="65.6" x2="595.3" y2="65.6" stroke="#C2410C" stroke-width="3" opacity="0.75"/>
+<circle cx="595.3" cy="65.6" r="5.5" fill="#94A3B8"/>
+<circle cx="509.2" cy="65.6" r="6" fill="#C2410C"/>
+<text x="644" y="70.6" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9A3412">-2,07 h</text>
+<text x="310" y="117.7" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#111827">Asal. priv. bajos ingresos — 3.er trim. (pos 42h)</text>
+<line x1="453.5" y1="112.7" x2="559.5" y2="112.7" stroke="#C2410C" stroke-width="3" opacity="0.75"/>
+<circle cx="559.5" cy="112.7" r="5.5" fill="#94A3B8"/>
+<circle cx="453.5" cy="112.7" r="6" fill="#C2410C"/>
+<text x="644" y="117.7" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9A3412">-2,55 h</text>
+<text x="310" y="164.9" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="400" fill="#111827">Todos los asalariados privados (ene.–sep.)</text>
+<line x1="535.8" y1="159.9" x2="601.1" y2="159.9" stroke="#C2410C" stroke-width="3" opacity="0.75"/>
+<circle cx="601.1" cy="159.9" r="5.5" fill="#94A3B8"/>
+<circle cx="535.8" cy="159.9" r="6" fill="#C2410C"/>
+<text x="644" y="164.9" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9A3412">-1,57 h</text>
+<text x="310" y="212.0" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="400" fill="#111827">Empresas grandes 201+ (ene.–sep.)</text>
+<line x1="516.7" y1="207.0" x2="582.0" y2="207.0" stroke="#C2410C" stroke-width="3" opacity="0.75"/>
+<circle cx="582.0" cy="207.0" r="5.5" fill="#94A3B8"/>
+<circle cx="516.7" cy="207.0" r="6" fill="#C2410C"/>
+<text x="644" y="212.0" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9A3412">-1,57 h</text>
+<text x="310" y="259.1" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="400" fill="#111827">Total ocupados — 1.er semestre</text>
+<line x1="454.3" y1="254.1" x2="496.3" y2="254.1" stroke="#C2410C" stroke-width="3" opacity="0.75"/>
+<circle cx="496.3" cy="254.1" r="5.5" fill="#94A3B8"/>
+<circle cx="454.3" cy="254.1" r="6" fill="#C2410C"/>
+<text x="644" y="259.1" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9A3412">-1,01 h</text>
+<text x="310" y="306.3" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="400" fill="#111827">Total ocupados — 3.er trimestre</text>
+<line x1="423.5" y1="301.3" x2="475.9" y2="301.3" stroke="#C2410C" stroke-width="3" opacity="0.75"/>
+<circle cx="475.9" cy="301.3" r="5.5" fill="#94A3B8"/>
+<circle cx="423.5" cy="301.3" r="6" fill="#C2410C"/>
+<text x="644" y="306.3" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9A3412">-1,26 h</text>
+<text x="310" y="353.4" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="400" fill="#111827">Cuenta propia (ene.–sep.)</text>
+<line x1="350.7" y1="348.4" x2="380.2" y2="348.4" stroke="#C2410C" stroke-width="3" opacity="0.75"/>
+<circle cx="380.2" cy="348.4" r="5.5" fill="#94A3B8"/>
+<circle cx="350.7" cy="348.4" r="6" fill="#C2410C"/>
+<text x="644" y="353.4" text-anchor="start" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9A3412">-0,70 h</text>
+</svg>
+    <figcaption>Fuente: cálculos propios sobre microdatos DANE GEIH (variable P6800, horas habituales trabajadas a la semana). Bajos ingresos definidos como ≤$1,8 millones en pesos constantes de diciembre de 2025.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>En la franja del mínimo se erosionó el empleo formal y creció el informal</h2>
+  <p class="measure">Para medir el desplazamiento real alrededor del piso legal sin depender de reglas arbitrarias de redondeo, aplicamos el método de <em>bunching</em> por tramos de $50.000 reales (enfoque Cengiz et al., 2019) en la ventana limpia de marzo–junio de 2026 frente a marzo–junio de 2025. En el agregado, casi todos los puestos que salieron de la franja inferior ($1,25M–$1,65M reales) reaparecieron justo encima ($1,65M–$2,15M, con dos picos nítidos en 1 SMMLV y en SMMLV + auxilio de transporte), dejando un balance total casi neutro (-77,9 mil; ratio 0,98).</p>
+  <p class="measure">Sin embargo, al separar entre trabajadores que cotizan y no cotizan a pensión aparece una fractura clara: el segmento <strong>formal</strong> perdió 3,76 millones de puestos por debajo del nuevo mínimo y solo recuperó 3,06 millones encima —una pérdida neta de <strong>-700,2 mil empleos formales</strong> (-1,90 pp de la población en edad de trabajar, ratio 0,81)—, mientras el segmento <strong>informal</strong> sumó <strong>+622,3 mil puestos</strong> en esa misma franja. La razón por la cual la tasa nacional de formalidad del DANE igual subió cerca de 1 punto es que el empleo formal creció con fuerza en tramos salariales superiores (por encima de $2,15M) y en el sector público.</p>
+
+  <figure>
+    <div class="fig-title">En la franja del mínimo se perdieron 700 mil empleos formales netos, compensados por 622 mil informales</div>
+    <svg viewBox="0 0 720 420" width="100%" role="img" aria-label="Reasignación de empleos en la franja del salario mínimo marzo-junio 2026 vs 2025">
+<rect x="74" y="12" width="12" height="12" fill="#94A3B8"/>
+<text x="91" y="23" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">Empleos que salen (<$1,65M real)</text>
+<rect x="299" y="12" width="12" height="12" fill="#1D4ED8"/>
+<text x="316" y="23" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">Empleos que aparecen ($1,65M–$2,15M)</text>
+<rect x="544" y="12" width="12" height="12" fill="#C2410C"/>
+<text x="561" y="23" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#374151">Balance neto</text>
+<line x1="74" y1="334.5" x2="686" y2="334.5" stroke="#D8DFE6" stroke-width="1"/>
+<text x="64" y="338.5" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">-4.000</text>
+<line x1="74" y1="267.1" x2="686" y2="267.1" stroke="#D8DFE6" stroke-width="1"/>
+<text x="64" y="271.1" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">-2.000</text>
+<line x1="74" y1="199.7" x2="686" y2="199.7" stroke="#111827" stroke-width="1.5"/>
+<text x="64" y="203.7" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">0</text>
+<line x1="74" y1="132.3" x2="686" y2="132.3" stroke="#D8DFE6" stroke-width="1"/>
+<text x="64" y="136.3" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">+2.000</text>
+<line x1="74" y1="64.9" x2="686" y2="64.9" stroke="#D8DFE6" stroke-width="1"/>
+<text x="64" y="68.9" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">+4.000</text>
+<rect x="103.0" y="199.7" width="42" height="126.6" fill="#94A3B8"/>
+<text x="124.0" y="342.3" text-anchor="middle" font-family="IBM Plex Mono. monospace" font-size="12.5" fill="#475569">-3.756k</text>
+<rect x="155.0" y="96.7" width="42" height="103.0" fill="#1D4ED8"/>
+<text x="176.0" y="89.7" text-anchor="middle" font-family="IBM Plex Mono. monospace" font-size="12.5" fill="#1E3A8A">+3.056k</text>
+<rect x="207.0" y="199.7" width="42" height="23.6" fill="#C2410C"/>
+<text x="228.0" y="239.3" text-anchor="middle" font-family="IBM Plex Mono. monospace" font-size="13" font-weight="600" fill="#9A3412">-700k</text>
+<text x="176.0" y="374" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#111827">Formales</text>
+<text x="176.0" y="392" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#525E6E">(cotizan pensión) · Ratio: 0,81</text>
+<rect x="307.0" y="199.7" width="42" height="7.6" fill="#94A3B8"/>
+<text x="328.0" y="223.3" text-anchor="middle" font-family="IBM Plex Mono. monospace" font-size="12.5" fill="#475569">-226k</text>
+<rect x="359.0" y="171.1" width="42" height="28.6" fill="#1D4ED8"/>
+<text x="380.0" y="164.1" text-anchor="middle" font-family="IBM Plex Mono. monospace" font-size="12.5" fill="#1E3A8A">+848k</text>
+<rect x="411.0" y="178.7" width="42" height="21.0" fill="#0F766E"/>
+<text x="432.0" y="171.7" text-anchor="middle" font-family="IBM Plex Mono. monospace" font-size="13" font-weight="600" fill="#0F766E">+622k</text>
+<text x="380.0" y="374" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#111827">Informales</text>
+<text x="380.0" y="392" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#525E6E">(no cotizan) · Compensación</text>
+<rect x="511.0" y="199.7" width="42" height="134.2" fill="#94A3B8"/>
+<text x="532.0" y="349.9" text-anchor="middle" font-family="IBM Plex Mono. monospace" font-size="12.5" fill="#475569">-3.982k</text>
+<rect x="563.0" y="68.1" width="42" height="131.6" fill="#1D4ED8"/>
+<text x="584.0" y="61.1" text-anchor="middle" font-family="IBM Plex Mono. monospace" font-size="12.5" fill="#1E3A8A">+3.904k</text>
+<rect x="615.0" y="199.7" width="42" height="5.0" fill="#C2410C"/>
+<text x="636.0" y="218.3" text-anchor="middle" font-family="IBM Plex Mono. monospace" font-size="13" font-weight="600" fill="#9A3412">-78k</text>
+<text x="584.0" y="374" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#111827">Total ocupados</text>
+<text x="584.0" y="392" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#525E6E">(agregado) · Ratio: 0,98</text>
+<text x="380.0" y="414" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#525E6E">Miles de ocupados en la franja [$1,25M – $2,15M] reales (mar.–jun. 2026 vs. 2025)</text>
+</svg>
+    <figcaption>Fuente: cálculos propios sobre microdatos DANE GEIH (mar.–jun. 2026 vs. mar.–jun. 2025, pesos constantes de dic. 2025). Tramo de salida: [$1,25M, $1,65M); tramo de acumulación: [$1,65M, $2,15M). Nota: el placebo formal en [$2,5M, $4,5M) registró +0,96 pp por expansión del empleo calificado, por lo que una fracción de la brecha formal puede reflejar ascensos hacia tramos superiores.</figcaption>
+  </figure>
+</section>
+
+<blockquote class="pull">Corregir el redondeo de la tabla del DANE no demuestra que el alza del 23 % haya salido gratis; solo obliga a mirar donde sí ocurrió el ajuste: horas, baja escolaridad y nómina formal privada.</blockquote>
+
+<section>
+  <h2>La informalidad bajó en la encuesta, pero las planillas PILA muestran frenazo privado en el tercer trimestre</h2>
+  <p class="measure">Cruzar la GEIH contra el <a href="https://www.dane.gov.co/files/operaciones/RELAB/anex-RELAB-empleo-ago2026.xlsx" target="_blank" rel="noopener noreferrer">Registro Estadístico de Relaciones Laborales (RELAB)</a> del propio DANE —construido con planillas efectivamente pagadas de la PILA— aclara la controversia abierta en 2026 por la Universidad de Antioquia y el Observatorio Laboral de la Javeriana (<a href="https://www.elcolombiano.com/negocios/dane-pila-cifras-empleo-formal-colombia-no-coinciden-BO38414454" target="_blank" rel="noopener noreferrer">El Colombiano</a>). Existen dos hallazgos complementarios:</p>
+  <ul class="clean-list">
+    <li><strong>Brecha persistente en el sector privado:</strong> en enero–agosto de 2026, el empleo formal asalariado privado creció <strong>+3,34 %</strong> en la GEIH, pero solo <strong>+0,46 %</strong> en RELAB privado (en 2025 la brecha ya existía: +4,40 % vs. +0,85 %). Nuestro diagnóstico de ponderadores (<code>FEX_C18</code>) confirma que en 2025 la calibración ensanchó la brecha ponderada vs. sin ponderar a +1,06 pp, pero en 2026 dicha brecha se redujo a +0,52 pp.</li>
+    <li><strong>Quién sostuvo la formalidad en 2026:</strong> tanto en GEIH como en RELAB, el mayor empuje vino del <strong>empleo público</strong> (+6,35 % en GEIH; +4,92 % en RELAB, con picos de +7,2 % en mayo–junio) y de <strong>independientes cotizantes</strong> (+10,85 % en GEIH; +9,3 %–9,5 % en ene.–feb. en RELAB).</li>
+    <li><strong>Convergencia hacia un frenazo en julio y agosto:</strong> pese a la brecha de niveles, ambas fuentes coinciden en el giro del tercer trimestre. RELAB privado cayó <strong>-1,19 % en julio</strong> y <strong>-4,11 % en agosto</strong> (preliminar; la serie total comparable actualizada a un mes pasó a <strong>-0,40 %</strong> en julio y <strong>-0,63 %</strong> en agosto), al mismo tiempo que el empleo formal privado en la propia GEIH se frenaba a <strong>+0,25 % en julio</strong> y <strong>+0,06 % en agosto</strong> (antes de rebotar a +2,37 % en septiembre).</li>
+  </ul>
+
+  <figure>
+    <div class="fig-title">La nómina formal privada en PILA/RELAB se enfría hasta terreno negativo en julio y agosto de 2026</div>
+    <svg viewBox="0 0 720 420" width="100%" role="img" aria-label="Crecimiento anual del empleo formal privado en GEIH frente a PILA RELAB">
+<line x1="62" y1="333.2" x2="572" y2="333.2" stroke="#D8DFE6" stroke-width="1"/>
+<text x="52" y="337.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">-4%</text>
+<line x1="62" y1="292.2" x2="572" y2="292.2" stroke="#D8DFE6" stroke-width="1"/>
+<text x="52" y="296.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">-2%</text>
+<line x1="62" y1="251.2" x2="572" y2="251.2" stroke="#111827" stroke-width="1.4"/>
+<text x="52" y="255.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">0%</text>
+<line x1="62" y1="210.2" x2="572" y2="210.2" stroke="#D8DFE6" stroke-width="1"/>
+<text x="52" y="214.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">+2%</text>
+<line x1="62" y1="169.2" x2="572" y2="169.2" stroke="#D8DFE6" stroke-width="1"/>
+<text x="52" y="173.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">+4%</text>
+<line x1="62" y1="128.2" x2="572" y2="128.2" stroke="#D8DFE6" stroke-width="1"/>
+<text x="52" y="132.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">+6%</text>
+<line x1="62" y1="87.2" x2="572" y2="87.2" stroke="#D8DFE6" stroke-width="1"/>
+<text x="52" y="91.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">+8%</text>
+<line x1="62" y1="46.2" x2="572" y2="46.2" stroke="#D8DFE6" stroke-width="1"/>
+<text x="52" y="50.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="13" fill="#525E6E">+10%</text>
+<line x1="368.0" y1="36" x2="368.0" y2="364" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,4"/>
+<text x="373.0" y="50" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#374151">Ene-26: SM +23%</text>
+<line x1="521.0" y1="36" x2="521.0" y2="364" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,4"/>
+<text x="526.0" y="50" font-family="IBM Plex Sans, sans-serif" font-size="12" fill="#374151">Jul-26: 42h</text>
+<text x="62.0" y="386" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#525E6E">Ene-25</text>
+<text x="138.5" y="386" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#525E6E">Abr-25</text>
+<text x="215.0" y="386" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#525E6E">Jul-25</text>
+<text x="291.5" y="386" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#525E6E">Oct-25</text>
+<text x="368.0" y="386" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#525E6E">Ene-26</text>
+<text x="444.5" y="386" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#525E6E">Abr-26</text>
+<text x="521.0" y="386" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#525E6E">Jul-26</text>
+<text x="572.0" y="386" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#525E6E">Sep-26</text>
+<text x="317.0" y="414" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#525E6E">Variación anual interanual (%) — enero 2025 a septiembre 2026</text>
+<polyline fill="none" stroke="#1D4ED8" stroke-width="2.5" points="62.0,158.4 87.5,185.6 113.0,230.9 138.5,130.4 164.0,176.4 189.5,183.0 215.0,56.5 240.5,167.7 266.0,153.4 291.5,228.9 317.0,176.3 342.5,93.1 368.0,199.1 393.5,114.2 419.0,146.5 444.5,155.9 470.0,194.7 495.5,155.6 521.0,246.1 546.5,250.0 572.0,202.7"/>
+<circle cx="368.0" cy="199.1" r="3.5" fill="#1D4ED8"/>
+<circle cx="521.0" cy="246.1" r="3.5" fill="#1D4ED8"/>
+<circle cx="546.5" cy="250.0" r="3.5" fill="#1D4ED8"/>
+<circle cx="572.0" cy="202.7" r="3.5" fill="#1D4ED8"/>
+<polyline fill="none" stroke="#64748B" stroke-width="2.0" stroke-dasharray="5,3" points="62.0,224.2 87.5,221.2 113.0,216.0 138.5,241.3 164.0,225.1 189.5,220.9 215.0,194.9 240.5,184.6 266.0,176.7 291.5,185.6 317.0,183.8 342.5,185.1 368.0,206.8 393.5,205.2 419.0,206.3 444.5,227.3 470.0,213.3 495.5,226.0 521.0,259.4 546.5,264.2"/>
+<circle cx="368.0" cy="206.8" r="3.5" fill="#64748B"/>
+<circle cx="521.0" cy="259.4" r="3.5" fill="#64748B"/>
+<circle cx="546.5" cy="264.2" r="3.5" fill="#64748B"/>
+<polyline fill="none" stroke="#C2410C" stroke-width="2.6" points="62.0,242.2 87.5,259.0 113.0,227.5 138.5,254.0 164.0,241.1 189.5,236.8 215.0,205.3 240.5,204.6 266.0,186.7 291.5,193.0 317.0,196.9 342.5,196.7 368.0,210.9 393.5,209.1 419.0,217.9 444.5,218.7 470.0,232.0 495.5,234.6 521.0,275.6 546.5,335.4"/>
+<circle cx="368.0" cy="210.9" r="3.5" fill="#C2410C"/>
+<circle cx="521.0" cy="275.6" r="3.5" fill="#C2410C"/>
+<circle cx="546.5" cy="335.4" r="3.5" fill="#C2410C"/>
+<line x1="576.0" y1="202.7" x2="578.0" y2="202.7" stroke="#1D4ED8" stroke-width="0.9" opacity="0.6"/>
+<text x="582.0" y="206.7" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8">GEIH privado (pensión)</text>
+<line x1="550.5" y1="264.2" x2="578.0" y2="260.2" stroke="#64748B" stroke-width="0.9" opacity="0.6"/>
+<text x="582.0" y="264.2" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#64748B">RELAB total (act. 1m)</text>
+<line x1="550.5" y1="335.4" x2="578.0" y2="339.5" stroke="#C2410C" stroke-width="0.9" opacity="0.6"/>
+<text x="582.0" y="343.5" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="#C2410C">RELAB privado (PILA)</text>
+</svg>
+    <figcaption>Fuente: cálculos propios sobre DANE GEIH (asalariados privados que cotizan a pensión) y DANE RELAB (relaciones laborales dependientes privadas y total dependientes con actualización a 1 mes). Dato de agosto 2026 en RELAB privado es preliminar.</figcaption>
+  </figure>
+
+  <p class="measure">En paralelo, el canal de precios también mostró presión progresiva: según el <a href="https://www.dane.gov.co/files/operaciones/IPC/oct2026/anex-IPC-Indices-oct2026.xlsx" target="_blank" rel="noopener noreferrer">IPC histórico del DANE</a>, la inflación anual pasó de <strong>5,29 % en febrero</strong> a <strong>6,30 % en octubre de 2026</strong> (6,34 % en hogares pobres), con el IPC de servicios acelerándose de 6,85 % en enero a <strong>7,66 % en octubre</strong> y la tasa de política del <a href="https://www.banrep.gov.co/es/noticias/banrep-en-medios/bloomberg-linea-villar-advierte-inflacion-disparo-primer-bimestre" target="_blank" rel="noopener noreferrer">Banco de la República en 12,25 %</a> —en dirección consistente con la contribución marginal estimada en el <a href="https://www.banrep.gov.co/es/publicaciones-investigaciones/informe-politica-monetaria/recuadro1-enero-2026" target="_blank" rel="noopener noreferrer">Recuadro 1 del Informe de Política Monetaria</a> (enero de 2026).</p>
+</section>
+
+<div class="full-band">
+  <div class="wrap">
+    <h2>Qué prueba —y qué no prueba— el ejercicio causal por 23 ciudades</h2>
+    <p class="measure">Para ir más allá de correlaciones nacionales, estimamos modelos de diferencias en diferencias y estudio de eventos en un panel balanceado de las 23 principales ciudades (33 meses, N = 759, con efectos fijos por ciudad y mes y errores estándar agrupados por ciudad), usando dos medidas de exposición de 2025: la proporción de trabajadores en la franja directamente afectada (<code>Bite_2025</code>: entre $1,42M y $1,75M) y el índice de Kaitz (<code>SMMLV / mediana salarial</code>).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Variable resultado (23 ciudades, 2024–2026)</th>
+            <th>Exposición</th>
+            <th class="num">β 1.er sem. 2026</th>
+            <th class="num">β 3.er trim. 2026</th>
+            <th class="num">p-valor pre-tend.</th>
+            <th>Lectura causal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Horas habituales semanales (asalariados priv.)</td>
+            <td><code>Bite_2025</code></td>
+            <td class="num">-1,94 h (p=0,20)</td>
+            <td class="num val-neg">-5,48 h (p=0,007)</td>
+            <td class="num val-pos">0,139 (pasa)</td>
+            <td><strong>Resultado más sólido:</strong> caída estadísticamente significativa sin divergencia previa.</td>
+          </tr>
+          <tr>
+            <td>Log empleo formal asalariado privado</td>
+            <td><code>Bite_2025</code></td>
+            <td class="num">-0,178 (p=0,18)</td>
+            <td class="num">-0,150 (p=0,42)</td>
+            <td class="num val-neg">0,024 (falla)</td>
+            <td>Signo negativo pero impreciso y con pre-tendencias previas.</td>
+          </tr>
+          <tr>
+            <td>Log empleo formal asalariado privado</td>
+            <td><code>Kaitz_2025</code></td>
+            <td class="num val-pos">+0,170 (p&lt;0,001)</td>
+            <td class="num">+0,103 (p=0,26)</td>
+            <td class="num val-neg">0,058 (límite)</td>
+            <td>No confiable: 10 de 23 ciudades empatan en Kaitz = 1,00.</td>
+          </tr>
+          <tr>
+            <td>Tasa de informalidad por pensión (pp)</td>
+            <td><code>Kaitz_2025</code></td>
+            <td class="num">-0,24 pp (p=0,92)</td>
+            <td class="num">-0,51 pp (p=0,84)</td>
+            <td class="num val-pos">0,466 (pasa)</td>
+            <td>Sin efecto causal detectable en informalidad agregada por ciudad.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split-even">
+      <div>
+        <h3>Lo que el estudio sí establece con rigor</h3>
+        <ul class="clean-list">
+          <li>El aumento real de ingresos para quienes conservaron un empleo formal de tiempo completo fue grande (+15,7 % real en 1 SMMLV; +$220 mil en la mediana).</li>
+          <li>El recorte de horas trabajadas es el ajuste más limpio y el único que supera de forma robusta tanto la ventana limpia pre-julio como el control de pre-tendencias por ciudades.</li>
+          <li>La composición del empleo se desplazó de baja escolaridad y jóvenes hacia educación superior, mayores de 29 años y sector público, con enfriamiento visible de la nómina privada en PILA/RELAB en julio–agosto.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Límites y siguientes pasos recomendados</h3>
+        <ul class="clean-list neg">
+          <li>Con 9 meses post-choque y 23 ciudades no es riguroso vender el DiD urbano como prueba definitiva de empleo o informalidad agregada; las tendencias regionales previas contaminan la estimación.</li>
+          <li>Para cerrar el efecto causal sobre empleo formal sin ruido de educación superior, el paso natural es replicar el <em>bunching</em> restringido a <strong>educación ≤bachillerato</strong> y extender el cruce de ramas de alta vs. baja exposición del RML-38 del BanRep hasta septiembre de 2026.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>Fuentes</h2>
+  <ol class="sources">
+    <li>DANE — <a href="https://microdatos.dane.gov.co/index.php/catalog/900" target="_blank" rel="noopener noreferrer">Gran Encuesta Integrada de Hogares (GEIH) Microdatos 2024–2026 (ANDA)</a> y <a href="https://www.dane.gov.co/files/operaciones/GEIH/bol-GEIH-sep2026.pdf" target="_blank" rel="noopener noreferrer">Boletín técnico septiembre de 2026</a>.</li>
+    <li>DANE — <a href="https://www.dane.gov.co/files/operaciones/RELAB/anex-RELAB-empleo-ago2026.xlsx" target="_blank" rel="noopener noreferrer">Anexo Registro Estadístico de Relaciones Laborales (RELAB – PILA), agosto de 2026</a>.</li>
+    <li>DANE — <a href="https://www.dane.gov.co/files/operaciones/IPC/oct2026/anex-IPC-Indices-oct2026.xlsx" target="_blank" rel="noopener noreferrer">Anexo IPC, índices serie de empalme 2003–2026, octubre de 2026</a>.</li>
+    <li>Banco de la República — <a href="https://www.banrep.gov.co/es/publicaciones-investigaciones/reporte-mercado-laboral/abril-2026" target="_blank" rel="noopener noreferrer">Reportes del Mercado Laboral, n.º 38 (abril de 2026)</a> y <a href="https://www.banrep.gov.co/es/publicaciones-investigaciones/informe-politica-monetaria/recuadro1-enero-2026" target="_blank" rel="noopener noreferrer">Recuadro 1, Informe de Política Monetaria (enero de 2026)</a>.</li>
+    <li>Presidencia de la República — <a href="https://acmineria.com.co/wp-content/uploads/2025/12/DECRETO-1469-DEL-29-DE-DICIEMBRE-DE-2025.pdf" target="_blank" rel="noopener noreferrer">Decreto 1469 de 2025</a> y <a href="https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=192181&dt=S" target="_blank" rel="noopener noreferrer">Decreto 159 de 2026</a> (fijación del SMMLV 2026).</li>
+    <li>Debate público y contraste GEIH vs. PILA — <a href="https://x.com/mfcruzv/status/2125940955065053436" target="_blank" rel="noopener noreferrer">Mario Fernando Cruz (X, 26 nov. 2026)</a>, <a href="https://x.com/_DanielOssa/status/2126034480859345264" target="_blank" rel="noopener noreferrer">Daniel Ossa (X, 26 nov. 2026)</a> y <a href="https://www.elcolombiano.com/negocios/dane-pila-cifras-empleo-formal-colombia-no-coinciden-BO38414454" target="_blank" rel="noopener noreferrer">El Colombiano (2 jul. 2026, controversia UdeA / Javeriana – DANE)</a>.</li>
+  </ol>
+</section>
+
+</div>
+</body>
+</html>
