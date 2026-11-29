@@ -106,3 +106,11 @@ SHAPLEY_LINEAS_PREVIAS = (1_449_169.0, 1_684_446.0)
 
 # Paleta del brief (azules sobre crema)
 PALETA_BRIEF = {"crema": "#F4F1EA", "azul": "#1E5A96", "texto": "#1B2733", "sub": "#55606B", "rejilla": "#E0DACE"}
+
+# --- F2 (paquete DANE, src/discontinuidad_2026) ------------------------------------------------
+DANE_EDAD = (35, 60)                     # adultos que ya terminaron su formación
+DANE_QUIEBRE = "2026-01"                 # mes del escalón que se contrasta
+DANE_VENTANAS = {"2022-26": ("2022-01", "2026-09"), "2024-26": ("2024-01", "2026-09")}
+DANE_SUPWALD_MIN_TRAMO = 6               # sup-Wald: meses mínimos antes y después del quiebre candidato
+# (un recorte del 15 % dejaría 2026-01 como último candidato en la ventana 2022–26 y sesgaría la búsqueda)
+DANE_COHORTES = (1966, 1986, 3)          # nacidos (ANIO − P6040) con 35–60 en todo 2022–2026; 7 bandas de 3 años
