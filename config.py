@@ -52,3 +52,57 @@ BUNCHING_MESES = [3, 4, 5, 6]             # mar.–jun. 2026 vs. 2025
 BUNCHING_FALTANTE = (1_250_000, 1_650_000)
 BUNCHING_TOPES = [2_150_000, 2_300_000, 2_500_000, 2_800_000]
 BUNCHING_PLACEBO = (3_000_000, 4_500_000)
+
+# --- F1 (pipeline del brief) -------------------------------------------------------------------
+# Parámetros que antes estaban escritos dentro de src/brief/*.py. Cambiarlos cambia las cifras.
+TABLAS_BRIEF = RES_BRIEF / "tablas"
+FIGURAS_BRIEF = RES_BRIEF / "figuras"
+for _p in (TABLAS_BRIEF, FIGURAS_BRIEF):
+    _p.mkdir(parents=True, exist_ok=True)
+
+# Fragmentos de cifras que src/brief/cifras.py une en resultados/cifras.csv (además de resultados/*/cifras_*.csv).
+# Si uno de estos no existe, cifras.py avisa y sigue.
+FRAGMENTOS_CIFRAS = [RES_BRIEF / "cifras_brief.csv", RES_DANE / "cifras_dane.csv"]
+# Chequeo final: tolerancia por unidad para las cifras con aprobada_brief = si (vs. la versión commiteada).
+#   ("abs", x): |nuevo − ref| ≤ x;  ("rel", x): |nuevo − ref| ≤ x·|ref|
+TOLERANCIA_CIFRAS = {
+    "pp": ("abs", 0.05),          # 0,05 pp
+    "nivel": ("rel", 0.005),      # 0,5 % en niveles (miles de personas, pesos)
+    "coef": ("rel", 0.05),        # 5 % en coeficientes
+    "p": ("abs", 0.01),           # p-valores: ±0,01 y además la misma conclusión al 5 %
+    "abs_miles": ("abs", 0.01),   # V01: máx. |dif| con el DANE, en miles
+    "fuente_externa": ("abs", 0.0),
+}
+
+# Ventanas
+VENTANA_INGRESOS = ("2025-01", "2026-09")  # vara fija, mediana, Shapley, bunching, escalera: ene.–sep. 2025 vs. 2026
+MESES_COMPARABLES = 9                      # ene.–sep.: se usan los meses 1..9 de cada año y personas = suma / 9
+VENTANA_CELDAS = ("2024-01", "2026-09")    # panel trimestral 2024T1–2026T3 de las celdas
+CELDAS_POST = "2026Q1"                     # primer trimestre tratado
+CELDAS_BASE_EVENTOS = "2025Q4"             # trimestre omitido del estudio de eventos (también fijo en src/comun/estadistica.twfe)
+EDAD_MIN_ADULTOS = 18                       # celdas y escalera: 18+
+TRIMESTRE_INFORMALIDAD = ["2026-07", "2026-08", "2026-09"]
+
+# Exposición al mínimo
+BITE_PISO = 0.95                 # Bite: INGLABO nominal 2025 en [0,95 × SMMLV 2025 ; SMMLV 2026)
+HORAS_LEY = 44                   # LeyExp: P6800 > 44 horas (Ley 2101)
+SEMANAS_POR_MES = 4.33           # salario por hora = ingreso mensual / (P6800 × 4,33)
+RELAB_BANDA = (0.95, 1.05)       # exposición sectorial: INGLABO en [0,95 ; 1,05] × SMMLV 2025
+RELAB_MESES_POST = [7, 8]        # RELAB jul.+ago. 2026 vs. jul.+ago. 2025
+RELAB_MESES_S1 = [1, 2, 3, 4, 5, 6]
+
+# Repesado (raking / IPF)
+RAKING_MAX_ITER = 100
+RAKING_TOL = 1e-10
+
+# Fuentes externas (en config.EXT) y cifras publicadas por el DANE
+ANEXO_GEIH = "anex-GEIH-sep2026.xlsx"              # hoja "Total nacional": PET, ocupados, desocupados, TD
+ANEXO_RELAB = "anex-RELAB-empleo-ago2026.xlsx"     # hoja "RL dep sector"
+# anex-GEIHEISS-jul-sep2026.xlsx, trimestre móvil jul.–sep. 2026 (miles)
+DANE_JULSEP2026 = {"ocupados": 24160.49591862012, "formales": 10989.91238637124, "informales": 13170.58353224887}
+
+# Shapley, convención "previa" (src/02 v0): líneas medias ene.–sep. en pesos de dic. 2025 (se reporta como descartada)
+SHAPLEY_LINEAS_PREVIAS = (1_449_169.0, 1_684_446.0)
+
+# Paleta del brief (azules sobre crema)
+PALETA_BRIEF = {"crema": "#F4F1EA", "azul": "#1E5A96", "texto": "#1B2733", "sub": "#55606B", "rejilla": "#E0DACE"}

@@ -1,7 +1,11 @@
-"""Bloque 4a — Bunching a la Cengiz et al. (2019): masa faltante y excedente alrededor del nuevo mínimo.
+"""Bunching a la Cengiz et al. (2019): masa faltante y excedente alrededor del nuevo mínimo.
+
+Cifras: B{2.15,2.30,2.50,2.80}M (neto formal, miles), BP* (en pp de la PET), BPp* (p-valor),
+BR* (raking edu + estrato), BA* y BAp2.80M (raking ampliado), BPL (placebo $3,0–4,5 M).
+Tabla: resultados/brief/tablas/bunching.csv. Parámetros: config.BUNCHING_*.
 
 Especificación (tomada de la descripción metodológica de outputs/*.md, no del código):
-- Periodos: mar.–jun. 2026 (post) vs. mar.–jun. 2025 (pre). Promedio mensual de personas.
+- Periodos (config.BUNCHING_MESES): mar.–jun. 2026 (post) vs. mar.–jun. 2025 (pre). Promedio mensual de personas.
 - Ingreso laboral real (INGLABO > 0) en pesos de dic. 2025; bins de $50.000.
 - Masa faltante: cambio en personas con ingreso real en [$1,25M; $1,65M).
 - Masa excedente: cambio en [$1,65M; tope), tope ∈ {2,15; 2,30; 2,50; 2,80} M.
@@ -21,7 +25,8 @@ import pandas as pd
 from scipy import stats
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
-from config import BUNCHING_FALTANTE, BUNCHING_MESES, BUNCHING_PLACEBO, BUNCHING_TOPES, CACHE, KEY, RES_BRIEF as RES  # noqa: E402
+from config import (BUNCHING_FALTANTE, BUNCHING_MESES, BUNCHING_PLACEBO, BUNCHING_TOPES, CACHE, KEY,  # noqa: E402
+                    TABLAS_BRIEF as RES, VENTANA_INGRESOS)
 from src.comun.cargar_microdatos import cargar  # noqa: E402
 from src.comun.deflactor import deflactor_dic2025  # noqa: E402
 from src.comun.definiciones import informalidad_dane  # noqa: E402
@@ -36,7 +41,7 @@ def datos(meses_: list[str]) -> pd.DataFrame:
     cols = KEY + ["ANIO", "MESN", "FEX_C18", "PET", "OCI", "INGLABO", "P6920", "P6430", "RAMA2D_R4", "OFICIO_C8",
                   "P3045S1", "P3046", "P3069", "P6765", "P3065", "P3066", "P3067", "P3067S1", "P3067S2", "P6775",
                   "P3068", "P6100", "P6110", "P6450", "P6930", "P6940", "P3042"]
-    d = cargar("2025-01", "2026-09", cols)
+    d = cargar(*VENTANA_INGRESOS, cols)
     d = d[d.MESN.isin(meses_)].copy()
     p = pd.read_parquet(CACHE / "pesos_2026.parquet")
     d = d.merge(p, on=KEY, how="left")
@@ -97,8 +102,8 @@ def tabla(d: pd.DataFrame, w: str, nmes: int) -> pd.DataFrame:
 
 def main() -> None:
     d = datos(BUNCHING_MESES)
-    t = pd.concat([tabla(d, w, 4) for w in ["FEX_C18", "FEX_DFL_EDU", "FEX_RAKE_EE", "FEX_RAKE_AMP"]])
-    t.to_csv(RES / "a05_bunching.csv", index=False)
+    t = pd.concat([tabla(d, w, len(BUNCHING_MESES)) for w in ["FEX_C18", "FEX_DFL_EDU", "FEX_RAKE_EE", "FEX_RAKE_AMP"]])
+    t.to_csv(RES / "bunching.csv", index=False)
     cols = ["peso", "segmento", "tope", "faltante_k", "excedente_k", "neto_k", "neto_ee", "neto_p", "neto_pp_pet",
             "neto_pp_ee", "neto_pp_p", "placebo_pp_pet", "placebo_p"]
     with pd.option_context("display.width", 250):
