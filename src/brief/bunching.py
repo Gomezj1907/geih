@@ -20,14 +20,16 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from a01_validacion_dane import informalidad_dane  # noqa: E402
-from comun import CACHE, RES, cargar, deflactor_dic2025, se_total_cluster  # noqa: E402
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
+from config import BUNCHING_FALTANTE, BUNCHING_MESES, BUNCHING_PLACEBO, BUNCHING_TOPES, CACHE, KEY, RES_BRIEF as RES  # noqa: E402
+from src.comun.cargar_microdatos import cargar  # noqa: E402
+from src.comun.deflactor import deflactor_dic2025  # noqa: E402
+from src.comun.definiciones import informalidad_dane  # noqa: E402
+from src.comun.estadistica import se_total_cluster  # noqa: E402
 
-KEY = ["YM", "DIRECTORIO", "SECUENCIA_P", "ORDEN", "HOGAR"]
-TOPES = [2_150_000, 2_300_000, 2_500_000, 2_800_000]
-LO, MID = 1_250_000, 1_650_000
-PLACEBO = (3_000_000, 4_500_000)
+TOPES = BUNCHING_TOPES
+LO, MID = BUNCHING_FALTANTE
+PLACEBO = BUNCHING_PLACEBO
 
 
 def datos(meses_: list[str]) -> pd.DataFrame:
@@ -94,7 +96,7 @@ def tabla(d: pd.DataFrame, w: str, nmes: int) -> pd.DataFrame:
 
 
 def main() -> None:
-    d = datos([3, 4, 5, 6])
+    d = datos(BUNCHING_MESES)
     t = pd.concat([tabla(d, w, 4) for w in ["FEX_C18", "FEX_DFL_EDU", "FEX_RAKE_EE", "FEX_RAKE_AMP"]])
     t.to_csv(RES / "a05_bunching.csv", index=False)
     cols = ["peso", "segmento", "tope", "faltante_k", "excedente_k", "neto_k", "neto_ee", "neto_p", "neto_pp_pet",

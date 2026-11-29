@@ -15,9 +15,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from a07_celdas_discontinuidad import panel_celdas  # noqa: E402
-from comun import RES  # noqa: E402
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
+from config import RES_BRIEF as RES  # noqa: E402
+from src.brief.celdas_sin_educacion import panel_celdas  # noqa: E402
 
 CREAM, NAVY, TEXT, SUB, GRID = "#F4F1EA", "#1E5A96", "#1B2733", "#55606B", "#E0DACE"
 

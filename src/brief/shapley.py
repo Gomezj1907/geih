@@ -21,10 +21,10 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from a03_vara_mediana import base_ocupados  # noqa: E402
-from a04_repesado import KEY  # noqa: E402
-from comun import CACHE, RES, SMMLV, deflactor_dic2025  # noqa: E402
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
+from config import CACHE, KEY, RES_BRIEF as RES, SMMLV  # noqa: E402
+from src.brief.vara_fija_mediana import base_ocupados  # noqa: E402
+from src.comun.deflactor import deflactor_dic2025  # noqa: E402
 
 
 def share(d, mask, w):

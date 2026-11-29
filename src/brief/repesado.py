@@ -21,29 +21,20 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from comun import CACHE, RES, cargar  # noqa: E402
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
+from config import CACHE, RES_BRIEF as RES  # noqa: E402
+from src.comun.cargar_microdatos import cargar  # noqa: E402
+from src.comun.definiciones import CIUDADES23, KEY, dominio3, edad5, edu4, estrato4  # noqa: E402,F401
 
-CIUDADES23 = ["05", "08", "11", "13", "15", "17", "18", "19", "20", "23", "27", "41", "44", "47", "50", "52",
-              "54", "63", "66", "68", "70", "73", "76"]
 FALTANTES: list[dict] = []
-KEY = ["YM", "DIRECTORIO", "SECUENCIA_P", "ORDEN", "HOGAR"]
 
 
-def edad5(e):
-    return pd.cut(e, [14, 24, 34, 44, 59, 200], labels=["15-24", "25-34", "35-44", "45-59", "60+"]).astype(str)
 
 
-def dominio3(d):
-    return np.where(d.CLASE == 2, "rural", np.where(d.AREA.isin(CIUDADES23), "23c", "resto_urb"))
 
 
-def edu4(p):
-    return pd.cut(p.fillna(99).replace(99, 1), [0, 3, 6, 9, 13], labels=["prim", "bach", "tec", "univ"]).astype(str)
 
 
-def estrato4(e):
-    return np.select([e.isin([1, 2]), e == 3, e.isin([4, 5, 6])], ["1-2", "3", "4-6"], "otro")
 
 
 def preparar(desde, hasta) -> pd.DataFrame:
@@ -140,7 +131,7 @@ def construir_pesos() -> pd.DataFrame:
 def main() -> None:
     construir_pesos()
     # Recalcular las cifras de ingreso con los pesos nuevos
-    from a03_vara_mediana import base_ocupados, metricas
+    from src.brief.vara_fija_mediana import base_ocupados, metricas
     d = base_ocupados()
     p = pd.read_parquet(CACHE / "pesos_2026.parquet")
     d = d.merge(p, on=KEY, how="left")

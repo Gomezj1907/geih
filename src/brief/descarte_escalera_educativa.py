@@ -11,9 +11,10 @@ import sys
 
 import pandas as pd
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from a04_repesado import KEY, edu4  # noqa: E402
-from comun import CACHE, RES, cargar  # noqa: E402
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
+from config import CACHE, KEY, RES_BRIEF as RES  # noqa: E402
+from src.comun.cargar_microdatos import cargar  # noqa: E402
+from src.comun.definiciones import edu4  # noqa: E402
 
 
 def main() -> None:

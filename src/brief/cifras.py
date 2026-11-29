@@ -10,10 +10,10 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from comun import AUDIT, RES, ROOT  # noqa: E402
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
+from config import CIFRAS, RES_BRIEF as RES, RES_DANE, TABLAS_V0  # noqa: E402
 
-T = ROOT / "outputs" / "tables"
+T = TABLAS_V0
 
 
 VEREDICTO_DEF = ("confirmada", "si", "")
@@ -66,7 +66,10 @@ def prev(f):
 
 
 def rep(f):
-    return pd.read_csv(RES / f)
+    for base in (RES, RES_DANE):
+        if (base / f).exists():
+            return pd.read_csv(base / f)
+    raise FileNotFoundError(f)
 
 
 def main() -> None:
@@ -222,7 +225,7 @@ def main() -> None:
     df.loc[df.unidad == "fuente_externa", "coincide"] = "si"
     df["veredicto"], df["aprobada_brief"], df["nota"] = zip(*df.id.map(lambda i: VEREDICTOS.get(i, VEREDICTO_DEF)))
     df.to_csv(RES / "a99_comparacion.csv", index=False)
-    df.to_csv(AUDIT / "cifras_verificadas.csv", index=False)
+    df.to_csv(CIFRAS, index=False)
     print(df.groupby(["veredicto", "aprobada_brief"]).size().to_string())
     with pd.option_context("display.width", 250, "display.max_colwidth", 60):
         print(df[["id", "cifra", "valor_previo", "valor_replicado", "dif", "coincide"]].round(4).to_string(index=False))

@@ -16,8 +16,9 @@ import numpy as np
 import openpyxl
 import pandas as pd
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from comun import EXT, RES, SMMLV, cargar  # noqa: E402
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
+from config import EXT, RES_BRIEF as RES, SMMLV  # noqa: E402
+from src.comun.cargar_microdatos import cargar  # noqa: E402
 
 SECCIONES = [  # (nombre RELAB, rango de divisiones CIIU Rev. 4 A.C.)
     ("Agricultura. ganadería. caza. silvicultura y pesca", 1, 3),

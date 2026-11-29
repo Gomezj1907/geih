@@ -17,10 +17,12 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from a04_repesado import CIUDADES23, KEY, edu4  # noqa: E402
-from a07_celdas_discontinuidad import twfe  # noqa: E402
-from comun import CACHE, RES, SMMLV, cargar, deflactor_dic2025  # noqa: E402
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
+from config import CACHE, CIUDADES23, EDAD4_CELDAS, KEY, MIN_N_CELDA_2025, RES_BRIEF as RES, SMMLV  # noqa: E402
+from src.comun.cargar_microdatos import cargar  # noqa: E402
+from src.comun.deflactor import deflactor_dic2025  # noqa: E402
+from src.comun.definiciones import edu4  # noqa: E402
+from src.comun.estadistica import twfe  # noqa: E402
 
 
 def panel(w: str) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -31,13 +33,13 @@ def panel(w: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         d = d.merge(pd.read_parquet(CACHE / "pesos_2026.parquet", columns=KEY + [w]), on=KEY, how="left")
         d[w] = d[w].fillna(d.FEX_C18)
     d["w"] = d[w]
-    d["edad"] = pd.cut(d.P6040, [17, 28, 44, 59, 200], labels=["18-28", "29-44", "45-59", "60+"]).astype(str)
+    d["edad"] = pd.cut(d.P6040, EDAD4_CELDAS[0], labels=EDAD4_CELDAS[1]).astype(str)
     d["dom"] = np.where(d.CLASE == 2, "rural", np.where(d.AREA.isin(CIUDADES23), "23c", "resto_urb"))
     d["edu"] = edu4(d.P3042)
     base = d.edu + "|" + d.edad + "|" + d.P3271.astype(int).astype(str)
     d["celda"] = base + "|" + d.dom
     n25 = d[d.ANIO == 2025].groupby("celda").size()
-    chicas = set(n25[n25 < 250].index)
+    chicas = set(n25[n25 < MIN_N_CELDA_2025].index)
     fusion = d.celda.isin(chicas) | (d.dom.isin(["rural", "resto_urb"]) & (base + "|rural").isin(chicas)) | \
              (d.dom.isin(["rural", "resto_urb"]) & (base + "|resto_urb").isin(chicas))
     d.loc[fusion & d.dom.isin(["rural", "resto_urb"]), "celda"] = base + "|resto_pais"

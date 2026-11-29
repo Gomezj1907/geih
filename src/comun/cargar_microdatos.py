@@ -8,7 +8,7 @@ No usa data/interim ni el panel de src/01. Para cada mes:
   4. Guarda audit/_cache/geih_YYYY-MM.parquet y una fila de diagnóstico.
 También lee el IPC oficial (anex-IPC-Indices-oct2026.xlsx) a audit/_cache/ipc.parquet.
 
-Uso: .venv/Scripts/python.exe audit/a00_cargar.py [--desde 2022-01] [--hasta 2026-09] [--forzar]
+Uso: python src/comun/cargar_microdatos.py [--desde 2022-01] [--hasta 2026-09] [--forzar]
 """
 from __future__ import annotations
 
@@ -24,8 +24,8 @@ import numpy as np
 import openpyxl
 import pandas as pd
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from comun import CACHE, EXT, RAW, RES, meses  # noqa: E402
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
+from config import CACHE, DESDE, EXT, HASTA, RAW, RES_DANE as RES  # noqa: E402
 
 KP = ["DIRECTORIO", "SECUENCIA_P", "ORDEN", "HOGAR"]
 KH = ["DIRECTORIO", "SECUENCIA_P", "HOGAR"]
@@ -185,8 +185,8 @@ def leer_ipc() -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--desde", default="2022-01")
-    ap.add_argument("--hasta", default="2026-09")
+    ap.add_argument("--desde", default=DESDE)
+    ap.add_argument("--hasta", default=HASTA)
     ap.add_argument("--forzar", action="store_true")
     a = ap.parse_args()
     leer_ipc()
@@ -199,6 +199,17 @@ def main() -> None:
         diags.append(dg)
         guardar_diag([dg])
         print(f"{ym}: {dg['n_personas']:,} personas, {time.time()-t:.0f}s, identidad PET {dg['pet_identidad_ok']:.4f}", flush=True)
+
+
+
+def meses(desde: str, hasta: str) -> list[str]:
+    return [p.strftime("%Y-%m") for p in pd.period_range(desde, hasta, freq="M")]
+
+
+def cargar(desde: str, hasta: str, columnas: list[str] | None = None) -> pd.DataFrame:
+    """Une los parquet mensuales de la caché (creados por main())."""
+    return pd.concat([pd.read_parquet(CACHE / f"geih_{ym}.parquet", columns=columnas) for ym in meses(desde, hasta)],
+                     ignore_index=True)
 
 
 def guardar_diag(diags: list[dict]) -> None:

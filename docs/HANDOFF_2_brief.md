@@ -6,6 +6,23 @@
 
 ---
 
+## Estado tras el F0 (ya hecho, rama `reorg`)
+
+- `audit-v1` commiteada; `main` etiquetada como `v0-previo`; rama `reorg` creada.
+- `audit/` ya no existe. Su código está en:
+  - `src/comun/`: `cargar_microdatos.py`, `deflactor.py`, `estadistica.py` (incluye `twfe`), `definiciones.py` (incluye `informalidad_dane`, `edu4`, `edad5`, `dominio3`, `dom25`, `estrato4`);
+  - `src/brief/`: un script por cifra; `cifras.py` es la antigua `a99`;
+  - `src/discontinuidad_2026/heredado_series_indicadores_cine.py`: partes B–D de la antigua `a07`, que F2 reparte en t01…t16.
+- Los parámetros y las rutas están en `config.py`. `audit/cifras_verificadas.csv` pasó a `resultados/cifras.csv`. Las tablas están en `resultados/brief/` y `resultados/discontinuidad_2026/` (todavía con los nombres `aNN_*`; F1 y F2 los limpian).
+- La caché de microdatos se movió a `data/cache/`, fuera de git.
+- **Los datos se ubican con `GEIH_DATA`.** En un worktree, antes de correr cualquier cosa:
+  `$env:GEIH_DATA = "C:\dev\geih\data"`.
+  Usar el Python del checkout principal: `C:\dev\geih\.venv\Scripts\python.exe` (o `uv sync` cuando F1 cree `pyproject.toml`).
+- `python run_all.py` reproduce las 80 cifras idénticas a la auditoría (verificado: diferencia máxima 0,0). Con la caché tarda 3,5 min; `--forzar` relee los 57 ZIP.
+- El `src/01`–`09` original y `outputs/` siguen en su sitio hasta que F3 los mueva a `archive/`. `src/brief/cifras.py` lee las tablas previas desde `config.TABLAS_V0`: **F3 debe actualizar esa ruta al mover `outputs/`**.
+
+---
+
 ## 0. Reglas de esta sesión
 
 1. **Antes de tocar nada:**

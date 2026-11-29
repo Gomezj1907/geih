@@ -19,8 +19,11 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from comun import RES, SMMLV, VARA, cargar, deflactor_dic2025, se_ratio_cluster, wmean, wquantile  # noqa: E402
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
+from config import RES_BRIEF as RES, SMMLV, VARA  # noqa: E402
+from src.comun.cargar_microdatos import cargar  # noqa: E402
+from src.comun.deflactor import deflactor_dic2025  # noqa: E402
+from src.comun.estadistica import se_ratio_cluster, wmean, wquantile  # noqa: E402
 
 COLS = ["YM", "ANIO", "MESN", "DIRECTORIO", "SECUENCIA_P", "ORDEN", "HOGAR", "FEX_C18", "OCI", "INGLABO"]
 

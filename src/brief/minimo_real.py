@@ -8,8 +8,9 @@ import sys
 
 import pandas as pd
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from comun import RES, SMMLV, ipc_mensual  # noqa: E402
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
+from config import RES_BRIEF as RES, SMMLV  # noqa: E402
+from src.comun.deflactor import ipc_mensual  # noqa: E402
 
 
 def main() -> None:
