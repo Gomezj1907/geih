@@ -28,6 +28,8 @@ BRIEF = [
     "src/brief/minimo_real.py",
     "src/brief/vara_fija_mediana.py",
     "src/brief/repesado.py",            # escribe los pesos 2026 en la caché; lo usan los siguientes
+    "src/brief/redondeo_casilla.py",
+    "src/brief/ipc_servicios.py",
     "src/brief/bunching.py",
     "src/brief/relab.py",
     "src/brief/celdas_sin_educacion.py",
@@ -55,7 +57,12 @@ DANE = [  # pruebas T1–T16 sobre el cambio de muestra de 2026-01 (paquete DANE
     "src/discontinuidad_2026/t16_matriz_veredicto.py",
     "src/discontinuidad_2026/cifras_dane.py",              # fragmento resultados/discontinuidad_2026/cifras_dane.csv
 ]
-FINAL = ["src/brief/cifras.py", "scripts/verificar_docs.py"]
+FINAL = [
+    "src/brief/cifras.py",
+    "src/brief/graficos_brief.py",
+    "src/brief/generar_brief_v2.py",
+    "scripts/verificar_docs.py",
+]
 
 
 def correr(script: str, args: list[str] | None = None) -> None:

@@ -39,6 +39,7 @@ DOCS = [
     ROOT / "docs" / "AUDITORIA_INTERNA.md",
     ROOT / "docs" / "dane_2026" / "NOTA_DANE_2026.md",
     ROOT / "docs" / "dane_2026" / "ANEXO_TECNICO.md",
+    ROOT / "brief_v2" / "brief_v2.html",
 ]
 
 # Documentos donde ninguna cifra/frase prohibida puede aparecer en absoluto.
@@ -47,6 +48,7 @@ DOCS_SIN_PROHIBIDAS = {
     "LIMITACIONES.md",
     "NOTA_DANE_2026.md",
     "ANEXO_TECNICO.md",
+    "brief_v2.html",
 }
 
 PROHIBIDAS: list[tuple[str, str]] = [
@@ -155,9 +157,11 @@ def verificar_documento(
     enlaces = 0
     rel = path.relative_to(ROOT).as_posix()
     txt = path.read_text(encoding="utf-8")
+    if path.suffix.lower() == ".html":
+        txt = re.sub(r"data:image/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=]+", "data:image/omitted", txt)
     lineas = txt.splitlines()
     ids_set = set(cifras.index)
-    es_nota = path.name == "NOTA_DANE_2026.md"
+    es_difusion = path.name in ("NOTA_DANE_2026.md", "brief_v2.html")
     es_anexo = path.name == "ANEXO_TECNICO.md"
 
     # 1. Comentarios HTML <!-- ID -->
@@ -177,9 +181,9 @@ def verificar_documento(
                     f"{rel}:{lineno}: valor de {tok} ({float(row.valor_replicado):.4f}) "
                     f"no coincide antes de <!-- {tok} -->"
                 )
-            if es_nota and row.aprobada_brief not in ("si", "condicional"):
-                errores.append(f"{rel}:{lineno}: {tok} tiene aprobada_brief='{row.aprobada_brief}' y no puede ir en la nota")
-            if es_nota and row.veredicto == "difiere":
+            if es_difusion and row.aprobada_brief not in ("si", "condicional"):
+                errores.append(f"{rel}:{lineno}: {tok} tiene aprobada_brief='{row.aprobada_brief}' y no puede ir en {path.name}")
+            if es_difusion and row.veredicto == "difiere":
                 errores.append(f"{rel}:{lineno}: {tok} tiene veredicto='difiere'")
 
     # 2. Citas entre paréntesis que contienen ids de cifras.csv: p. ej. (I03), (−5,39, I06, a −5,15, I12)

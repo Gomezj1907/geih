@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ni colapso ni almuerzo gratis — Brief empírico sobre el salario mínimo de 2026 en Colombia</title>
+<style>
+:root {
+  --crema: #F4F1EA;
+  --crema-caja: #EAE4D7;
+  --crema-banda: #ECE7DB;
+  --papel-claro: #FAF8F3;
+  --azul: #1E5A96;
+  --azul-oscuro: #0F3559;
+  --azul-medio: #4B83B8;
+  --azul-suave: #D6E3F0;
+  --texto: #1B2733;
+  --cuerpo: #2F3C48;
+  --sub: #55606B;
+  --rejilla: #E0DACE;
+  --borde-fuerte: #C9C1B1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--crema);
+  color: var(--texto);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding: 52px clamp(22px, 8vw, 96px) 76px;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.wrap { max-width: 1060px; margin: 0 auto; }
+.measure { max-width: 72ch; }
+
+/* encabezado principal */
+header {
+  padding-bottom: 28px;
+  border-bottom: 2.5px solid var(--azul-oscuro);
+}
+.kicker {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--azul);
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: clamp(28px, 3.8vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+  max-width: 28ch;
+  margin-bottom: 14px;
+}
+.deck {
+  font-size: 17px;
+  line-height: 1.52;
+  color: var(--cuerpo);
+  max-width: 70ch;
+  margin-bottom: 16px;
+}
+.meta-line {
+  font-size: 13px;
+  color: var(--sub);
+  max-width: 78ch;
+}
+
+/* tira de indicadores clave */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 24px 0 26px;
+  border-bottom: 1px solid var(--borde-fuerte);
+}
+.kpi-item {
+  padding-top: 10px;
+  border-top: 3px solid var(--azul);
+}
+.kpi-item.navy { border-top-color: var(--azul-oscuro); }
+.kpi-item.soft { border-top-color: var(--azul-medio); }
+.kpi-num {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--azul-oscuro);
+  margin-bottom: 6px;
+}
+.kpi-desc {
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--cuerpo);
+}
+
+/* secciones */
+section { margin-top: 48px; }
+.sec-num {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--azul);
+  margin-bottom: 4px;
+}
+h2 {
+  font-size: clamp(22px, 2.3vw, 27px);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+  margin-bottom: 14px;
+  max-width: 44ch;
+}
+h3 {
+  font-size: 16.5px;
+  line-height: 1.32;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+  margin: 22px 0 8px;
+}
+p {
+  margin-bottom: 13px;
+  color: var(--cuerpo);
+  max-width: 72ch;
+}
+p strong, li strong { color: var(--texto); font-weight: 600; }
+
+/* grillas de texto */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+  margin: 14px 0 18px;
+}
+
+/* listas limpias */
+ul.clean-list {
+  list-style: none;
+  max-width: 72ch;
+  margin: 10px 0 16px;
+}
+ul.clean-list li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 9px;
+  color: var(--cuerpo);
+}
+ul.clean-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  background: var(--azul);
+}
+
+/* recuadros editoriales y metodologicos */
+.callout {
+  background: var(--crema-caja);
+  border-left: 4px solid var(--azul);
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+.callout.navy {
+  border-left-color: var(--azul-oscuro);
+  background: var(--papel-claro);
+  border-top: 1px solid var(--rejilla);
+  border-right: 1px solid var(--rejilla);
+  border-bottom: 1px solid var(--rejilla);
+}
+.callout-label {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--azul);
+  margin-bottom: 6px;
+}
+.callout h3 { margin-top: 2px; margin-bottom: 10px; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+.formula {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 14px;
+  background: var(--papel-claro);
+  border: 1px solid var(--borde-fuerte);
+  padding: 10px 14px;
+  margin: 12px 0 14px;
+  color: var(--azul-oscuro);
+  display: inline-block;
+}
+
+/* cierre normativo */
+.normative-box {
+  margin: 44px 0 24px;
+  padding: 28px 30px;
+  background: var(--azul-oscuro);
+  color: #F4F1EA;
+  border-left: 6px solid var(--azul-medio);
+}
+.normative-box .callout-label { color: #A9C9E8; margin-bottom: 8px; }
+.normative-box h2 { color: #FFFFFF; margin-bottom: 12px; }
+.normative-box p { color: #E9EFF5; max-width: 72ch; font-size: 16px; line-height: 1.65; }
+.normative-box p strong { color: #FFFFFF; }
+.normative-box p:last-child { margin-bottom: 0; }
+
+/* figuras */
+figure {
+  margin: 24px 0 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--borde-fuerte);
+  break-inside: avoid;
+}
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--rejilla);
+}
+figcaption {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--sub);
+  margin-top: 8px;
+  max-width: 86ch;
+}
+
+/* tablas abiertas */
+.table-wrap { overflow-x: auto; margin: 18px 0 22px; break-inside: avoid; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+}
+thead th {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 11.8px;
+  font-weight: 700;
+  text-align: left;
+  color: var(--azul-oscuro);
+  padding: 8px 10px 8px 0;
+  border-top: 2px solid var(--azul-oscuro);
+  border-bottom: 1.2px solid var(--azul-oscuro);
+  vertical-align: bottom;
+}
+thead th.num, tbody td.num {
+  text-align: right;
+  font-family: 'Consolas', 'Courier New', monospace;
+  white-space: nowrap;
+  padding-right: 0;
+  padding-left: 12px;
+}
+thead th.num:not(:last-child), tbody td.num:not(:last-child) {
+  padding-right: 16px;
+}
+tbody td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--rejilla);
+  color: var(--cuerpo);
+  vertical-align: top;
+}
+tbody td:first-child { color: var(--texto); font-weight: 500; }
+.val-key { color: var(--azul-oscuro); font-weight: 700; }
+.val-blue { color: var(--azul); font-weight: 600; }
+
+/* banda de anexo tecnico */
+.full-band {
+  margin: 52px calc(-1 * clamp(22px, 8vw, 96px)) 0;
+  padding: 44px clamp(22px, 8vw, 96px) 52px;
+  background: var(--crema-banda);
+  border-top: 2px solid var(--azul-oscuro);
+}
+
+/* fuentes */
+ol.sources {
+  list-style: none;
+  counter-reset: src;
+  margin-top: 12px;
+  max-width: 82ch;
+}
+ol.sources li {
+  counter-increment: src;
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 8px;
+  font-size: 13.2px;
+  color: var(--cuerpo);
+}
+ol.sources li::before {
+  content: counter(src) ".";
+  position: absolute;
+  left: 0;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 12.5px;
+  color: var(--azul);
+  font-weight: 600;
+}
+
+code {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.9em;
+  background: rgba(30, 90, 150, 0.08);
+  padding: 1px 4px;
+  color: var(--azul-oscuro);
+}
+
+@media (max-width: 820px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .split { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 520px) {
+  .kpi-strip { grid-template-columns: 1fr; }
+}
+
+/* reglas de impresion para salida pdf */
+@page {
+  size: letter;
+  margin: 14mm 15mm 15mm 15mm;
+}
+@media print {
+  html { font-size: 9.8pt; background: var(--crema); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { padding: 0; background: var(--crema); }
+  .wrap { max-width: 100%; }
+  header { padding-bottom: 12px; }
+  h1 { font-size: 20pt; max-width: 100%; }
+  .deck { font-size: 10.4pt; margin-bottom: 10px; }
+  .kpi-strip { grid-template-columns: repeat(4, 1fr); padding: 12px 0 14px; gap: 12px; break-inside: avoid; }
+  .kpi-num { font-size: 14pt; }
+  .kpi-desc { font-size: 8.2pt; }
+  .split { grid-template-columns: 1fr 1fr; gap: 14px; break-inside: avoid; }
+  .split .callout { margin: 0; padding: 14px 16px; }
+  section { margin-top: 22px; }
+  .sec-num { page-break-after: avoid; break-after: avoid; }
+  h2 { font-size: 14pt; page-break-after: avoid; break-after: avoid; page-break-inside: avoid; break-inside: avoid; }
+  h3 { font-size: 10.8pt; page-break-after: avoid; break-after: avoid; page-break-inside: avoid; break-inside: avoid; }
+  p, li { max-width: 100%; }
+  table { font-size: 8.8pt; }
+  thead th { font-size: 8.2pt; }
+  .callout, .normative-box, figure, .table-wrap { break-inside: avoid; page-break-inside: avoid; }
+  .full-band {
+    margin: 20px 0 0;
+    padding: 16px 16px 20px;
+    border: 1px solid var(--borde-fuerte);
+    border-top: 2.5px solid var(--azul-oscuro);
+    page-break-before: always;
+    break-before: page;
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Brief de política pública · versión 2 auditada · noviembre de 2026</div>
+  <h1>Ni colapso ni almuerzo gratis: qué muestran los datos sobre el salario mínimo de 2026 en Colombia</h1>
+  <p class="deck">El salario mínimo subió 23 % nominal en 2026 (de $1.423.500 a $1.750.905; Decreto 1469 de 2025, sostenido por el Decreto 159 de 2026): un aumento real de <strong>17,0 %</strong><!-- M01 --> ex ante y de <strong>15,7 %</strong><!-- M02 --> a octubre de 2026. Evaluamos qué ocurrió con los ingresos, el empleo formal y los salarios por hora usando los microdatos mensuales de la GEIH (2022–2026), los registros administrativos RELAB/PILA y el IPC oficial del DANE.</p>
+  <p class="meta-line">Réplica independiente desde los ZIP crudos del DANE, verificada contra los boletines oficiales: diferencia máxima en ocupados mensuales de <strong>0,0005</strong> miles<!-- V01 -->, tasa de desempleo promedio jul.–sep. 2026 de <strong>8,50 %</strong><!-- V02 --> e informalidad oficial jul.–sep. 2026 de <strong>54,51 %</strong><!-- V03 -->. Cifras de ingresos y empleo con corte a septiembre de 2026; IPC a octubre de 2026.</p>
+</header>
+
+<div class="kpi-strip" aria-label="Indicadores principales del balance 2026">
+  <div class="kpi-item navy">
+    <div class="kpi-num">−5,4 pp<!-- I06 --></div>
+    <div class="kpi-desc">Caída en ocupados bajo la vara fija de 2025 ($1.423.500 reales, repesado raking; <strong>−6,2 pp</strong><!-- I03 --> sin repesar y <strong>−5,2 pp</strong><!-- I12 --> con raking ampliado).</div>
+  </div>
+  <div class="kpi-item">
+    <div class="kpi-num">+$213 mil<!-- I08 --></div>
+    <div class="kpi-desc">Aumento de la mediana real del ingreso laboral mensual repesada (<strong>+$220 mil</strong><!-- I07 --> sin repesar; pesos constantes de dic. 2025).</div>
+  </div>
+  <div class="kpi-item soft">
+    <div class="kpi-num">[−725k ; −137k]<!-- BA2.15M --><!-- B2.50M --></div>
+    <div class="kpi-desc">Rango del balance neto formal cerca del mínimo (mar.–jun.) según ventana y repesado. En celdas demográficas no detectamos destrucción de empleo.</div>
+  </div>
+  <div class="kpi-item">
+    <div class="kpi-num">+5,4 % / +8,4 %<!-- P01 --><!-- P02 --></div>
+    <div class="kpi-desc">Mayor alza del salario real por hora donde el mínimo muerde más (p75 vs. p25 de exposición, ocupados y asalariados privados).</div>
+  </div>
+</div>
+
+<!-- seccion 1 -->
+<section>
+  <div class="sec-num">1 · El punto de partida</div>
+  <h2>Las dos caricaturas del debate</h2>
+  <div class="split">
+    <div class="callout navy">
+      <div class="callout-label">Caricatura A · «La cifra escandalosa»</div>
+      <p>Al comparar 2026 con 2025, la proporción de ocupados que declara un ingreso inferior al salario mínimo legal vigente pasó de <strong>47,9 %</strong><!-- Q10 --> a <strong>51,6 %</strong><!-- Q11 --> (<strong>+3,7 pp</strong><!-- I09 -->; y <strong>+4,8 pp</strong><!-- I10 --> tras repesar la muestra). Esa cifra circuló como prueba de que el alza de 23 % habría empobrecido a millones de trabajadores.</p>
+      <p><strong>Por qué falla:</strong> usa una regla que se alargó 23 % entre un año y otro y un corte estricto al peso que castiga a quien redondea su respuesta al millar. Subir la vara siempre deja a más personas por debajo, incluso cuando ganan más en términos reales.</p>
+    </div>
+    <div class="callout navy">
+      <div class="callout-label">Caricatura B · «Salió gratis»</div>
+      <p>En el extremo opuesto, se argumenta que, como el empleo agregado no se desplomó y el ingreso real típico subió, un incremento real de <strong>15,7 %</strong><!-- M02 --> a <strong>17,0 %</strong><!-- M01 --> no generó presiones ni costos en el mercado laboral.</p>
+      <p><strong>Por qué falla:</strong> nueve meses es un horizonte corto; cerca del mínimo el balance formal es compatible con un déficit pequeño a moderado; la inflación de servicios se aceleró en paralelo; y el alza alejó todavía más el piso legal de la mitad del país que ya trabajaba por debajo de él.</p>
+    </div>
+  </div>
+  <p class="measure"><strong>Nuestra tesis en cuatro hallazgos verificados:</strong> primero, el aumento <strong>subió el ingreso real típico de quienes conservaron su puesto</strong>; segundo, la «cifra escandalosa» obedece sobre todo a que la línea del mínimo subió y a que más de un millón de personas redondean su ingreso a $1.750.000; tercero, <strong>no detectamos</strong> destrucción generalizada de empleo formal en nueve meses, aunque el balance en la franja cercana al mínimo deja un rango abierto de pequeño a moderado; y cuarto, el problema de fondo es estructural: un mínimo que casi la mitad de los ocupados ya no alcanzaba antes de 2026 (<strong>44,9 %</strong><!-- I01 -->) funciona menos como piso universal y más como tarifa de entrada al empleo formal.</p>
+</section>
+
+<!-- seccion 2 -->
+<section>
+  <div class="sec-num">2 · Ingresos y medición</div>
+  <h2>El espejismo de la casilla y la vara fija</h2>
+  <p class="measure">Cuando el salario mínimo sube 23 % nominal en un año en que la inflación cerró diciembre de 2025 en <strong>5,10 %</strong><!-- M04 -->, el salto real de partida es de <strong>17,0 %</strong><!-- M01 -->. Para octubre de 2026, con una inflación anual de <strong>6,30 %</strong><!-- M05 -->, parte de esa ganancia se había erosionado y el aumento real se ubicaba en <strong>15,7 %</strong><!-- M02 -->. Medir qué pasó con el bolsillo de los trabajadores exige separar ese movimiento de la línea de lo que ocurrió con los ingresos reales.</p>
+
+  <h3>Cuánto importa la vara fija</h3>
+  <p class="measure">Para evitar que la regla de medición cambie con la política que se evalúa, fijamos el umbral en el salario mínimo de 2025 ajustado por inflación ($1.423.500 en pesos constantes de diciembre de 2025), sobre el universo de ocupados con ingreso laboral positivo (<code>INGLABO &gt; 0</code>, enero–septiembre). Bajo esa vara fija, la proporción por debajo cayó de <strong>44,9 %</strong><!-- I01 --> en 2025 a <strong>38,7 %</strong><!-- I02 --> en 2026: <strong>−6,2 pp</strong><!-- I03 -->, equivalentes a <strong>−1,16 millones</strong><!-- I04 --> de personas menos debajo del antiguo mínimo.</p>
+  <p class="measure">Como la muestra urbana de la GEIH de 2026 trae hogares de mayor nivel socioeconómico que la de 2025 (Sección 6), nuestra cifra principal corrige esa composición repesando 2026 a la estructura de 2025: con raking por educación y estrato la caída es de <strong>−5,4 pp</strong><!-- I06 --> (<strong>−5,4 pp</strong><!-- I05 --> con DFL por educación y <strong>−5,2 pp</strong><!-- I12 --> con un raking ampliado que incluye vivienda y tarjeta de crédito, conservando el 83 % del cambio original). En la misma dirección, la mediana del ingreso laboral real mensual aumentó <strong>+$213 mil</strong><!-- I08 --> repesada (<strong>+$220 mil</strong><!-- I07 --> con pesos originales).</p>
+
+  <h3>La descomposición de Shapley y el efecto del redondeo en la casilla</h3>
+  <p class="measure">Si la vara fija muestra una mejora clara, ¿por qué subió el porcentaje bajo el mínimo vigente? La descomposición de Shapley (comparando cada mes contra su propio mínimo vigente) divide el aumento observado de <strong>+3,7 pp</strong><!-- S03 --> en dos fuerzas opuestas: si los ingresos reales no hubieran cambiado, subir la línea habría sumado <strong>+15,1 pp</strong><!-- S01 -->; el alza real de los ingresos restó <strong>−11,4 pp</strong><!-- S02 -->. Con el repesado raking el patrón es el mismo: <strong>+15,2 pp</strong><!-- S04 --> por subir la línea y <strong>−10,5 pp</strong><!-- S05 --> por el alza de ingresos (neto <strong>+4,8 pp</strong><!-- I10 -->).</p>
+
+  <figure>
+    <img src="{{FIG01}}" alt="Comparación entre vara fija, mínimo vigente, redondeo al millar y descomposición de Shapley">
+    <figcaption><strong>Figura 1.</strong> Izquierda: cambio enero–septiembre 2026 vs. 2025 en la proporción de ocupados con ingreso positivo por debajo del umbral, según si la línea se mueve, si se tolera el redondeo al millar o si se mantiene una vara fija de $1.423.500 reales. Derecha: descomposición de Shapley del cambio observado bajo el SMMLV vigente.</figcaption>
+  </figure>
+
+  <p class="measure">A ese efecto mecánico se suma un fenómeno concreto en las respuestas de la encuesta. A diferencia de años de cifras más cerradas, el mínimo de 2026 terminó en $905 ($1.750.905). Al revisar las respuestas exactas de <code>INGLABO</code> en enero–septiembre de 2026, <strong>1,37 millones</strong><!-- Q01 --> de ocupados (<strong>5,85 %</strong><!-- Q02 -->) declararon exactamente $1.750.000 —<strong>más</strong> personas que las <strong>1,02 millones</strong><!-- Q03 --> que declararon $1.750.905 exactos. Por $905 de redondeo, el corte estricto al peso los ubica «por debajo del mínimo». En 2025 ocurría lo contrario: <strong>2,12 millones</strong><!-- Q13 --> reportaron $1.423.500 exactos y solo <strong>335,5 mil</strong><!-- Q12 --> redondearon a $1.423.000.</p>
+  <p class="measure">En paralelo, <strong>2,16 millones</strong><!-- Q05 --> de ocupados (<strong>9,24 %</strong><!-- Q06 -->, frente a <strong>4,14 %</strong><!-- Q07 --> en 2025) reportaron exactamente $2.000.000, el valor redondo que resulta de sumar el mínimo ($1.750.905) y el auxilio de transporte ($249.095). En cambio, la conjetura de que cientos de miles reportaban el ingreso neto exacto tras descuentos de salud y pensión ($1.610.833) resultó falsa al verificar los microdatos: apenas <strong>0,08 mil</strong><!-- Q04 --> personas (una sola observación en nueve meses) reportaron esa cifra. Si se tolera el redondeo al millar inferior ($1.750.000 en 2026 frente a $1.423.000 en 2025), el aparente salto bajo el mínimo vigente pasa de <strong>+3,7 pp</strong><!-- I09 --> a <strong>−0,93 pp</strong><!-- Q08 --> sin repesar y de <strong>+4,8 pp</strong><!-- I10 --> a <strong>+0,04 pp</strong><!-- Q09 --> con repesado raking.</p>
+
+  <figure>
+    <img src="{{FIG02}}" alt="Respuestas exactas de ingreso laboral nominal en la GEIH 2025 vs 2026">
+    <figcaption><strong>Figura 2.</strong> Ocupados (promedio mensual, enero–septiembre) que declararon exactamente cada valor nominal en <code>INGLABO</code>. En 2026, $2.000.000 (mínimo más auxilio) y $1.750.000 (redondeo $905 abajo) concentran más respuestas que el valor exacto del decreto, mientras $1.610.833 es prácticamente inexistente.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador de ingresos (ocupados con INGLABO &gt; 0, ene.–sep.)</th>
+          <th class="num">Original (FEX_C18)</th>
+          <th class="num">Raking edu.+estrato</th>
+          <th class="num">Raking ampliado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Vara fija: % bajo $1.423.500 constantes de dic. 2025 (cambio)</td>
+          <td class="num val-key">−6,20 pp<!-- I03 --></td>
+          <td class="num val-key">−5,39 pp<!-- I06 --></td>
+          <td class="num val-key">−5,15 pp<!-- I12 --></td>
+        </tr>
+        <tr>
+          <td>Mediana del ingreso laboral real mensual (cambio, $ dic. 2025)</td>
+          <td class="num val-blue">+$220 mil<!-- I07 --></td>
+          <td class="num val-blue">+$213 mil<!-- I08 --></td>
+          <td class="num">—</td>
+        </tr>
+        <tr>
+          <td>% bajo SMMLV vigente, corte estricto al peso (cambio)</td>
+          <td class="num">+3,71 pp<!-- I09 --></td>
+          <td class="num">+4,79 pp<!-- I10 --></td>
+          <td class="num">—</td>
+        </tr>
+        <tr>
+          <td>% bajo SMMLV vigente tolerando redondeo al millar (cambio)</td>
+          <td class="num">−0,93 pp<!-- Q08 --></td>
+          <td class="num">+0,04 pp<!-- Q09 --></td>
+          <td class="num">—</td>
+        </tr>
+        <tr>
+          <td>Shapley del % bajo SMMLV vigente: línea / ingresos</td>
+          <td class="num">+15,1<!-- S01 --> / −11,4 pp<!-- S02 --></td>
+          <td class="num">+15,2<!-- S04 --> / −10,5 pp<!-- S05 --></td>
+          <td class="num">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- seccion 3 -->
+<section>
+  <div class="sec-num">3 · Empleo</div>
+  <h2>¿Se perdieron empleos?</h2>
+  <p class="measure">La pregunta más delicada no se responde con una sola cifra ni con una sola fuente. Cruzamos tres ángulos independientes: el desplazamiento de empleos formales alrededor del nuevo piso (<em>bunching</em>), los registros administrativos de planillas pagadas (RELAB/PILA) y un diseño por celdas demográficas con exposición predeterminada. Los tres convergen en una conclusión prudente: <strong>no detectamos</strong> destrucción generalizada de empleo formal en los primeros nueve meses, pero cerca del mínimo el balance es un rango que va de pequeño a moderado.</p>
+
+  <h3>1. El balance formal alrededor del mínimo es un rango, no una cifra única</h3>
+  <p class="measure">Siguiendo a Cengiz et al. (2019), comparamos marzo–junio de 2026 con marzo–junio de 2025 entre trabajadores formales (cotizantes a pensión, <code>P6920 = 1</code>): medimos cuántos empleos desaparecen justo debajo del nuevo mínimo ($1,25 M a $1,65 M reales) y cuántos aparecen por encima ($1,65 M hasta un tope superior).</p>
+  <p class="measure">La elección del tope importa por una razón económica concreta: la <strong>compresión de la escala salarial</strong>. Cuando el piso sube 23 %, no solo se mueven los contratos del mínimo; una empresa suele reajustar también a quienes ganaban $1,8–$2,0 millones hacia $2,2–$2,5 millones para mantener diferenciales internos. Si la ventana corta en $2,15 millones, parte de esos ascensos queda fuera y el déficit parece grande. Si se abre mucho, empieza a mezclar el crecimiento general de los tramos salariales más altos: de hecho, el tramo placebo entre $3,0 y $4,5 millones creció <strong>+0,34 pp</strong><!-- BPL --> de la población en edad de trabajar (PET).</p>
+  <p class="measure">Por eso reportamos siempre el <strong>rango completo: de −725 mil<!-- BA2.15M --> a −137 mil<!-- B2.50M --> empleos formales</strong> según el tope y el repesado. Con tope en $2,15 M el balance es <strong>−700 mil</strong><!-- B2.15M --> original (<strong>−683 mil</strong><!-- BR2.15M --> con raking educación + estrato y <strong>−725 mil</strong><!-- BA2.15M --> con raking ampliado); en $2,30 M es <strong>−600 mil</strong><!-- B2.30M -->; en $2,50 M cae a <strong>−137 mil</strong><!-- B2.50M --> (<strong>−134 mil</strong><!-- BR2.50M --> raking y <strong>−189 mil</strong><!-- BA2.50M --> raking ampliado); y en $2,80 M es <strong>−172 mil</strong><!-- B2.80M --> original (no significativo con pesos originales; <strong>−176 mil</strong><!-- BR2.80M --> raking), pero <strong>−235 mil</strong><!-- BA2.80M --> (p = <strong>0,033</strong><!-- BAp2.80M -->) con el raking ampliado. En las ventanas anchas el déficit es pequeño y su significancia estadística depende del repesado. Asimismo, la versión en puntos porcentuales de la PET a $2,50 M (<strong>−0,54 pp</strong><!-- BP2.50M -->) presenta un p-valor sensible a la definición de formalidad y al método de error estándar (va de 0,009 a 0,126; <strong>0,037</strong><!-- BPp2.50M --> en nuestra réplica), por lo que no se presenta como significativa sin matiz.</p>
+
+  <figure>
+    <img src="{{FIG03}}" alt="Balance neto formal del bunching por ventana y variación RELAB por exposición sectorial">
+    <figcaption><strong>Figura 3.</strong> Izquierda: balance neto de empleos formales (cotizantes a pensión, mar.–jun. 2026 vs. 2025) según el tope superior y el esquema de repesado, con bandas de confianza al 95 %; la franja sombreada resalta el rango [−725k<!-- BA2.15M --> ; −137k<!-- B2.50M -->]. Derecha: variación anual de relaciones laborales dependientes en RELAB/PILA (jul.–ago. 2026) por rama y grado de exposición al mínimo en 2025.</figcaption>
+  </figure>
+
+  <h3>2. En PILA/RELAB, el frenazo de julio–agosto no se concentra en las ramas expuestas</h3>
+  <p class="measure">Los registros administrativos de planillas pagadas (RELAB) mostraron un enfriamiento del empleo dependiente en julio y agosto de 2026. Al dividir las 14 ramas de actividad según la proporción de asalariados formales cerca del mínimo en 2025, las siete ramas de alta exposición registraron una variación anual de <strong>−1,74 %</strong><!-- R01 --> y las siete de baja exposición de <strong>−2,72 %</strong><!-- R02 -->. La diferencia entre ambos grupos no es estadísticamente distinguible del azar (p = 0,38 con N = 14 ramas): <strong>el frenazo no se concentra en las ramas expuestas</strong> al salario mínimo.</p>
+
+  <h3>3. Celdas demográficas: no detectamos destrucción de empleo</h3>
+  <p class="measure">Para evitar que el ingreso actual o la rama contaminen la comparación, construimos paneles trimestrales (2024T1–2026T3) de celdas demográficas fijando su exposición al mínimo con datos de 2025 y midiendo el empleo como tasa sobre la PET (ver Anexo técnico). En las 93 celdas con educación, el coeficiente sobre la tasa de ocupación no es significativo (<strong>+3,42</strong><!-- F05 -->, p = 0,099). En las 200 celdas sin educación (edad × sexo × 25 dominios), los coeficientes sobre ocupados/PET (<strong>+4,25</strong><!-- C_occ_pet -->, p = <strong>0,166</strong><!-- Cp_occ_pet -->) y asalariados privados/PET (<strong>+3,18</strong><!-- C_asal_pet -->, p = <strong>0,226</strong><!-- Cp_asal_pet -->) tampoco son significativos, y además fallan las pruebas de tendencias previas (p = <strong>0,026</strong><!-- Cpre_occ_pet --> y p = <strong>0,004</strong><!-- Cpre_asal_pet -->). En rigor, los datos nos permiten decir que <strong>no detectamos</strong> destrucción de empleo en nueve meses —no afirmar ausencia de efecto, ni proyectar qué ocurrirá a mayor plazo.</p>
+</section>
+
+<!-- seccion 4 -->
+<section>
+  <div class="sec-num">4 · Salarios por hora y precios</div>
+  <h2>Lo que sí se movió: el salario real por hora donde el mínimo muerde más</h2>
+  <p class="measure">Aunque el efecto sobre el nivel de empleo no aparece con nitidez en nueve meses, el diseño de celdas sí capta una primera etapa salarial clara. Al comparar celdas demográficas con la misma educación, edad, sexo y dominio (93 celdas, 2024T1–2026T3), donde el aumento del mínimo muerde más (percentil 75 de exposición frente al percentil 25), el salario real por hora subió entre <strong>5 % y 8 % más</strong>: exactamente <strong>+5,4 %</strong><!-- P01 --> para el conjunto de ocupados (coeficiente β = <strong>0,227</strong><!-- F01 -->, p &lt; 0,001) y <strong>+8,4 %</strong><!-- P02 --> para los asalariados privados (β = <strong>0,348</strong><!-- F02 -->, p &lt; 0,001).</p>
+  <p class="measure">Esta señal supera la prueba de tendencias previas (p = <strong>0,48</strong><!-- F03 --> en ocupados) y se mantiene prácticamente intacta al repesar 2026 con raking (β = <strong>0,247</strong><!-- F04 -->). Conviene precisar el alcance: en las 200 celdas sin educación el coeficiente tiene el mismo signo positivo, pero no es estadísticamente significativo. La primera etapa salarial se sostiene con solidez al controlar la composición educativa dentro de cada celda.</p>
+
+  <figure>
+    <img src="{{FIG04}}" alt="Primera etapa salarial p75 vs p25 y evolución paralela de la inflación de servicios y bienes">
+    <figcaption><strong>Figura 4.</strong> Izquierda: aumento diferencial del salario real por hora entre una celda en el percentil 75 y una en el percentil 25 de exposición al mínimo (93 celdas con educación, TWFE 2024T1–2026T3, IC 95 %). Derecha: evolución mensual de la inflación anual de servicios, IPC total y bienes según el anexo oficial del DANE; serie estrictamente descriptiva (no implica causalidad directa).</figcaption>
+  </figure>
+
+  <h3>En paralelo: repunte de la inflación de servicios</h3>
+  <p class="measure">Mientras los salarios reales por hora subían con más fuerza en los segmentos expuestos, la inflación total anual pasó de <strong>5,10 %</strong><!-- M04 --> en diciembre de 2025 a <strong>6,30 %</strong><!-- M05 --> en octubre de 2026. Al abrir la canasta del DANE (<code>anex-IPC-oct2026.xlsx</code>), el movimiento más marcado se observa en el <strong>IPC de servicios</strong>, que pasó de <strong>6,42 %</strong><!-- K01 --> anual en diciembre de 2025 (<strong>6,85 %</strong><!-- K02 --> en enero de 2026) a <strong>7,66 %</strong><!-- K03 --> en octubre —un repunte de <strong>+1,24 pp</strong><!-- K04 -->—. En contraste, en octubre de 2026 la inflación anual de bienes no durables fue <strong>5,65 %</strong><!-- K06 --> y la de bienes durables fue negativa (<strong>−1,77 %</strong><!-- K05 -->).</p>
+  <p class="measure">Esta evolución en precios es una observación descriptiva en paralelo al alza salarial; nuestros datos del IPC no aíslan causalmente qué fracción responde al salario mínimo frente a otros factores de costos o demanda. Como referencia externa de orden de magnitud, el Banco de la República estima mediante un modelo macroeconómico —no como proyección puntual— una contribución del aumento del mínimo de unos <strong>200 puntos básicos</strong><!-- Z01 --> a la inflación de 2026 (<em>Informe de Política Monetaria</em>, enero de 2026, Recuadro 1, p. 45).</p>
+</section>
+
+<!-- seccion 5 -->
+<section>
+  <div class="sec-num">5 · Recuadro metodológico</div>
+  <div class="callout">
+    <div class="callout-label">Recuadro · Cómo se desarmó un resultado aparentemente limpio</div>
+    <h3>La trampa de las horas y el «problema del corral»</h3>
+    <p>Para entender cómo absorbe una empresa un aumento del salario mínimo conviene partir de una identidad contable elemental:</p>
+    <div class="formula">Nómina = W × H × L &nbsp;&nbsp;(salario por hora × horas por persona × número de trabajadores)</div>
+    <p>Si el salario por hora (<code>W</code>) sube y el número de empleados (<code>L</code>) no cae de inmediato, parece lógico buscar el ajuste en las horas trabajadas (<code>H</code>). De hecho, el borrador inicial de este proyecto presentó una caída de horas semanales entre asalariados de «bajos ingresos» (definidos como quienes ganaban ≤ $1,8 millones reales) como su resultado más limpio. La auditoría demostró que ese resultado era un espejismo de composición.</p>
+    <p><strong>El problema del corral:</strong> definir un grupo por el ingreso <em>actual</em> de cada año mete y saca personas del grupo como consecuencia del propio aumento del mínimo. Conviene notar el detalle numérico: el salario mínimo de 2026 ($1.750.905 nominales) equivalía en octubre a <strong>$1,65 millones</strong><!-- M03 --> en pesos constantes de diciembre de 2025, de modo que seguía por debajo de $1,8 millones. Quienes salían del corral de ≤ $1,8 millones en 2026 eran los trabajadores de tiempo completo que reportaban $2,0 millones incluyendo el auxilio de transporte (<strong>2,16 millones</strong><!-- Q05 --> de ocupados) o quienes ya ganaban algo por encima del mínimo y, con el reajuste, cruzaron la frontera. Quienes permanecían dentro del corral tenían mayor proporción de jornadas parciales, haciendo caer mecánicamente el promedio de horas del grupo.</p>
+    <p>A eso se sumó la entrada progresiva de la <strong>Ley 2101</strong> (reducción legal de la jornada semanal a 44 y luego a 42 horas). Cuando se reemplaza el corral móvil por celdas definidas con características fijas de 2025 —sin agrupar tampoco por rama de actividad, que no es una característica fija de las personas— y se controla por la exposición previa a la Ley 2101, el efecto atribuible al salario mínimo sobre las horas desaparece.</p>
+  </div>
+</section>
+
+<!-- seccion 6 -->
+<section>
+  <div class="sec-num">6 · Calidad de los datos</div>
+  <h2>Nota sobre la GEIH de 2026: qué cambió en la muestra y cómo lo corregimos</h2>
+  <p class="measure"><strong>Los datos de 2026 muestran un cambio en la composición de la muestra urbana, consistente con hogares de mayor nivel socioeconómico. Lo corregimos repesando 2026 a la estructura de 2025 y consultamos al DANE.</strong></p>
+  <p class="measure">Al examinar los microdatos entre 2022 y 2026 detectamos un salto abrupto exactamente en enero de 2026 entre adultos de 35 a 60 años (que ya concluyeron su formación educativa). A nivel nacional ponderado, la proporción con educación hasta bachillerato cayó <strong>−2,82 pp</strong><!-- D05 --> en un solo mes —de <strong>70,69 %</strong><!-- D03 --> en diciembre de 2025 a <strong>67,88 %</strong><!-- D04 --> en enero de 2026— y ninguno de los nueve meses de 2026 volvió al rango observado entre 2022 y 2025 (<strong>0</strong> meses<!-- D11 -->). En las 23 ciudades y áreas metropolitanas (<code>CLASE = 1</code> y <code>AREA</code> en las 23 ciudades), la caída de diciembre a enero fue de <strong>−3,05 pp</strong><!-- D09 --> ponderada (<strong>−4,92 pp</strong><!-- D10 --> sin ponderar).</p>
+  <p class="measure">La magnitud del escalón depende de la ventana temporal que se use para estimarlo, por lo que conviene reportar ambas: con la ventana <strong>2024–26</strong>, el escalón ponderado es de <strong>−3,91 pp</strong><!-- D13 --> en las 23 ciudades, <strong>−1,13 pp</strong><!-- D17 --> (p = <strong>0,052</strong><!-- D18 -->) en el área rural y <strong>−0,27 pp</strong><!-- D21 --> (p = <strong>0,815</strong><!-- D22 -->) en resto urbano; con la ventana larga <strong>2022–26</strong>, es de <strong>−2,85 pp</strong><!-- D14 --> en las 23 ciudades y <strong>−1,28 pp</strong><!-- D19 --> (p = <strong>0,001</strong><!-- D20 -->) en el área rural —de modo que el componente rural no puede descartarse como nulo.</p>
+
+  <figure>
+    <img src="{{FIG05}}" alt="Serie mensual del porcentaje hasta bachillerato en 23 ciudades y escalones simultáneos en otros módulos">
+    <figcaption><strong>Figura 5.</strong> Izquierda: serie mensual ponderada (2022–2026) de adultos de 35–60 años con educación hasta bachillerato en las 23 ciudades. Derecha: escalones estimados en enero de 2026 (ventana 2024–26, 23 ciudades ponderado) en variables independientes de vivienda, crédito, ocupación y salud.</figcaption>
+  </figure>
+
+  <p class="measure">Cuatro verificaciones muestran que no se trata de un error de procesamiento ni de un cambio en el cuestionario: (1) los microdatos crudos tienen <strong>0</strong> llaves duplicadas<!-- D01 --> y cuadran exactamente con las publicaciones CINE 11 del DANE (diferencia máxima <strong>0,0004</strong> miles<!-- D02 -->); (2) no es estacionalidad habitual —en la serie ponderada de las 23 ciudades, los saltos diciembre→enero de 2022–23, 2023–24 y 2024–25 fueron positivos: <strong>+0,94</strong><!-- D30 -->, <strong>+1,17</strong><!-- D31 --> y <strong>+0,44 pp</strong><!-- D32 -->, aunque en la serie nacional sin ponderar dic. 2023→ene. 2024 sí registró <strong>−1,57 pp</strong><!-- D33 -->—; (3) las mismas cohortes de nacimiento (1966–1986 en las 23 ciudades) saltan <strong>+2,36 pp</strong><!-- D34 --> (p &lt; <strong>0,001</strong><!-- D35 -->) en títulos universitarios o de posgrado en 2026, algo demográficamente inverosímil de un mes a otro; y (4) el mismo mes saltan indicadores independientes en las 23 ciudades (ventana 2024–26 ponderada): ocupaciones directivas y profesionales CIUO 1–3 (<strong>+3,33 pp</strong><!-- D54 -->), estrato 4–6 (<strong>+3,30 pp</strong><!-- D43 -->), apartamento (<strong>+2,53 pp</strong><!-- D46 -->), vivienda propia (<strong>+2,26 pp</strong><!-- D49 -->), crédito de vivienda (<strong>+2,20 pp</strong><!-- D50 -->), tarjeta de crédito (<strong>+2,07 pp</strong><!-- D51 -->) y régimen contributivo o especial (<strong>+1,35 pp</strong><!-- D52 -->). El autorreporte se mantuvo estable (<strong>98,33 %</strong><!-- D70 --> en 2025 vs. <strong>98,36 %</strong><!-- D71 --> en 2026 en las 23 ciudades).</p>
+  <p class="measure">Sin atribuir la causa interna —que corresponde aclarar al DANE—, esta discontinuidad explica por qué los resultados no corregidos sobre «polarización educativa» del empleo se desvanecen al repesar. En este brief todas las conclusiones clave se verificaron devolviendo a 2026 la composición observable de 2025 mediante repesado DFL y raking (incluyendo un raking ampliado con vivienda y tarjeta de crédito): la caída bajo la vara fija pasa de <strong>−6,20 pp</strong><!-- I03 --> a <strong>−5,39 pp</strong><!-- I06 --> (raking) y <strong>−5,15 pp</strong><!-- I12 --> (raking ampliado).</p>
+</section>
+
+<!-- seccion 7 -->
+<section>
+  <div class="sec-num">7 · Lectura normativa</div>
+  <div class="normative-box">
+    <div class="callout-label">Cierre normativo · separado de los hallazgos empíricos</div>
+    <h2>Un mínimo de papel</h2>
+    <p>Que más personas aparezcan por debajo del mínimo no prueba que se hayan empobrecido: con una vara fija, menos gente está por debajo que hace un año. Lo grave es otra cosa. Antes del aumento, casi la mitad de los trabajadores (<strong>44,9 %</strong><!-- I01 -->) ya ganaba menos de un mínimo. Un piso que la mitad no alcanza no es un piso: es la tarifa de entrada al empleo formal. El aumento de 2026 subió el ingreso real típico de quienes conservaron su puesto, pero puso esa puerta más lejos de quienes siempre han estado afuera. Es un mínimo de papel.</p>
+  </div>
+</section>
+
+</div>
+
+<!-- seccion 8: anexo tecnico -->
+<div class="full-band">
+  <div class="wrap">
+    <div class="sec-num">8 · Anexo técnico</div>
+    <h2>Diseño, especificaciones, lecciones metodológicas y limitaciones</h2>
+
+    <h3>8.1 Diseño causal y repesado</h3>
+    <p class="measure">Para evaluar el impacto diferencial del aumento del salario mínimo sobre salarios y empleo estimamos un modelo de diferencias en diferencias con tratamiento continuo (diseño de <em>bite</em>; Card, 1992) sobre un panel trimestral de celdas demográficas entre 2024T1 y 2026T3:</p>
+    <div class="formula">y<sub>ct</sub> = α<sub>c</sub> + δ<sub>t</sub> + β (Bite<sub>c</sub> × Post<sub>t</sub>) + γ (LeyExp<sub>c</sub> × Post<sub>t</sub>) + ε<sub>ct</sub></div>
+    <p class="measure">Donde <code>Bite<sub>c</sub></code> es la proporción de ocupados de la celda en 2025 con ingreso nominal en <code>[0,95 × SMMLV<sub>2025</sub> ; SMMLV<sub>2026</sub>)</code>, <code>LeyExp<sub>c</sub></code> es la proporción de ocupados de la celda en 2025 que trabajaban más de 44 horas semanales (control por la reducción de jornada de la Ley 2101) y <code>Post<sub>t</sub></code> identifica los trimestres de 2026. Las regresiones se ponderan por la PET 18+ de cada celda en 2025, con efectos fijos de celda y trimestre y errores estándar agrupados por celda. Para evitar leer <code>β</code> como un salto irreal de 0 % a 100 % de exposición, las magnitudes sustantivas se reportan como el contraste entre el percentil 75 y el percentil 25 de <code>Bite<sub>c</sub></code> (13,3 % vs. 36,5 % en las 93 celdas con educación).</p>
+    <ul class="clean-list">
+      <li><strong>Grilla con educación (93 celdas):</strong> educación (4) × edad (4: 18–28, 29–44, 45–59, 60+) × sexo (2) × dominio (3), fusionando resto urbano y rural cuando <code>n<sub>2025</sub> &lt; 250</code>. Es la especificación principal para la primera etapa salarial porque fija la composición educativa dentro de cada celda.</li>
+      <li><strong>Grilla sin educación (200 celdas):</strong> edad (4) × sexo (2) × dominio (25: cada una de las 23 ciudades, resto urbano y rural). Se usa para tasas de empleo sobre la PET sin condicionar en educación.</li>
+      <li><strong>Repesado 2026 → 2025:</strong> dentro de celdas mes × edad (5: 15–24, 25–34, 35–44, 45–59, 60+) × sexo (2) × dominio (3), preservando la PET 15+ oficial de cada celda, se estimaron tres pesos alternativos: DFL por educación (<code>FEX_DFL_EDU</code>), raking por educación y estrato (<code>FEX_RAKE_EE</code>) y raking ampliado sumando apartamento, vivienda propia y tarjeta de crédito (<code>FEX_RAKE_AMP</code>).</li>
+    </ul>
+
+    <h3>8.2 Resumen de especificaciones y pruebas de robustez</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bloque y especificación</th>
+            <th class="num">Estimación</th>
+            <th class="num">p / Pre-tend.</th>
+            <th>Lectura y cautela</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bunching formal (<code>P6920 = 1</code>), tope $2,15 M, original / raking / ampliado</td>
+            <td class="num">−700k<!-- B2.15M --> / −683k<!-- BR2.15M --> / −725k<!-- BA2.15M --></td>
+            <td class="num">p &lt; 0,001<!-- BPp2.15M --></td>
+            <td>Extremo superior del rango; ventana angosta no capta compresión arriba de $2,15 M.</td>
+          </tr>
+          <tr>
+            <td>Bunching formal, tope $2,30 M, original</td>
+            <td class="num">−600k<!-- B2.30M --></td>
+            <td class="num">p &lt; 0,001<!-- BPp2.30M --></td>
+            <td>Punto intermedio; placebo $3,0–$4,5 M = +0,34 pp de la PET<!-- BPL -->.</td>
+          </tr>
+          <tr>
+            <td>Bunching formal, tope $2,50 M, original / raking / ampliado</td>
+            <td class="num">−137k<!-- B2.50M --> / −134k<!-- BR2.50M --> / −189k<!-- BA2.50M --></td>
+            <td class="num">pp PET: 0,037<!-- BPp2.50M --></td>
+            <td>Extremo bajo del rango; en pp PET (−0,54 pp<!-- BP2.50M -->) p va de 0,009 a 0,126 según definición/EE.</td>
+          </tr>
+          <tr>
+            <td>Bunching formal, tope $2,80 M, original / raking / ampliado</td>
+            <td class="num">−172k<!-- B2.80M --> / −176k<!-- BR2.80M --> / −235k<!-- BA2.80M --></td>
+            <td class="num">ampliado: 0,033<!-- BAp2.80M --></td>
+            <td>n.s. con pesos originales, significativo con raking ampliado: la significancia depende del peso.</td>
+          </tr>
+          <tr>
+            <td>RELAB jul.–ago. 2026 YoY: alta vs. baja exposición (14 ramas)</td>
+            <td class="num">−1,74 %<!-- R01 --> vs. −2,72 %<!-- R02 --></td>
+            <td class="num">p = 0,38</td>
+            <td>El frenazo no se concentra en las ramas expuestas (N = 14 ramas).</td>
+          </tr>
+          <tr>
+            <td>93 celdas con educación: log salario/hora ocupados (p75 vs. p25)</td>
+            <td class="num">β = 0,227<!-- F01 --> (+5,4 %<!-- P01 -->)</td>
+            <td class="num">pre: 0,48<!-- F03 --></td>
+            <td>Pasa pre-tendencias y resiste raking (β = 0,247<!-- F04 -->); n.s. en celdas sin educación.</td>
+          </tr>
+          <tr>
+            <td>93 celdas con educación: log salario/hora asalariados priv. (p75 vs. p25)</td>
+            <td class="num">β = 0,348<!-- F02 --> (+8,4 %<!-- P02 -->)</td>
+            <td class="num">p &lt; 0,001</td>
+            <td>Primera etapa salarial más intensa en asalariados privados.</td>
+          </tr>
+          <tr>
+            <td>93 celdas con educación: ocupados / PET (pp)</td>
+            <td class="num">β = +3,42<!-- F05 --></td>
+            <td class="num">p = 0,099</td>
+            <td>No significativo; no detectamos destrucción de empleo.</td>
+          </tr>
+          <tr>
+            <td>200 celdas sin educación: ocupados / PET y asalariados / PET (pp)</td>
+            <td class="num">+4,25<!-- C_occ_pet --> / +3,18<!-- C_asal_pet --></td>
+            <td class="num">p = 0,166<!-- Cp_occ_pet --> / 0,226<!-- Cp_asal_pet --></td>
+            <td>Fallan pre-tendencias (p = 0,026<!-- Cpre_occ_pet --> y 0,004<!-- Cpre_asal_pet -->): no identifica efecto causal.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>8.3 Cinco lecciones metodológicas</h3>
+    <p class="measure">La regla que unifica toda la auditoría es simple: <strong>lo que define una comparación no puede moverse con el tratamiento.</strong> Cada tropiezo del proyecto la infringió de una manera distinta:</p>
+    <ul class="clean-list">
+      <li><strong>1. Línea que se mueve:</strong> medir «menos de un mínimo» con un umbral que sube 23 % mezcla salario y regla. <em>Corrección:</em> vara fija ajustada por inflación.</li>
+      <li><strong>2. Línea promediada:</strong> usar un mínimo promedio anual en vez del mínimo de cada mes clasifica mal a la gran masa que gana exactamente el mínimo (eso distorsionó la descomposición de Shapley previa). <em>Corrección:</em> cada mes se compara con su propia línea (convención A).</li>
+      <li><strong>3. Grupos que se mueven:</strong> agrupar por el ingreso actual (el «corral» de las horas) hace que el tratamiento reordene quién entra y sale del grupo. <em>Corrección:</em> exposición predeterminada en celdas con datos de 2025.</li>
+      <li><strong>4. Base que se mueve:</strong> usar rama de actividad (que es mutable), logaritmo de niveles o denominadores de PET que se encogen distorsiona las comparaciones. <em>Corrección:</em> tasas sobre la PET en celdas demográficas sin rama.</li>
+      <li><strong>5. Muestra que se mueve:</strong> el desplazamiento socioeconómico de la GEIH urbana en 2026 creaba una falsa brecha educativa en el empleo. <em>Corrección:</em> repesado DFL y raking a 2025, incluyendo un raking ampliado con vivienda y tarjeta.</li>
+    </ul>
+
+    <h3>8.4 Limitaciones de alcance e inferencia</h3>
+    <ul class="clean-list">
+      <li><strong>Errores estándar sin diseño muestral:</strong> la GEIH pública no incluye las unidades primarias de muestreo (UPM) ni los estratos de diseño. Los errores estándar a nivel persona se agrupan por vivienda (<code>DIRECTORIO</code>), por lo que los p-valores son aproximados y probablemente optimistas.</li>
+      <li><strong>Sin corrección por pruebas múltiples:</strong> no se aplican correcciones tipo Bonferroni o FDR al conjunto de especificaciones; por eso priorizamos pocos resultados preespecificados, rangos y dirección, y evitamos destacar p-valores sueltos entre 0,01 y 0,05.</li>
+      <li><strong>Supuesto de ignorabilidad del repesado:</strong> el raking corrige únicamente características observables; si el cambio de muestra movió atributos no observados dentro de cada celda, puede persistir un sesgo residual. La respuesta técnica del DANE sigue pendiente.</li>
+      <li><strong>Pre-tendencias, número de conglomerados y dosis continua:</strong> en las 200 celdas sin educación fallan las pre-tendencias de empleo (p = <strong>0,026</strong><!-- Cpre_occ_pet --> y <strong>0,004</strong><!-- Cpre_asal_pet -->); en la grilla con educación hay solo 3 dominios geográficos (el p por dominio no es confiable); en RELAB hay apenas 14 ramas; y bajo tratamiento continuo con efectos heterogéneos por dosis, <code>β</code> representa un promedio ponderado de efectos (Callaway, Goodman-Bacon y Sant'Anna, 2024). En 200 celdas queda además una diferencia menor no explicada en ocupados/PET (+4,57 previo vs. +4,25<!-- C_occ_pet --> réplica, no significativa en ambas).</li>
+      <li><strong>Horizonte y universo:</strong> las cifras cubren nueve meses de 2026 (cuatro en <em>bunching</em>); efectos más lentos en contratación o formalidad pueden aparecer después. El universo de ingresos excluye a ocupados con <code>INGLABO = 0</code> o faltante (~3,8 % en 2025 y ~3,2 % en 2026; incluyéndolos la vara fija cambia casi igual).</li>
+    </ul>
+
+    <h3>8.5 Fuentes y reproducibilidad</h3>
+    <ol class="sources">
+      <li>DANE — Gran Encuesta Integrada de Hogares (GEIH), microdatos públicos mensuales 2022-01 a 2026-09 (catálogo ANDA), anexos de mercado laboral (<code>anex-GEIH-sep2026.xlsx</code>), informalidad (<code>anex-GEIHEISS-jul-sep2026.xlsx</code>) y fuerza laboral y educación (<code>anex-GEIHFLE-2025.xlsx</code>).</li>
+      <li>DANE — Registro Estadístico de Relaciones Laborales (RELAB – PILA), <code>anex-RELAB-empleo-ago2026.xlsx</code>, corte agosto de 2026.</li>
+      <li>DANE — Índice de Precios al Consumidor (IPC), <code>anex-IPC-Indices-oct2026.xlsx</code> y <code>anex-IPC-oct2026.xlsx</code>, corte octubre de 2026.</li>
+      <li>Banco de la República (2026) — <em>Informe de Política Monetaria</em>, enero de 2026, Recuadro 1, p. 45 (contribución estimada por modelo a la inflación de 2026).</li>
+      <li>Presidencia de la República — Decreto 1469 de 2025 y Decreto 159 de 2026 (fijación del SMMLV 2026 en $1.750.905).</li>
+      <li>Referencias metodológicas — Card, D. (1992), <em>ILRR</em> 46(1); DiNardo, J., Fortin, N. y Lemieux, T. (1996), <em>Econometrica</em> 64(5); Cengiz, D., Dube, A., Lindner, A. y Zipperer, B. (2019), <em>QJE</em> 134(3); Callaway, B., Goodman-Bacon, A. y Sant'Anna, P. (2024), NBER WP 32117.</li>
+      <li>Reproducibilidad — Todas las cifras, tablas y figuras se regeneran desde los ZIP crudos con <code>python run_all.py</code> y se registran en <code>resultados/cifras.csv</code>; cada valor citado en este documento está verificado automáticamente por <code>scripts/verificar_docs.py</code>.</li>
+    </ol>
+  </div>
+</div>
+
+</body>
+</html>

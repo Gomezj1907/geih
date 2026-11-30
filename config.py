@@ -31,6 +31,7 @@ for _p in (RES_BRIEF, TABLAS_BRIEF, FIGURAS_BRIEF, RES_DANE):
 # ============================================================================= 2. Fuentes externas
 ANEXO_GEIH = "anex-GEIH-sep2026.xlsx"              # hoja "Total nacional": PET, ocupados, desocupados, TD
 ANEXO_RELAB = "anex-RELAB-empleo-ago2026.xlsx"     # hoja "RL dep sector"
+ANEXO_IPC = "anex-IPC-oct2026.xlsx"                # hojas "1" (Total IPC) y "13"–"16" (servicios y bienes)
 # anex-GEIHEISS-jul-sep2026.xlsx, trimestre móvil jul.–sep. 2026 (miles)
 DANE_JULSEP2026 = {"ocupados": 24160.49591862012, "formales": 10989.91238637124, "informales": 13170.58353224887}
 

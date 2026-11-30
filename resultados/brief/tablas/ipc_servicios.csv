@@ -1,0 +1,10 @@
+clave,cifra,valor,fuente
+ipc_total_anual_dic2025,IPC total variación anual dic. 2025 (%),5.10077305356158,anex-IPC-Indices-oct2026.xlsx
+ipc_total_anual_oct2026,IPC total variación anual oct. 2026 (%),6.3,anex-IPC-oct2026.xlsx (hoja 1)
+ipc_servicios_anual_dic2025,IPC servicios variación anual dic. 2025 (%),6.42,anex-IPC-oct2026.xlsx (hoja 13)
+ipc_servicios_anual_ene2026,IPC servicios variación anual ene. 2026 (%),6.85,anex-IPC-oct2026.xlsx (hoja 13)
+ipc_servicios_anual_oct2026,IPC servicios variación anual oct. 2026 (%),7.66,anex-IPC-oct2026.xlsx (hoja 13)
+ipc_servicios_cambio_dic25_oct26,IPC servicios cambio anual dic. 2025 → oct. 2026 (pp),1.2400000000000002,anex-IPC-oct2026.xlsx (hoja 13)
+ipc_bienes_durables_anual_oct2026,IPC bienes durables variación anual oct. 2026 (%),-1.77,anex-IPC-oct2026.xlsx (hoja 14)
+ipc_bienes_semidurables_anual_oct2026,IPC bienes semi-durables variación anual oct. 2026 (%),2.5,anex-IPC-oct2026.xlsx (hoja 15)
+ipc_bienes_no_durables_anual_oct2026,IPC bienes no durables variación anual oct. 2026 (%),5.65,anex-IPC-oct2026.xlsx (hoja 16)
