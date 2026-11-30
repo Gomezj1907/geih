@@ -12,7 +12,7 @@ lang: es
 
 <!-- Cada cifra lleva su id de resultados/discontinuidad_2026/cifras_dane.csv en un comentario. -->
 
-## 1. Lo que observamos
+## 1. Lo que observé
 
 En las personas de **35 a 60 años**, que en su gran mayoría ya terminaron su formación, el porcentaje con **hasta bachillerato** (`P3042 ∈ 1–6`) cambia de nivel en **enero de 2026** y se mantiene en el nuevo nivel hasta septiembre.
 
@@ -20,7 +20,7 @@ En las personas de **35 a 60 años**, que en su gran mayoría ya terminaron su f
 - **Rango previo:** entre 2022 y 2025 la serie mensual ponderada se movió entre 69,29 % <!-- D79 --> y 73,56 % <!-- D80 -->. En 2026 se mueve entre 66,93 % <!-- D81 --> y 68,93 % <!-- D82 -->. Ninguno de los nueve meses de 2026 cae dentro del rango de 2022–2025 <!-- D11 -->.
 - **23 ciudades y áreas metropolitanas** (`CLASE == 1` y `AREA` ∈ las 23 áreas): pasa de 60,57 % <!-- D07 --> a 57,52 % <!-- D08 --> (−3,05 pp ponderado <!-- D09 -->; −4,92 pp sin ponderar <!-- D10 -->). Ocho de los nueve meses de 2026 quedan por debajo del mínimo de 2022–2025 <!-- D12 -->.
 
-**Escalón con tendencia.** Estimamos un modelo con tendencia lineal y un escalón en 2026-01. Como el tamaño del escalón depende de la ventana, reportamos dos:
+**Escalón con tendencia.** Estimé un modelo con tendencia lineal y un escalón en 2026-01. Como el tamaño del escalón depende de la ventana, reporto dos:
 
 | Dominio (ponderado) | Ventana 2022-01 a 2026-09 | Ventana 2024-01 a 2026-09 |
 |---|---|---|
@@ -29,13 +29,13 @@ En las personas de **35 a 60 años**, que en su gran mayoría ya terminaron su f
 | Resto urbano | −0,54 pp, no significativo <!-- D23 --> | −0,27 pp, p = 0,815 <!-- D21 --> <!-- D22 --> |
 | Rural (`CLASE == 2`) | **−1,28 pp, p = 0,001** <!-- D19 --> <!-- D20 --> | −1,13 pp, p = 0,052 <!-- D17 --> <!-- D18 --> |
 
-El cambio se concentra en las 23 ciudades. El rural también muestra un escalón, menor y significativo con la serie larga, así que no lo tratamos como nulo.
+El cambio se concentra en las 23 ciudades. El rural también muestra un escalón, menor y significativo con la serie larga, así que no lo trato como nulo.
 
-**El mes del quiebre no lo fijamos nosotros.** Una búsqueda sup-Wald recorre todos los meses posibles de quiebre, dejando al menos seis meses a cada lado. Probamos tres series (nacional, 23 ciudades y cabeceras), ponderadas y sin ponderar, en las dos ventanas: 12 combinaciones. En las 12, el mes con el mayor estadístico es **enero de 2026** <!-- D24 -->. Por ejemplo, en las 23 ciudades (ponderado, 2022–26) el estadístico es F = 27,6 <!-- D25 -->, frente a un valor crítico simulado al 1 % de 14,7 <!-- D26 -->.
+**El mes del quiebre no lo fijé yo.** Una búsqueda sup-Wald recorre todos los meses posibles de quiebre, dejando al menos seis meses a cada lado. Probé tres series (nacional, 23 ciudades y cabeceras), ponderadas y sin ponderar, en las dos ventanas: 12 combinaciones. En las 12, el mes con el mayor estadístico es **enero de 2026** <!-- D24 -->. Por ejemplo, en las 23 ciudades (ponderado, 2022–26) el estadístico es F = 27,6 <!-- D25 -->, frente a un valor crítico simulado al 1 % de 14,7 <!-- D26 -->.
 
 ## 2. Lo que hace improbable un cambio real de la población
 
-1. **Las mismas cohortes de nacimiento ganan títulos de un año a otro.** Seguimos a las personas nacidas entre 1966 y 1986, que tienen entre 35 y 60 años en todo el periodo, comparando enero–septiembre de cada año.
+1. **Las mismas cohortes de nacimiento ganan títulos de un año a otro.** Seguí a las personas nacidas entre 1966 y 1986, que tienen entre 35 y 60 años en todo el periodo, comparando enero–septiembre de cada año.
    - En las 23 ciudades, su porcentaje con título universitario o de posgrado (`P3043 ∈ 7–10`) pasa de 22,95 % en 2025 <!-- D36 --> a 25,28 % en 2026 <!-- D37 -->.
    - Descontada la tendencia propia de esas cohortes, que era ligeramente negativa (−0,38 pp por año <!-- D38 -->), el salto de 2026 es de **+2,36 pp (p < 0,001)** <!-- D34 --> <!-- D35 -->.
    - En el resto urbano, el salto de las mismas cohortes es nulo (+0,00 pp <!-- D39 -->). En el rural es de +0,80 pp <!-- D40 -->.
@@ -78,22 +78,22 @@ El cambio se concentra en las 23 ciudades. El rural también muestra un escalón
    - los códigos observados de `P3042` y `P3043` son los mismos de 2022–2025;
    - las 7 variables que aparecen en 2026-01 en Ocupados y en Otros ingresos e impuestos <!-- D78 --> corresponden a campos que ya estaban en el formulario desde 2023–2024 (respuestas abiertas de `P1879` y `P3363`, tenencia de RUT y personería jurídica en preguntas 46B y 47E, y la opción "No sabe, no informa" en ayudas en dinero), y la columna que desaparece en No ocupados (`P7440`) no tenía registros en diciembre de 2025 mientras `P7440S1` y `P7440S2` continúan publicándose. En la documentación disponible no figura información sobre la codificación en oficina a CIUO-08 ni sobre eventuales rotaciones de segmentos o actualizaciones de la muestra maestra en 2026.
 
-## 4. Lo que descartamos de nuestro lado
+## 4. Lo que descarté de mi lado
 
-1. **La lectura y el empalme de los archivos.** Leemos directamente los ZIP publicados para los 57 meses y comprobamos:
+1. **La lectura y el empalme de los archivos.** Leo directamente los ZIP publicados para los 57 meses y compruebo:
    - 0 llaves duplicadas en los cinco módulos usados <!-- D01 -->;
    - el empalme 1:1 entre módulos, sin registros sin par;
    - que `OCI + DSI + FFT = PET`;
    - que `DIRECTORIO` tiene 7 dígitos en todos los años.
-2. **Las definiciones.** Con la sintaxis CINE 11 del anexo `anex-GEIHFLE-2025`, nuestros ocupados por nivel educativo de 2024 y 2025 cuadran con lo publicado por el DANE, con una diferencia máxima de 0,0004 miles de personas <!-- D02 -->.
+2. **Las definiciones.** Con la sintaxis CINE 11 del anexo `anex-GEIHFLE-2025`, mis ocupados por nivel educativo de 2024 y 2025 cuadran con lo publicado por el DANE, con una diferencia máxima de 0,0004 miles de personas <!-- D02 -->.
 3. **Una recalibración de los factores de expansión.** La suma de `FEX_C18` no salta en enero de 2026 en ninguna de las 24 celdas de edad × sexo × dominio <!-- D76 -->. El 96 % del cambio en las 23 ciudades ocurre **dentro** de las celdas de edad × sexo × área <!-- D77 -->, no entre ellas.
    - El escalón es **mayor sin ponderar** en educación (−4,58 frente a −3,91 pp <!-- D15 --> <!-- D13 -->), estrato 4–6 (+4,19 frente a +3,30 <!-- D44 -->), apartamento (+4,24 frente a +2,53 <!-- D47 -->), régimen de salud (+2,59 frente a +1,35 <!-- D53 -->) y CIUO 1–3 (+4,22 frente a +3,33 <!-- D55 -->).
    - En tarjeta de crédito, crédito de vivienda y vivienda propia ocurre lo contrario: el escalón ponderado es mayor.
 
 ## 5. Consulta
 
-Con los microdatos públicos no podemos establecer la causa. La evidencia anterior es consistente con un cambio en los hogares encuestados en las 23 áreas desde enero de 2026, y difícil de conciliar con un cambio real de la población, con la estacionalidad o con un cambio en el registro de la educación. Por eso consultamos:
+Con los microdatos públicos no puedo establecer la causa. La evidencia anterior es consistente con un cambio en los hogares encuestados en las 23 áreas desde enero de 2026, y difícil de conciliar con un cambio real de la población, con la estacionalidad o con un cambio en el registro de la educación. Por eso consulto:
 
 > **¿Hubo en enero de 2026 una rotación extraordinaria de la muestra, una actualización de la muestra maestra o una recalibración en las 23 ciudades y áreas metropolitanas de la GEIH?** De ser así, ¿hay documentación técnica sobre el cambio y una recomendación del DANE para empalmar las series 2025–2026?
 
-Agradecemos cualquier orientación. Si es útil, compartimos el código completo y las tablas intermedias (anexo técnico adjunto).
+Agradezco cualquier orientación. Si es útil, comparto el código completo y las tablas intermedias (anexo técnico adjunto).

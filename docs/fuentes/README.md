@@ -11,6 +11,7 @@ Son copias locales de documentos públicos que el proyecto cita o usa para defin
 | `DSO-GEIH-IDR-001_v9_2026.pdf` | DANE | Formulario GEIH, versión 09, etapas 2601–2612 (**2026**). | Ídem: el formulario vigente en el periodo con discontinuidad. |
 | `ManualRecoleccion-GEIH-2025.pdf` | DANE | Manual de recolección y conceptos básicos, CNT-GEIH-MOT-001 versión 55, etapas 2501–2512 (**2025**). | Conceptos y protocolo de recolección (capítulo de educación); comparación 2025 → 2026. |
 | `CNT-GEIH_MOT-001_v56_2026.pdf` | DANE | Manual de recolección y conceptos básicos, versión 56, etapas 2601–2612 (**2026**). | Ídem. |
+| `DSO-GEIH-FME-001-V11.pdf` | DANE | Ficha metodológica GEIH, versión 11 (14-jun-2023). Es la que publica el catálogo ANDA "GEIH 2026" (Materiales relacionados → Documentación técnica). | Diseño muestral (dos etapas, marco CNPV 2018), tamaño (~25.470 hogares/mes; ~315.000/año) y "Mantenimiento de la muestra": rotación anual de medidas de tamaño vecinas no encuestadas en ≥ 2 años y actualización del marco por recuento. Citada en el derecho de petición; T15 aún no la incorpora. |
 | `CONTROL DE CAMBIOS FORMULARIO GEIH 2022-2026.xlsx` | DANE | Control de cambios del formulario GEIH 2022–2026 (hojas "Instructivo" y "Cambios Formulario"). | Verificar qué preguntas cambiaron entre 2025 y 2026 (T15). |
 
 Notas:
